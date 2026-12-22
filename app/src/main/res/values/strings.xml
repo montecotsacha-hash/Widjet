@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Widjet</string>
+    <string name="widget_weather_label">Widjet · Météo</string>
+    <string name="widget_calendar_label">Widjet · Agenda</string>
+    <string name="widget_music_label">Widjet · Musique</string>
+    <string name="widget_shortcuts_label">Widjet · Raccourcis</string>
+    <string name="widget_weather_description">Météo animée avec prévisions horaires</string>
+    <string name="widget_calendar_description">Agenda intelligent et navigable jour par jour</string>
+    <string name="widget_music_description">Lecteur de musique avec pochette et commandes</string>
+    <string name="widget_shortcuts_description">Quatre raccourcis personnalisables</string>
+    <string name="media_listener_label">Widjet · Contrôle des médias</string>
+</resources>

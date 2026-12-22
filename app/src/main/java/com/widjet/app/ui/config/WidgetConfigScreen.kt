@@ -1,0 +1,1140 @@
+package com.widjet.app.ui.config
+
+import android.Manifest
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.LocationOn
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Widgets
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.widjet.app.R
+import com.widjet.app.core.model.CalendarConfig
+import com.widjet.app.core.model.CityCatalog
+import com.widjet.app.core.model.MusicConfig
+import com.widjet.app.core.model.QuickAction
+import com.widjet.app.core.model.ShortcutSlot
+import com.widjet.app.core.model.ShortcutType
+import com.widjet.app.core.model.ShortcutsConfig
+import com.widjet.app.core.model.TemperatureUnit
+import com.widjet.app.core.model.UserSettings
+import com.widjet.app.core.model.WidgetType
+import com.widjet.app.data.calendar.CalendarEvent
+import com.widjet.app.data.calendar.CalendarRepository
+import com.widjet.app.data.media.NowPlaying
+import com.widjet.app.data.shortcuts.InstalledApp
+import com.widjet.app.data.weather.WeatherSnapshot
+import com.widjet.app.ui.MainViewModel
+import com.widjet.app.ui.components.CalendarWidgetPreview
+import com.widjet.app.ui.components.DemoNowPlaying
+import com.widjet.app.ui.components.MusicWidgetPreview
+import com.widjet.app.ui.components.ShortcutSlotIcon
+import com.widjet.app.ui.components.ShortcutsWidgetPreview
+import com.widjet.app.ui.components.WeatherWidgetPreview
+import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun WidgetConfigScreen(
+    viewModel: MainViewModel,
+    settings: UserSettings,
+    type: WidgetType,
+) {
+    val context = LocalContext.current
+    val colors = MaterialTheme.colorScheme
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+
+    val weather by viewModel.weather.collectAsState()
+    val refreshing by viewModel.weatherRefreshing.collectAsState()
+    val weatherError by viewModel.weatherError.collectAsState()
+    val cityResults by viewModel.cityResults.collectAsState()
+    val searchingCities by viewModel.isSearchingCities.collectAsState()
+    val calendarEvents by viewModel.calendarPreview.collectAsState()
+    val hasCalendarPermission by viewModel.hasCalendarPermission.collectAsState()
+    val nowPlaying by viewModel.nowPlaying.collectAsState()
+    val hasMediaAccess by viewModel.hasMediaAccess.collectAsState()
+    val installedApps by viewModel.installedApps.collectAsState()
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) viewModel.refreshAccessStates()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    val provider = remember(type) { ComponentName(context.packageName, type.providerClassName) }
+
+    Scaffold(
+        containerColor = colors.background,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        topBar = {
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(
+                            text = "CONFIGURATION",
+                            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.1.sp),
+                            color = colors.primary,
+                        )
+                        Text(
+                            text = type.shortTitle,
+                            style = MaterialTheme.typography.titleLarge,
+                            color = colors.onSurface,
+                        )
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = viewModel::goBack) {
+                        Icon(Icons.Rounded.ArrowBack, contentDescription = "Retour", tint = colors.onSurface)
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+            )
+        },
+        bottomBar = {
+            Surface(color = colors.background) {
+                Column {
+                    HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.5f))
+                    Box(
+                        modifier = Modifier
+                            .navigationBarsPadding()
+                            .padding(horizontal = 20.dp, vertical = 12.dp),
+                    ) {
+                        Button(
+                            onClick = {
+                                val requested = runCatching {
+                                    AppWidgetManager.getInstance(context)
+                                        .requestPinAppWidget(provider, null, null)
+                                }.getOrDefault(false)
+                                val message = if (requested) {
+                                    "Confirmez l'ajout de « ${type.shortTitle} » sur votre écran d'accueil."
+                                } else {
+                                    "Votre lanceur ne propose pas l'ajout direct. Ajoutez « ${type.title} » depuis le sélecteur de widgets."
+                                }
+                                scope.launch { snackbarHostState.showSnackbar(message) }
+                            },
+                            modifier = Modifier.fillMaxWidth().height(56.dp),
+                            shape = RoundedCornerShape(20.dp),
+                            contentPadding = PaddingValues(horizontal = 20.dp),
+                        ) {
+                            Icon(Icons.Rounded.Widgets, contentDescription = null, modifier = Modifier.size(20.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = "Ajouter à l'écran d'accueil",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            )
+                        }
+                    }
+                }
+            }
+        },
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(
+                text = "Aperçu en direct",
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+            )
+            when (type) {
+                WidgetType.WEATHER -> WeatherConfigSection(
+                    viewModel = viewModel,
+                    settings = settings,
+                    weather = weather,
+                    refreshing = refreshing,
+                    error = weatherError,
+                    cityResults = cityResults,
+                    searchingCities = searchingCities,
+                )
+                WidgetType.CALENDAR -> CalendarConfigSection(
+                    viewModel = viewModel,
+                    settings = settings,
+                    events = calendarEvents,
+                    hasPermission = hasCalendarPermission,
+                )
+                WidgetType.MUSIC -> MusicConfigSection(
+                    viewModel = viewModel,
+                    settings = settings,
+                    nowPlaying = nowPlaying,
+                    hasAccess = hasMediaAccess,
+                )
+                WidgetType.SHORTCUTS -> ShortcutsConfigSection(
+                    viewModel = viewModel,
+                    settings = settings,
+                    apps = installedApps,
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Météo
+// ---------------------------------------------------------------------------------------------
+
+@Composable
+private fun WeatherConfigSection(
+    viewModel: MainViewModel,
+    settings: UserSettings,
+    weather: WeatherSnapshot?,
+    refreshing: Boolean,
+    error: String?,
+    cityResults: List<com.widjet.app.core.model.City>,
+    searchingCities: Boolean,
+) {
+    val colors = MaterialTheme.colorScheme
+    val focusManager = LocalFocusManager.current
+    var query by rememberSaveable { mutableStateOf("") }
+    val sample = remember(settings.weather.city.id) { WeatherSnapshot.sample(settings.weather.city) }
+    val displayed = weather?.takeIf { it.city.id == settings.weather.city.id } ?: sample
+    val isSample = weather?.city?.id != settings.weather.city.id
+
+    PreviewFrame {
+        WeatherWidgetPreview(
+            weather = displayed,
+            unit = settings.weather.unit,
+            isSample = isSample,
+            isRefreshing = refreshing,
+            onRefresh = viewModel::refreshWeather,
+        )
+    }
+
+    if (error != null) {
+        InfoNote(icon = Icons.Rounded.Info, text = error)
+    }
+
+    SurfaceCard(
+        title = "Ville",
+        subtitle = "Choisissez une ville populaire ou recherchez n'importe quelle ville du monde.",
+    ) {
+        OutlinedTextField(
+            value = query,
+            onValueChange = { value ->
+                query = value.take(40)
+                if (query.trim().length >= 2) viewModel.searchCities(query) else viewModel.clearCitySearch()
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("Rechercher une ville") },
+            leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+            trailingIcon = {
+                when {
+                    searchingCities -> CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                    query.isNotEmpty() -> IconButton(onClick = {
+                        query = ""
+                        viewModel.clearCitySearch()
+                    }) {
+                        Icon(Icons.Rounded.Close, contentDescription = "Effacer la recherche")
+                    }
+                }
+            },
+            singleLine = true,
+            shape = RoundedCornerShape(18.dp),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = {
+                viewModel.searchCities(query)
+                focusManager.clearFocus()
+            }),
+        )
+
+        if (cityResults.isNotEmpty()) {
+            Spacer(Modifier.height(10.dp))
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = colors.surfaceContainerHigh,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column {
+                    cityResults.forEachIndexed { index, city ->
+                        if (index > 0) HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.35f))
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    viewModel.setWeatherCity(city)
+                                    query = ""
+                                    focusManager.clearFocus()
+                                }
+                                .padding(horizontal = 14.dp, vertical = 11.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.LocationOn,
+                                contentDescription = null,
+                                tint = colors.primary,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(city.name, style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                                if (city.fullLabel.isNotBlank()) {
+                                    Text(
+                                        text = city.fullLabel,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = colors.onSurfaceVariant,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                            }
+                            if (settings.weather.city.id == city.id) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Check,
+                                    contentDescription = "Ville sélectionnée",
+                                    tint = colors.primary,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(14.dp))
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(CityCatalog.popular) { city ->
+                val selected = settings.weather.city.id == city.id
+                Surface(
+                    onClick = { viewModel.setWeatherCity(city) },
+                    shape = RoundedCornerShape(50),
+                    color = if (selected) colors.primary else colors.surfaceContainerHigh,
+                    border = BorderStroke(
+                        1.dp,
+                        if (selected) colors.primary else colors.outlineVariant.copy(alpha = 0.45f),
+                    ),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (selected) {
+                            Icon(
+                                imageVector = Icons.Rounded.Check,
+                                contentDescription = null,
+                                tint = colors.onPrimary,
+                                modifier = Modifier.size(15.dp),
+                            )
+                            Spacer(Modifier.width(5.dp))
+                        }
+                        Text(
+                            text = city.name,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = if (selected) colors.onPrimary else colors.onSurface,
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    SurfaceCard(
+        title = "Unité de température",
+        subtitle = "La conversion est instantanée dans l'aperçu et le widget.",
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(20.dp))
+                .background(colors.surfaceContainerHigh)
+                .padding(4.dp),
+        ) {
+            TemperatureUnit.entries.forEach { unit ->
+                val selected = settings.weather.unit == unit
+                Surface(
+                    onClick = { viewModel.setWeatherUnit(unit) },
+                    shape = RoundedCornerShape(16.dp),
+                    color = if (selected) colors.primary else Color.Transparent,
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(
+                        text = "${unit.label} · ${unit.symbol}",
+                        color = if (selected) colors.onPrimary else colors.onSurfaceVariant,
+                        style = MaterialTheme.typography.labelLarge,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(vertical = 10.dp),
+                    )
+                }
+            }
+        }
+    }
+
+    if (isSample) {
+        InfoNote(
+            icon = Icons.Rounded.Info,
+            text = "Les données réelles s'affichent dès que la météo Open-Meteo est jointe. En attendant, l'aperçu utilise des valeurs de démonstration.",
+        )
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Agenda
+// ---------------------------------------------------------------------------------------------
+
+@Composable
+private fun CalendarConfigSection(
+    viewModel: MainViewModel,
+    settings: UserSettings,
+    events: List<CalendarEvent>,
+    hasPermission: Boolean,
+) {
+    val context = LocalContext.current
+    val colors = MaterialTheme.colorScheme
+    val config = settings.calendar
+    var title by rememberSaveable(config.title) { mutableStateOf(config.title) }
+    var days by rememberSaveable(config.daysAhead) { mutableFloatStateOf(config.daysAhead.toFloat()) }
+
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        viewModel.onCalendarPermissionResult(granted)
+    }
+    val sample = remember { CalendarRepository.sampleEvents() }
+    val useReal = hasPermission
+    val shownEvents = (if (useReal) events else sample).filter { config.showAllDay || !it.allDay }
+
+    PreviewFrame {
+        CalendarWidgetPreview(
+            events = shownEvents,
+            title = title.ifBlank { "Mon agenda" },
+            isSample = !useReal,
+        )
+    }
+
+    AccessCard(
+        granted = hasPermission,
+        icon = Icons.Rounded.CalendarMonth,
+        grantedTitle = "Calendrier connecté",
+        grantedText = "Le widget affiche vos vrais événements. Vous pouvez modifier cette autorisation dans les réglages Android.",
+        missingTitle = "Affichez vos vrais rendez-vous",
+        missingText = "Autorisez l'accès au calendrier. Sans autorisation, l'aperçu utilise des événements d'exemple et le widget affiche « Journée libre ».",
+        actionLabel = "Autoriser le calendrier",
+        onAction = { permissionLauncher.launch(Manifest.permission.READ_CALENDAR) },
+        onOpenSettings = { openAppSettings(context) },
+    )
+
+    SurfaceCard(title = "Titre du widget", subtitle = "Affiché en tête de l'agenda.") {
+        OutlinedTextField(
+            value = title,
+            onValueChange = { value ->
+                val limited = value.take(28)
+                title = limited
+                viewModel.setCalendarTitle(limited)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("Mon agenda") },
+            singleLine = true,
+            shape = RoundedCornerShape(18.dp),
+        )
+    }
+
+    SurfaceCard(
+        title = "Fenêtre de l'agenda",
+        subtitle = "Nombre de jours pris en compte pour les prochains événements.",
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "Jours à venir",
+                style = MaterialTheme.typography.titleSmall,
+                color = colors.onSurface,
+                modifier = Modifier.weight(1f),
+            )
+            Surface(shape = RoundedCornerShape(50), color = colors.primaryContainer) {
+                Text(
+                    text = "${days.roundToInt()} jour${if (days.roundToInt() > 1) "s" else ""}",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colors.onPrimaryContainer,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+            }
+        }
+        Slider(
+            value = days,
+            onValueChange = { days = it },
+            onValueChangeFinished = { viewModel.setCalendarDays(days.roundToInt()) },
+            valueRange = 1f..14f,
+            steps = 12,
+        )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("1 jour", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            Text("14 jours", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+        }
+    }
+
+    SwitchRow(
+        title = "Événements toute la journée",
+        subtitle = "Les afficher dans l'aperçu et dans le widget.",
+        checked = config.showAllDay,
+        onCheckedChange = viewModel::setCalendarShowAllDay,
+    )
+}
+
+// ---------------------------------------------------------------------------------------------
+// Musique
+// ---------------------------------------------------------------------------------------------
+
+@Composable
+private fun MusicConfigSection(
+    viewModel: MainViewModel,
+    settings: UserSettings,
+    nowPlaying: NowPlaying?,
+    hasAccess: Boolean,
+) {
+    val context = LocalContext.current
+    val config = settings.music
+    var title by rememberSaveable(config.title) { mutableStateOf(config.title) }
+    val displayed = nowPlaying ?: DemoNowPlaying
+    val isSample = nowPlaying == null
+
+    PreviewFrame {
+        MusicWidgetPreview(
+            nowPlaying = displayed,
+            showAlbumArt = config.showAlbumArt,
+            title = title.ifBlank { "À l'écoute" },
+            isSample = isSample,
+            onAction = viewModel::mediaAction,
+        )
+    }
+
+    AccessCard(
+        granted = hasAccess,
+        icon = Icons.Rounded.Notifications,
+        grantedTitle = "Contrôle des médias actif",
+        grantedText = "Le widget peut lire et piloter votre lecteur de musique actif.",
+        missingTitle = "Pilotez votre musique depuis le widget",
+        missingText = "Activez l'accès aux notifications pour Widjet. Il sert uniquement à détecter le lecteur actif et à lui envoyer lecture, pause, suivant et précédent.",
+        actionLabel = "Activer l'accès",
+        onAction = { openNotificationAccessSettings(context) },
+        onOpenSettings = { openAppSettings(context) },
+    )
+
+    SurfaceCard(title = "Titre du widget", subtitle = "Petite étiquette affichée au-dessus du morceau.") {
+        OutlinedTextField(
+            value = title,
+            onValueChange = { value ->
+                val limited = value.take(24)
+                title = limited
+                viewModel.setMusicTitle(limited)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("À l'écoute") },
+            singleLine = true,
+            shape = RoundedCornerShape(18.dp),
+        )
+    }
+
+    SwitchRow(
+        title = "Afficher la pochette",
+        subtitle = "L'illustration du morceau en cours, avec des coins très arrondis.",
+        checked = config.showAlbumArt,
+        onCheckedChange = viewModel::setMusicShowAlbumArt,
+    )
+
+    InfoNote(
+        icon = Icons.Rounded.Info,
+        text = "Sans lecteur actif, l'aperçu affiche une démo. Le widget réel indique « Aucune lecture » et ouvre Widjet au toucher. La pochette provient du lecteur en cours.",
+    )
+}
+
+// ---------------------------------------------------------------------------------------------
+// Raccourcis
+// ---------------------------------------------------------------------------------------------
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ShortcutsConfigSection(
+    viewModel: MainViewModel,
+    settings: UserSettings,
+    apps: List<InstalledApp>,
+) {
+    val config = settings.shortcuts
+    val colors = MaterialTheme.colorScheme
+    var title by rememberSaveable(config.title) { mutableStateOf(config.title) }
+    var pickerIndex by remember { mutableStateOf<Int?>(null) }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    PreviewFrame {
+        ShortcutsWidgetPreview(
+            config = config.copy(title = title.ifBlank { "Accès rapides" }),
+            apps = apps,
+            onSlotClick = { index -> pickerIndex = index },
+        )
+    }
+
+    SurfaceCard(title = "Titre du widget", subtitle = "Affiché en haut du bloc de raccourcis.") {
+        OutlinedTextField(
+            value = title,
+            onValueChange = { value ->
+                val limited = value.take(28)
+                title = limited
+                viewModel.setShortcutsTitle(limited)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("Accès rapides") },
+            singleLine = true,
+            shape = RoundedCornerShape(18.dp),
+        )
+    }
+
+    SurfaceCard(
+        title = "Vos raccourcis",
+        subtitle = "Touchez une tuile pour choisir une action rapide ou une application installée sur votre téléphone.",
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            listOf(listOf(0, 1), listOf(2, 3)).forEach { row ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    row.forEach { index ->
+                        val slot = config.slots.getOrNull(index) ?: ShortcutsConfig.DEFAULT_SLOTS[index]
+                        ShortcutEditTile(
+                            index = index,
+                            slot = slot,
+                            apps = apps,
+                            onClick = { pickerIndex = index },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    InfoNote(
+        icon = Icons.Rounded.Info,
+        text = "Chaque tuile ouvre l'action ou l'application choisie. Si une application est désinstallée, le raccourci ouvre Widjet à la place.",
+    )
+
+    if (pickerIndex != null) {
+        ModalBottomSheet(
+            onDismissRequest = { pickerIndex = null },
+            sheetState = sheetState,
+            shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+            containerColor = colors.surfaceContainerLow,
+        ) {
+            ShortcutPickerSheet(
+                apps = apps,
+                onDismiss = { pickerIndex = null },
+                onAction = { action ->
+                    pickerIndex?.let { index ->
+                        viewModel.setShortcut(
+                            index,
+                            ShortcutSlot(action.defaultLabel, ShortcutType.ACTION, action.key),
+                        )
+                    }
+                    pickerIndex = null
+                },
+                onApp = { app ->
+                    pickerIndex?.let { index ->
+                        viewModel.setShortcut(
+                            index,
+                            ShortcutSlot(app.label.take(16), ShortcutType.APP, app.packageName, app.className),
+                        )
+                    }
+                    pickerIndex = null
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun ShortcutEditTile(
+    index: Int,
+    slot: ShortcutSlot,
+    apps: List<InstalledApp>,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(22.dp),
+        color = colors.surfaceContainerHigh,
+        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.45f)),
+        modifier = modifier,
+    ) {
+        Column(Modifier.padding(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(42.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(colors.primaryContainer),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    ShortcutSlotIcon(slot = slot, apps = apps, modifier = Modifier.size(24.dp))
+                }
+                Spacer(Modifier.weight(1f))
+                Icon(
+                    imageVector = Icons.Rounded.Edit,
+                    contentDescription = "Modifier le raccourci ${index + 1}",
+                    tint = colors.onSurfaceVariant,
+                    modifier = Modifier.size(18.dp),
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(
+                text = "RACCOURCI ${index + 1}",
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.onSurfaceVariant,
+            )
+            Text(
+                text = slot.label,
+                style = MaterialTheme.typography.titleSmall,
+                color = colors.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 2.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ShortcutPickerSheet(
+    apps: List<InstalledApp>,
+    onDismiss: () -> Unit,
+    onAction: (QuickAction) -> Unit,
+    onApp: (InstalledApp) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    LazyColumn(
+        modifier = Modifier.fillMaxWidth().navigationBarsPadding(),
+        contentPadding = PaddingValues(bottom = 24.dp),
+    ) {
+        item {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 20.dp, end = 10.dp, top = 2.dp, bottom = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "Choisir un raccourci",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = colors.onSurface,
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(onClick = onDismiss) {
+                    Icon(Icons.Rounded.Close, contentDescription = "Fermer", tint = colors.onSurface)
+                }
+            }
+        }
+        item {
+            Text(
+                text = "ACTIONS RAPIDES",
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.sp),
+                color = colors.primary,
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 6.dp),
+            )
+        }
+        items(QuickAction.all) { action ->
+            PickerRow(
+                label = action.defaultLabel,
+                subtitle = "Action intégrée",
+                icon = {
+                    Icon(
+                        painter = painterResource(action.iconRes),
+                        contentDescription = null,
+                        tint = colors.onPrimaryContainer,
+                        modifier = Modifier.size(24.dp),
+                    )
+                },
+                onClick = { onAction(action) },
+            )
+        }
+        item {
+            Text(
+                text = "APPLICATIONS INSTALLÉES",
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.sp),
+                color = colors.primary,
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 6.dp),
+            )
+        }
+        if (apps.isEmpty()) {
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(20.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        text = "Chargement des applications…",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                }
+            }
+        } else {
+            items(apps.take(80)) { app ->
+                val icon = app.icon
+                PickerRow(
+                    label = app.label,
+                    subtitle = app.packageName,
+                    icon = {
+                        if (icon != null) {
+                            Image(
+                                bitmap = icon.asImageBitmap(),
+                                contentDescription = null,
+                                modifier = Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)),
+                            )
+                        } else {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_shortcut_app),
+                                contentDescription = null,
+                                tint = colors.onPrimaryContainer,
+                                modifier = Modifier.size(24.dp),
+                            )
+                        }
+                    },
+                    onClick = { onApp(app) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PickerRow(
+    label: String,
+    subtitle: String,
+    icon: @Composable () -> Unit,
+    onClick: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 20.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(44.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(colors.primaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            icon()
+        }
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.titleSmall,
+                color = colors.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Icon(
+            imageVector = Icons.Rounded.ChevronRight,
+            contentDescription = null,
+            tint = colors.onSurfaceVariant,
+            modifier = Modifier.size(18.dp),
+        )
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Composants partagés
+// ---------------------------------------------------------------------------------------------
+
+@Composable
+private fun PreviewFrame(content: @Composable () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(34.dp),
+        color = colors.surfaceContainer,
+        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Box(Modifier.padding(10.dp)) { content() }
+    }
+}
+
+@Composable
+private fun SurfaceCard(
+    title: String,
+    subtitle: String,
+    content: @Composable () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(28.dp),
+        color = colors.surfaceContainerLow,
+        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(18.dp)) {
+            Text(text = title, style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
+            if (subtitle.isNotBlank()) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 3.dp, bottom = 14.dp),
+                )
+            } else {
+                Spacer(Modifier.height(14.dp))
+            }
+            content()
+        }
+    }
+}
+
+@Composable
+private fun SwitchRow(
+    title: String,
+    subtitle: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(28.dp),
+        color = colors.surfaceContainerLow,
+        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(18.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(text = title, style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
+            Spacer(Modifier.width(12.dp))
+            Switch(checked = checked, onCheckedChange = onCheckedChange)
+        }
+    }
+}
+
+@Composable
+private fun InfoNote(icon: ImageVector, text: String) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(22.dp),
+        color = colors.secondaryContainer.copy(alpha = 0.55f),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.Top) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = colors.onSecondaryContainer,
+                modifier = Modifier.size(20.dp),
+            )
+            Spacer(Modifier.width(10.dp))
+            Text(
+                text = text,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSecondaryContainer,
+            )
+        }
+    }
+}
+
+@Composable
+private fun AccessCard(
+    granted: Boolean,
+    icon: ImageVector,
+    grantedTitle: String,
+    grantedText: String,
+    missingTitle: String,
+    missingText: String,
+    actionLabel: String,
+    onAction: () -> Unit,
+    onOpenSettings: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    val container = if (granted) colors.primaryContainer.copy(alpha = 0.65f) else colors.surfaceContainerLow
+    val content = if (granted) colors.onPrimaryContainer else colors.onSurface
+    val supporting = if (granted) colors.onPrimaryContainer.copy(alpha = 0.82f) else colors.onSurfaceVariant
+
+    Surface(
+        shape = RoundedCornerShape(28.dp),
+        color = container,
+        border = BorderStroke(
+            1.dp,
+            if (granted) colors.primary.copy(alpha = 0.35f) else colors.outlineVariant.copy(alpha = 0.6f),
+        ),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(18.dp)) {
+            Row(verticalAlignment = Alignment.Top) {
+                Box(
+                    modifier = Modifier
+                        .size(42.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(if (granted) colors.primary else colors.secondaryContainer),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = if (granted) Icons.Rounded.CheckCircle else icon,
+                        contentDescription = null,
+                        tint = if (granted) colors.onPrimary else colors.onSecondaryContainer,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        text = if (granted) grantedTitle else missingTitle,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = content,
+                    )
+                    Text(
+                        text = if (granted) grantedText else missingText,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = supporting,
+                        modifier = Modifier.padding(top = 3.dp),
+                    )
+                }
+            }
+            if (!granted) {
+                Spacer(Modifier.height(12.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Button(
+                        onClick = onAction,
+                        shape = RoundedCornerShape(16.dp),
+                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                    ) {
+                        Text(actionLabel, style = MaterialTheme.typography.labelLarge)
+                    }
+                    Spacer(Modifier.width(6.dp))
+                    TextButton(onClick = onOpenSettings) {
+                        Text("Réglages", style = MaterialTheme.typography.labelLarge)
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun openAppSettings(context: Context) {
+    val intent = Intent(
+        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+        Uri.fromParts("package", context.packageName, null),
+    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(intent) }
+}
+
+private fun openNotificationAccessSettings(context: Context) {
+    val intent = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(intent) }
+}

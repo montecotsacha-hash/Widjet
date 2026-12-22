@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/weather_partly_cloudy_night_base">
+    <target android:name="stars" android:animation="@anim/weather_twinkle" />
+    <target android:name="cloud" android:animation="@anim/weather_drift" />
+</animated-vector>

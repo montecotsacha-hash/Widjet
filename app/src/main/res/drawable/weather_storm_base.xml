@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#FFDCE7FF"
+        android:pathData="M22,41 C16.5,41 12,36.5 12,31 C12,26 15.5,21.9 20.3,21.1 C22.2,15.6 27.5,12 33.5,12 C41.3,12 47.5,18.2 47.5,26 C51.1,26.7 54,29.9 54,33.8 C54,37.8 50.7,41 46.7,41 Z" />
+    <group android:name="drops">
+        <path
+            android:fillColor="#FFFFE066"
+            android:pathData="M34,42 L26,53 L32,53 L29,62 L41,48 L35,48 L39,42 Z" />
+        <path
+            android:pathData="M18,46 L16,52 M47,46 L45,52"
+            android:strokeColor="#FFAEDFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="2.8" />
+    </group>
+</vector>

@@ -1,0 +1,46 @@
+package com.widjet.app
+
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.widjet.app.ui.MainViewModel
+import com.widjet.app.ui.WidjetApp
+import com.widjet.app.ui.theme.WidjetTheme
+
+class MainActivity : ComponentActivity() {
+
+    private val viewModel: MainViewModel by viewModels { MainViewModel.Factory(application) }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        handleIntent(intent)
+        setContent {
+            val settings by viewModel.settings.collectAsState()
+            WidjetTheme(theme = settings.theme) {
+                WidjetApp(viewModel)
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIntent(intent)
+    }
+
+    private fun handleIntent(intent: Intent?) {
+        val key = intent?.getStringExtra(EXTRA_OPEN_WIDGET) ?: return
+        viewModel.openConfigByKey(key)
+        intent.removeExtra(EXTRA_OPEN_WIDGET)
+    }
+
+    companion object {
+        const val EXTRA_OPEN_WIDGET = "com.widjet.app.extra.OPEN_WIDGET"
+    }
+}

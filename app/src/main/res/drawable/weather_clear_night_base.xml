@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <group android:name="stars">
+        <path
+            android:fillColor="#FFFFF3C4"
+            android:pathData="M14,14 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0 M51,13 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0 M55,27 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M17,52 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M46,56 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
+    </group>
+    <path
+        android:fillColor="#FFEEF3FF"
+        android:pathData="M38,13 A20,20 0 1,0 52,48 A16,16 0 1,1 38,13 Z" />
+</vector>
