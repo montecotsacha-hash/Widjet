@@ -38,6 +38,7 @@ import kotlinx.coroutines.launch
 sealed interface Screen {
     data object Home : Screen
     data object Theme : Screen
+    data object Guide : Screen
     data class Config(val type: WidgetType) : Screen
 }
 
@@ -107,6 +108,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun openTheme() {
         _screen.value = Screen.Theme
+    }
+
+    fun openGuide() {
+        _screen.value = Screen.Guide
+    }
+
+    fun selectTab(target: Screen) {
+        if (target is Screen.Home || target is Screen.Theme || target is Screen.Guide) {
+            _screen.value = target
+        }
     }
 
     fun goHome() {

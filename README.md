@@ -16,20 +16,40 @@
 
 <p align="center">
   <a href="https://github.com/montecotsacha-hash/Widjet/releases/latest">
-    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v1.0.0-7A2E0B?style=for-the-badge" alt="Télécharger l'APK">
+    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v1.1.0-7A2E0B?style=for-the-badge" alt="Télécharger l'APK">
   </a>
 </p>
 
 ---
 
+## 🆕 Quoi de neuf dans la v1.1.0 ?
+
+Notre interface s'inspire maintenant de **Newthing Widjets Pro** : plus simple, plus fluide, plus agréable. 🎉
+
+- 🧭 **Barre de navigation flottante** : trois onglets (Widgets, Apparence, Guide) et un glissement du doigt pour passer de l'un à l'autre.
+- ⭕ **Filtres ronds** : Météo, Agenda, Musique, Raccourcis… touchez une catégorie pour voir le widget en grand.
+- 🧱 **Grille en deux colonnes** : des cartes de tailles différentes qui s'animent quand on change de filtre.
+- 📜 **Défilement fluide** : le grand titre et les filtres défilent avec la grille pour laisser toute la place aux widgets.
+- 📖 **Nouvel onglet Guide** : ajouter un widget en trois étapes simples, avec les autorisations expliquées.
+- 🌈 **Material You au centre** : les couleurs du téléphone s'appliquent partout, y compris à la barre de navigation.
+
 ## 📸 Aperçu de l'application
 
 <table align="center">
   <tr>
-    <td align="center"><img src="docs/screenshots/accueil.jpg" width="230" alt="Accueil de Widjet"><br><sub><b>🏠 Accueil</b></sub></td>
-    <td align="center"><img src="docs/screenshots/widgets.jpg" width="230" alt="Météo et agenda"><br><sub><b>🌤️ Météo & Agenda</b></sub></td>
-    <td align="center"><img src="docs/screenshots/widgets-2.jpg" width="230" alt="Musique et raccourcis"><br><sub><b>🎵 Musique & Raccourcis</b></sub></td>
-    <td align="center"><img src="docs/screenshots/apparence.jpg" width="230" alt="Écran Apparence"><br><sub><b>🎨 Apparence</b></sub></td>
+    <td align="center"><img src="docs/screenshots/accueil.jpg" width="215" alt="Accueil de Widjet"><br><sub><b>🏠 Widgets</b></sub></td>
+    <td align="center"><img src="docs/screenshots/widgets.jpg" width="215" alt="Grille des widgets"><br><sub><b>🧱 La grille en 2 colonnes</b></sub></td>
+    <td align="center"><img src="docs/screenshots/material-you.jpg" width="215" alt="Accueil en Material You"><br><sub><b>🌈 Mode Material You</b></sub></td>
+    <td align="center"><img src="docs/screenshots/apparence.jpg" width="215" alt="Écran Apparence"><br><sub><b>🎨 Apparence</b></sub></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/filtre.jpg" width="215" alt="Filtre Agenda"><br><sub><b>⭕ Filtre Agenda</b><br>Aperçu complet + configurer</sub></td>
+    <td align="center"><img src="docs/screenshots/config-meteo.jpg" width="215" alt="Configuration du widget Météo"><br><sub><b>🌦️ Configurer la météo</b><br>Ville, unité, aperçu en direct</sub></td>
+    <td align="center"><img src="docs/screenshots/config-raccourcis.jpg" width="215" alt="Configuration du widget Raccourcis"><br><sub><b>📲 Configurer les raccourcis</b><br>Actions et applications</sub></td>
+    <td align="center"><img src="docs/screenshots/guide.jpg" width="215" alt="Onglet Guide"><br><sub><b>📖 Guide en 3 étapes</b></sub></td>
   </tr>
 </table>
 
@@ -39,15 +59,6 @@
   <tr>
     <td align="center"><img src="docs/screenshots/ecran-accueil-1.jpg" width="300" alt="Widgets météo et agenda sur l'écran d'accueil"><br><sub><b>🌤️ Météo + 📅 Agenda</b></sub></td>
     <td align="center"><img src="docs/screenshots/ecran-accueil-2.jpg" width="300" alt="Widgets musique et raccourcis sur l'écran d'accueil"><br><sub><b>🎵 Musique + ⚡ Raccourcis</b></sub></td>
-  </tr>
-</table>
-
-## ⚙️ Configuration simple
-
-<table align="center">
-  <tr>
-    <td align="center"><img src="docs/screenshots/config-meteo.jpg" width="280" alt="Configuration du widget Météo"><br><sub><b>🌦️ Configurer la météo</b><br>Ville, unité, aperçu en direct</sub></td>
-    <td align="center"><img src="docs/screenshots/config-raccourcis.jpg" width="280" alt="Configuration du widget Raccourcis"><br><sub><b>📲 Configurer les raccourcis</b><br>Appliquez vos apps et actions préférées</sub></td>
   </tr>
 </table>
 
@@ -62,6 +73,13 @@
 | 🎵 **Musique** | Pochette, titre, artiste, lecture/pause, précédent et suivant. | Se connecte à votre lecteur actif. Sans lecture, il affiche « Aucune lecture ». |
 | ⚡ **Raccourcis** | Quatre accès rapides vers des applications installées ou des actions intégrées. | Horloge, messages, caméra, internet et bien d'autres, à choisir en un toucher. |
 
+## 🧭 Les menus
+
+- 🏠 **Widgets** : la galerie principale avec les filtres ronds et la grille en deux colonnes. Touchez une carte pour configurer le widget, ou un filtre pour l'agrandir.
+- 🎨 **Apparence** : Material You, mode clair / sombre / système et six palettes signature.
+- 📖 **Guide** : trois étapes pour ajouter un widget, et le détail des autorisations.
+- 🔄 **Gestes fluides** : glissez horizontalement entre les onglets et faites défiler la galerie en douceur.
+
 ## 🎨 Material You
 
 - 🌈 **Thème dynamique** : les couleurs viennent du fond d'écran et du thème Android.
@@ -75,9 +93,9 @@
 ## 📲 Installation
 
 1. ⬇️ Ouvrez la page des [**Releases**](https://github.com/montecotsacha-hash/Widjet/releases/latest).
-2. 📦 Téléchargez le fichier **`Widjet-v1.0.0.apk`**.
+2. 📦 Téléchargez le fichier **`Widjet-v1.1.0.apk`**.
 3. 📱 Ouvrez le fichier sur votre téléphone Android et autorisez l'installation depuis cette source si Android le demande.
-4. 🚀 Lancez **Widjet**, configurez un widget, puis touchez **« Ajouter à l'écran d'accueil »**.
+4. 🚀 Lancez **Widjet**, choisissez un widget, configurez-le, puis touchez **« Ajouter à l'écran d'accueil »**.
 
 > 💡 Android 8.0 (API 26) ou plus récent est nécessaire.
 > L'APK de la release est une version de développement signée pour l'installation directe, pas pour le Play Store.
@@ -102,7 +120,6 @@ Vous pouvez refuser ces autorisations : les widgets concernés utilisent alors u
 - 🌦️ **Open-Meteo** (aucune clé API)
 - 💾 **DataStore** pour les préférences
 - 🔄 **WorkManager** pour les mises à jour intelligentes
-- 🖼️ **Coil** pour les pochettes de musique
 
 ## 🚀 Compiler le projet
 
@@ -124,7 +141,8 @@ Widjet/
 │       ├── java/com/widjet/app/
 │       │   ├── core/          # Modèles et thème
 │       │   ├── data/          # Météo, agenda, musique, préférences
-│       │   ├── ui/            # Accueil, apparence, configuration
+│       │   ├── ui/            # Accueil, apparence, guide, configuration
+│       │   │   └── components/# Aperçus et éléments d'interface
 │       │   ├── widgets/       # Les 4 widgets Glance
 │       │   └── work/          # Mises à jour en arrière-plan
 │       └── res/               # Icônes, animations, aperçus launcher
@@ -134,10 +152,7 @@ Widjet/
 
 ## 🎯 Direction artistique
 
-Widjet s'inspire de **Newthing Widjets Pro** pour l'interface : menus simples, barre de navigation claire, animations de défilement fluides, thème **Material You** et simplicité avant tout. Les widgets et le code restent propres à Widjet.
-
-- ✅ **v1.0.0** — application complète, 4 widgets, thème Material You, APK disponible.
-- 🔜 **Prochaines versions** — barre de navigation et animations de défilement inspirées de Newthing Widjets Pro, puis nouvelles améliorations à chaque release.
+L'interface de Widjet s'inspire de **Newthing Widjets Pro** : menus simples, barre de navigation en bas, animations de défilement fluides, thème **Material You** et simplicité avant tout. Les widgets et le code restent propres à Widjet.
 
 ## 📦 Releases
 
@@ -145,6 +160,7 @@ Chaque version importante du projet a sa release GitHub avec l'APK joint.
 
 | Version | Date | Points forts |
 | :--- | :--- | :--- |
+| 🆕 **v1.1.0** | 22 décembre 2026 | Interface inspirée de Newthing Widjets Pro : barre de navigation à 3 onglets, filtres ronds, grille en 2 colonnes, onglet Guide, Material You. |
 | 🎉 **v1.0.0** | 22 décembre 2026 | Première version complète : météo, agenda, musique, raccourcis, Material You, palettes, APK. |
 
 ---
