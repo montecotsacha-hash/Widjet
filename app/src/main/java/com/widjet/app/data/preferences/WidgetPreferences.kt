@@ -13,7 +13,15 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.widjet.app.core.model.CalendarConfig
 import com.widjet.app.core.model.City
+import com.widjet.app.core.model.DiceConfig
+import com.widjet.app.core.model.HydrationConfig
+import com.widjet.app.core.model.MonthConfig
 import com.widjet.app.core.model.MusicConfig
+import com.widjet.app.core.model.NoteConfig
+import com.widjet.app.core.model.PhotoConfig
+import com.widjet.app.core.model.QuoteConfig
+import com.widjet.app.core.model.SearchConfig
+import com.widjet.app.core.model.SearchEngine
 import com.widjet.app.core.model.Palette
 import com.widjet.app.core.model.ShortcutSlot
 import com.widjet.app.core.model.ShortcutType
@@ -72,6 +80,34 @@ class WidgetPreferences(private val context: Context) {
 
     suspend fun updateShortcuts(block: (ShortcutsConfig) -> ShortcutsConfig) {
         dataStore.edit { prefs -> prefs[KeyShortcuts] = encodeShortcuts(block(prefs.toShortcuts())) }
+    }
+
+    suspend fun updateHydration(block: (HydrationConfig) -> HydrationConfig) {
+        dataStore.edit { prefs -> prefs.writeHydration(block(prefs.toHydration())) }
+    }
+
+    suspend fun updateQuote(block: (QuoteConfig) -> QuoteConfig) {
+        dataStore.edit { prefs -> prefs.writeQuote(block(prefs.toQuote())) }
+    }
+
+    suspend fun updateNote(block: (NoteConfig) -> NoteConfig) {
+        dataStore.edit { prefs -> prefs.writeNote(block(prefs.toNote())) }
+    }
+
+    suspend fun updatePhoto(block: (PhotoConfig) -> PhotoConfig) {
+        dataStore.edit { prefs -> prefs.writePhoto(block(prefs.toPhoto())) }
+    }
+
+    suspend fun updateSearch(block: (SearchConfig) -> SearchConfig) {
+        dataStore.edit { prefs -> prefs.writeSearch(block(prefs.toSearch())) }
+    }
+
+    suspend fun updateMonth(block: (MonthConfig) -> MonthConfig) {
+        dataStore.edit { prefs -> prefs.writeMonth(block(prefs.toMonth())) }
+    }
+
+    suspend fun updateDice(block: (DiceConfig) -> DiceConfig) {
+        dataStore.edit { prefs -> prefs.writeDice(block(prefs.toDice())) }
     }
 
     suspend fun saveWeatherSnapshot(snapshot: WeatherSnapshot) {
@@ -175,12 +211,87 @@ class WidgetPreferences(private val context: Context) {
         return List(4) { index -> slots.getOrElse(index) { defaults[index] } }
     }
 
+    private fun Preferences.toHydration(): HydrationConfig = HydrationConfig(
+        goalGlasses = (this[KeyHydrationGoal] ?: 8).coerceIn(4, 16),
+        count = (this[KeyHydrationCount] ?: 0).coerceIn(0, 99),
+        date = this[KeyHydrationDate] ?: "",
+    )
+
+    private fun MutablePreferences.writeHydration(config: HydrationConfig) {
+        this[KeyHydrationGoal] = config.goalGlasses.coerceIn(4, 16)
+        this[KeyHydrationCount] = config.count.coerceIn(0, 99)
+        this[KeyHydrationDate] = config.date
+    }
+
+    private fun Preferences.toQuote(): QuoteConfig = QuoteConfig(
+        index = (this[KeyQuoteIndex] ?: 0).coerceAtLeast(0),
+        showAuthor = this[KeyQuoteAuthor] ?: true,
+    )
+
+    private fun MutablePreferences.writeQuote(config: QuoteConfig) {
+        this[KeyQuoteIndex] = config.index.coerceAtLeast(0)
+        this[KeyQuoteAuthor] = config.showAuthor
+    }
+
+    private fun Preferences.toNote(): NoteConfig = NoteConfig(
+        title = this[KeyNoteTitle] ?: "Ma note",
+        text = this[KeyNoteText] ?: "Touchez pour écrire votre première note.",
+    )
+
+    private fun MutablePreferences.writeNote(config: NoteConfig) {
+        this[KeyNoteTitle] = config.title
+        this[KeyNoteText] = config.text
+    }
+
+    private fun Preferences.toPhoto(): PhotoConfig = PhotoConfig(
+        uri = this[KeyPhotoUri] ?: "",
+        caption = this[KeyPhotoCaption] ?: "",
+    )
+
+    private fun MutablePreferences.writePhoto(config: PhotoConfig) {
+        this[KeyPhotoUri] = config.uri
+        this[KeyPhotoCaption] = config.caption
+    }
+
+    private fun Preferences.toSearch(): SearchConfig = SearchConfig(
+        title = this[KeySearchTitle] ?: "Rechercher",
+        engine = SearchEngine.fromKey(this[KeySearchEngine]),
+    )
+
+    private fun MutablePreferences.writeSearch(config: SearchConfig) {
+        this[KeySearchTitle] = config.title
+        this[KeySearchEngine] = config.engine.key
+    }
+
+    private fun Preferences.toMonth(): MonthConfig = MonthConfig(
+        startMonday = this[KeyMonthMonday] ?: true,
+    )
+
+    private fun MutablePreferences.writeMonth(config: MonthConfig) {
+        this[KeyMonthMonday] = config.startMonday
+    }
+
+    private fun Preferences.toDice(): DiceConfig = DiceConfig(
+        value = (this[KeyDiceValue] ?: 5).coerceIn(1, 6),
+    )
+
+    private fun MutablePreferences.writeDice(config: DiceConfig) {
+        this[KeyDiceValue] = config.value.coerceIn(1, 6)
+    }
+
     private fun Preferences.toUserSettings(): UserSettings = UserSettings(
         theme = toTheme(),
         weather = WeatherConfig(city = toCity(), unit = TemperatureUnit.fromKey(this[KeyWeatherUnit])),
         calendar = toCalendar(),
         music = toMusic(),
         shortcuts = toShortcuts(),
+        hydration = toHydration(),
+        quote = toQuote(),
+        note = toNote(),
+        photo = toPhoto(),
+        search = toSearch(),
+        month = toMonth(),
+        dice = toDice(),
     )
 
     private companion object {
@@ -204,6 +315,20 @@ class WidgetPreferences(private val context: Context) {
         val KeyMusicArt = booleanPreferencesKey("music_art")
 
         val KeyShortcuts = stringPreferencesKey("shortcuts_json")
+
+        val KeyHydrationGoal = intPreferencesKey("hydration_goal")
+        val KeyHydrationCount = intPreferencesKey("hydration_count")
+        val KeyHydrationDate = stringPreferencesKey("hydration_date")
+        val KeyQuoteIndex = intPreferencesKey("quote_index")
+        val KeyQuoteAuthor = booleanPreferencesKey("quote_author")
+        val KeyNoteTitle = stringPreferencesKey("note_title")
+        val KeyNoteText = stringPreferencesKey("note_text")
+        val KeyPhotoUri = stringPreferencesKey("photo_uri")
+        val KeyPhotoCaption = stringPreferencesKey("photo_caption")
+        val KeySearchTitle = stringPreferencesKey("search_title")
+        val KeySearchEngine = stringPreferencesKey("search_engine")
+        val KeyMonthMonday = booleanPreferencesKey("month_monday")
+        val KeyDiceValue = intPreferencesKey("dice_value")
 
         val KeyWeatherCache = stringPreferencesKey("weather_cache_json")
         val KeyWeatherCacheTime = longPreferencesKey("weather_cache_time")

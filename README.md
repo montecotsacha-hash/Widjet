@@ -11,23 +11,35 @@
 
 <p align="center">
   ✨ <b>Widjet</b> transforme votre écran d'accueil avec des widgets modernes, beaux et vraiment utiles.<br>
-  Météo, agenda, musique et raccourcis : tout est personnalisable et suit le thème Material You de votre téléphone.
+  Météo, agenda, musique, raccourcis, batterie, hydratation, photo et bien plus : 13 widgets personnalisables qui suivent le thème Material You de votre téléphone.
 </p>
 
 <p align="center">
   <a href="https://github.com/montecotsacha-hash/Widjet/releases/latest">
-    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v1.1.0-7A2E0B?style=for-the-badge" alt="Télécharger l'APK">
+    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v1.2.0-7A2E0B?style=for-the-badge" alt="Télécharger l'APK">
   </a>
 </p>
 
 ---
 
-## 🆕 Quoi de neuf dans la v1.1.0 ?
+## 🆕 Quoi de neuf dans la v1.2.0 ?
 
-Notre interface s'inspire maintenant de **Newthing Widjets Pro** : plus simple, plus fluide, plus agréable. 🎉
+Neuf nouveaux widgets rejoignent Widjet, pour un total de **13 widgets** ! 🎉
+
+- 🔋 **Batterie** : niveau, état de charge et température, avec une barre élégante.
+- 📊 **Système** : batterie, stockage et mémoire en un coup d'œil, avec trois barres de progression.
+- 💧 **Hydratation** : compteur de verres du jour avec boutons « + » et « − » directement sur le widget.
+- 💬 **Citation** : une citation inspirante à changer d'un simple toucher.
+- 📝 **Note** : un bloc-notes personnel avec titre et texte, modifiable depuis Widjet.
+- 🖼️ **Photo** : affichez votre photo préférée avec une légende, choisie via le sélecteur Android.
+- 🔎 **Recherche** : accès instantané à Google, Bing, DuckDuckGo ou Qwant.
+- 🗓️ **Mois** : calendrier complet du mois, aujourd'hui mis en avant, semaine au choix.
+- 🎲 **Dé** : un dé interactif de 1 à 6 à relancer d'un toucher.
+
+Les atouts de la v1.1.0 (interface inspirée de **Newthing Widjets Pro**) restent bien sûr au programme :
 
 - 🧭 **Barre de navigation flottante** : trois onglets (Widgets, Apparence, Guide) et un glissement du doigt pour passer de l'un à l'autre.
-- ⭕ **Filtres ronds** : Météo, Agenda, Musique, Raccourcis… touchez une catégorie pour voir le widget en grand.
+- ⭕ **Filtres ronds** : 13 catégories + « Tous », qui défilent horizontalement. Touchez-en une pour voir le widget en grand.
 - 🧱 **Grille en deux colonnes** : des cartes de tailles différentes qui s'animent quand on change de filtre.
 - 📜 **Défilement fluide** : le grand titre et les filtres défilent avec la grille pour laisser toute la place aux widgets.
 - 📖 **Nouvel onglet Guide** : ajouter un widget en trois étapes simples, avec les autorisations expliquées.
@@ -53,6 +65,17 @@ Notre interface s'inspire maintenant de **Newthing Widjets Pro** : plus simple, 
   </tr>
 </table>
 
+## 🆕 Les nouveaux widgets en images
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/filtre-hydratation.jpg" width="215" alt="Filtre Hydratation"><br><sub><b>💧 Filtre Hydratation</b><br>Aperçu complet + configurer</sub></td>
+    <td align="center"><img src="docs/screenshots/filtre-de.jpg" width="215" alt="Filtre Dé"><br><sub><b>🎲 Filtre Dé</b><br>Aperçu complet + configurer</sub></td>
+    <td align="center"><img src="docs/screenshots/config-photo.jpg" width="215" alt="Configuration du widget Photo"><br><sub><b>🖼️ Configurer la photo</b><br>Sélecteur Android + aperçu</sub></td>
+    <td align="center"><img src="docs/screenshots/config-hydratation.jpg" width="215" alt="Configuration du widget Hydratation"><br><sub><b>💧 Configurer l'hydratation</b><br>Objectif et boutons + / −</sub></td>
+  </tr>
+</table>
+
 ## 🪄 Sur votre écran d'accueil
 
 <table align="center">
@@ -72,10 +95,19 @@ Notre interface s'inspire maintenant de **Newthing Widjets Pro** : plus simple, 
 | 📅 **Agenda** | Vos rendez-vous du jour, navigation entre les jours et titre personnalisé. | Utilise le calendrier Android après autorisation. Sans accès, un aperçu marqué « APERÇU » est affiché. |
 | 🎵 **Musique** | Pochette, titre, artiste, lecture/pause, précédent et suivant. | Se connecte à votre lecteur actif. Sans lecture, il affiche « Aucune lecture ». |
 | ⚡ **Raccourcis** | Quatre accès rapides vers des applications installées ou des actions intégrées. | Horloge, messages, caméra, internet et bien d'autres, à choisir en un toucher. |
+| 🔋 **Batterie** | Niveau de la batterie, état de charge, température et barre de progression. | Se met à jour à l'ouverture de Widjet et à chaque actualisation. Aucune autorisation. |
+| 📊 **Système** | Batterie, stockage et mémoire avec trois barres de progression. | Informations lues directement sur le téléphone, sans autorisation. |
+| 💧 **Hydratation** | Compteur de verres du jour avec boutons « + » et « − » sur le widget. | Objectif de 4 à 16 verres, remise à zéro automatique chaque jour. |
+| 💬 **Citation** | Une citation française inspirante, avec ou sans l'auteur. | 20 citations au choix, bouton « Autre » pour en découvrir une nouvelle. |
+| 📝 **Note** | Un bloc-notes personnel avec titre et texte sur plusieurs lignes. | Titre (24 caractères) et texte (220 caractères) modifiables depuis Widjet. |
+| 🖼️ **Photo** | Votre photo préférée avec une légende, ou en plein cadre. | Image choisie via le sélecteur Android, sans accès à toute la galerie. |
+| 🔎 **Recherche** | Un bouton de recherche rapide vers votre moteur favori. | Google, Bing, DuckDuckGo ou Qwant, avec titre personnalisable. |
+| 🗓️ **Mois** | Le calendrier du mois en cours, aujourd'hui mis en avant. | Semaine commençant le lundi ou le dimanche, mise à jour chaque mois. |
+| 🎲 **Dé** | Un dé interactif de 1 à 6. | Touchez le widget pour relancer le dé. |
 
 ## 🧭 Les menus
 
-- 🏠 **Widgets** : la galerie principale avec les filtres ronds et la grille en deux colonnes. Touchez une carte pour configurer le widget, ou un filtre pour l'agrandir.
+- 🏠 **Widgets** : la galerie principale avec les filtres ronds (13 widgets) et la grille en deux colonnes. Touchez une carte pour configurer le widget, ou un filtre pour l'agrandir.
 - 🎨 **Apparence** : Material You, mode clair / sombre / système et six palettes signature.
 - 📖 **Guide** : trois étapes pour ajouter un widget, et le détail des autorisations.
 - 🔄 **Gestes fluides** : glissez horizontalement entre les onglets et faites défiler la galerie en douceur.
@@ -93,7 +125,7 @@ Notre interface s'inspire maintenant de **Newthing Widjets Pro** : plus simple, 
 ## 📲 Installation
 
 1. ⬇️ Ouvrez la page des [**Releases**](https://github.com/montecotsacha-hash/Widjet/releases/latest).
-2. 📦 Téléchargez le fichier **`Widjet-v1.1.0.apk`**.
+2. 📦 Téléchargez le fichier **`Widjet-v1.2.0.apk`**.
 3. 📱 Ouvrez le fichier sur votre téléphone Android et autorisez l'installation depuis cette source si Android le demande.
 4. 🚀 Lancez **Widjet**, choisissez un widget, configurez-le, puis touchez **« Ajouter à l'écran d'accueil »**.
 
@@ -109,6 +141,8 @@ Notre interface s'inspire maintenant de **Newthing Widjets Pro** : plus simple, 
 | 🔔 **Accès aux notifications** | Lire les commandes du lecteur musique actif. Aucune notification n'est conservée. |
 
 Vous pouvez refuser ces autorisations : les widgets concernés utilisent alors un aperçu ou masquent les informations indisponibles.
+
+> 🖼️ Le widget **Photo** passe par le sélecteur de photos d'Android : Widjet n'accède qu'à l'image que vous choisissez, sans demander l'accès à toute la galerie.
 
 ---
 
@@ -140,10 +174,10 @@ Widjet/
 │   └── src/main/
 │       ├── java/com/widjet/app/
 │       │   ├── core/          # Modèles et thème
-│       │   ├── data/          # Météo, agenda, musique, préférences
+│       │   ├── data/          # Météo, agenda, musique, système, citations, préférences
 │       │   ├── ui/            # Accueil, apparence, guide, configuration
 │       │   │   └── components/# Aperçus et éléments d'interface
-│       │   ├── widgets/       # Les 4 widgets Glance
+│       │   ├── widgets/       # Les 13 widgets Glance (dont extra/ pour les 9 nouveaux)
 │       │   └── work/          # Mises à jour en arrière-plan
 │       └── res/               # Icônes, animations, aperçus launcher
 ├── docs/                      # Captures et bannière du dépôt
@@ -160,7 +194,8 @@ Chaque version importante du projet a sa release GitHub avec l'APK joint.
 
 | Version | Date | Points forts |
 | :--- | :--- | :--- |
-| 🆕 **v1.1.0** | 22 décembre 2026 | Interface inspirée de Newthing Widjets Pro : barre de navigation à 3 onglets, filtres ronds, grille en 2 colonnes, onglet Guide, Material You. |
+| 🆕 **v1.2.0** | 22 décembre 2026 | Neuf nouveaux widgets : batterie, système, hydratation, citation, note, photo, recherche, mois et dé. 13 widgets au total, filtres défilants, interactions directes. |
+| 🎨 **v1.1.0** | 22 décembre 2026 | Interface inspirée de Newthing Widjets Pro : barre de navigation à 3 onglets, filtres ronds, grille en 2 colonnes, onglet Guide, Material You. |
 | 🎉 **v1.0.0** | 22 décembre 2026 | Première version complète : météo, agenda, musique, raccourcis, Material You, palettes, APK. |
 
 ---

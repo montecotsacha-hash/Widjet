@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.widjet.app.core.model.City
 import com.widjet.app.core.model.Palette
+import com.widjet.app.core.model.SearchEngine
 import com.widjet.app.core.model.ShortcutSlot
 import com.widjet.app.core.model.ShortcutsConfig
 import com.widjet.app.core.model.ThemeMode
@@ -19,8 +20,11 @@ import com.widjet.app.data.calendar.CalendarRepository
 import com.widjet.app.data.media.MediaRepository
 import com.widjet.app.data.media.NowPlaying
 import com.widjet.app.data.preferences.WidgetPreferences
+import com.widjet.app.data.quotes.QuoteCatalog
 import com.widjet.app.data.shortcuts.InstalledApp
 import com.widjet.app.data.shortcuts.ShortcutsRepository
+import com.widjet.app.data.system.SystemSnapshot
+import com.widjet.app.data.system.SystemStats
 import com.widjet.app.data.weather.WeatherRepository
 import com.widjet.app.data.weather.WeatherSnapshot
 import com.widjet.app.widgets.WidgetUpdater
@@ -34,6 +38,8 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.time.LocalDate
+import kotlin.random.Random
 
 sealed interface Screen {
     data object Home : Screen
@@ -55,6 +61,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val weather: StateFlow<WeatherSnapshot?> = weatherRepository.weather
     val weatherRefreshing: StateFlow<Boolean> = weatherRepository.isRefreshing
     val weatherError: StateFlow<String?> = weatherRepository.error
+
+    /** État de la batterie, du stockage et de la mémoire, rafraîchi tant que l'application vit. */
+    val systemStats: StateFlow<SystemSnapshot> = flow {
+        while (true) {
+            emit(SystemStats.read(app))
+            delay(4000)
+        }
+    }.flowOn(Dispatchers.IO).stateIn(viewModelScope, SharingStarted.Eagerly, SystemSnapshot.Empty)
 
     private val _screen = MutableStateFlow<Screen>(Screen.Home)
     val screen: StateFlow<Screen> = _screen.asStateFlow()
@@ -258,6 +272,117 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 config.copy(slots = slots)
             }
             WidgetUpdater.updateShortcuts(app)
+        }
+    }
+
+    // Widgets complémentaires
+
+    private fun todayKey(): String = LocalDate.now().toString()
+
+    fun setHydrationGoal(goal: Int) {
+        viewModelScope.launch {
+            val today = todayKey()
+            prefs.updateHydration { config ->
+                val base = if (config.date == today) config else config.copy(count = 0, date = today)
+                base.copy(goalGlasses = goal.coerceIn(4, 16), date = today)
+            }
+            WidgetUpdater.updateHydration(app)
+        }
+    }
+
+    fun changeHydration(delta: Int) {
+        viewModelScope.launch {
+            val today = todayKey()
+            prefs.updateHydration { config ->
+                val base = if (config.date == today) config else config.copy(count = 0, date = today)
+                base.copy(count = (base.count + delta).coerceIn(0, 99), date = today)
+            }
+            WidgetUpdater.updateHydration(app)
+        }
+    }
+
+    fun resetHydration() {
+        viewModelScope.launch {
+            val today = todayKey()
+            prefs.updateHydration { it.copy(count = 0, date = today) }
+            WidgetUpdater.updateHydration(app)
+        }
+    }
+
+    fun nextQuote() {
+        viewModelScope.launch {
+            prefs.updateQuote { it.copy(index = (it.index + 1) % QuoteCatalog.all.size) }
+            WidgetUpdater.updateQuote(app)
+        }
+    }
+
+    fun setQuoteShowAuthor(enabled: Boolean) {
+        viewModelScope.launch {
+            prefs.updateQuote { it.copy(showAuthor = enabled) }
+            WidgetUpdater.updateQuote(app)
+        }
+    }
+
+    fun setNoteTitle(title: String) {
+        viewModelScope.launch {
+            prefs.updateNote { it.copy(title = title.take(24)) }
+            WidgetUpdater.updateNote(app)
+        }
+    }
+
+    fun setNoteText(text: String) {
+        viewModelScope.launch {
+            prefs.updateNote { it.copy(text = text.take(220)) }
+            WidgetUpdater.updateNote(app)
+        }
+    }
+
+    fun setPhotoUri(uri: String) {
+        viewModelScope.launch {
+            prefs.updatePhoto { it.copy(uri = uri) }
+            WidgetUpdater.updatePhoto(app)
+        }
+    }
+
+    fun clearPhoto() {
+        viewModelScope.launch {
+            prefs.updatePhoto { it.copy(uri = "") }
+            WidgetUpdater.updatePhoto(app)
+        }
+    }
+
+    fun setPhotoCaption(caption: String) {
+        viewModelScope.launch {
+            prefs.updatePhoto { it.copy(caption = caption.take(40)) }
+            WidgetUpdater.updatePhoto(app)
+        }
+    }
+
+    fun setSearchEngine(engine: SearchEngine) {
+        viewModelScope.launch {
+            prefs.updateSearch { it.copy(engine = engine) }
+            WidgetUpdater.updateSearch(app)
+        }
+    }
+
+    fun setSearchTitle(title: String) {
+        viewModelScope.launch {
+            prefs.updateSearch { it.copy(title = title.take(24)) }
+            WidgetUpdater.updateSearch(app)
+        }
+    }
+
+    fun setMonthStartMonday(enabled: Boolean) {
+        viewModelScope.launch {
+            prefs.updateMonth { it.copy(startMonday = enabled) }
+            WidgetUpdater.updateMonth(app)
+        }
+    }
+
+    fun rollDice() {
+        viewModelScope.launch {
+            prefs.updateDice { it.copy(value = Random.nextInt(1, 7)) }
+            WidgetUpdater.updateDice(app)
         }
     }
 

@@ -2,12 +2,15 @@ package com.widjet.app.ui.config
 
 import android.Manifest
 import android.appwidget.AppWidgetManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -45,11 +48,13 @@ import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Photo
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -98,8 +103,16 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.widjet.app.R
 import com.widjet.app.core.model.CalendarConfig
 import com.widjet.app.core.model.CityCatalog
+import com.widjet.app.core.model.DiceConfig
+import com.widjet.app.core.model.HydrationConfig
+import com.widjet.app.core.model.MonthConfig
 import com.widjet.app.core.model.MusicConfig
+import com.widjet.app.core.model.NoteConfig
+import com.widjet.app.core.model.PhotoConfig
+import com.widjet.app.core.model.QuoteConfig
 import com.widjet.app.core.model.QuickAction
+import com.widjet.app.core.model.SearchConfig
+import com.widjet.app.core.model.SearchEngine
 import com.widjet.app.core.model.ShortcutSlot
 import com.widjet.app.core.model.ShortcutType
 import com.widjet.app.core.model.ShortcutsConfig
@@ -110,16 +123,28 @@ import com.widjet.app.data.calendar.CalendarEvent
 import com.widjet.app.data.calendar.CalendarRepository
 import com.widjet.app.data.media.NowPlaying
 import com.widjet.app.data.shortcuts.InstalledApp
+import com.widjet.app.data.system.SystemSnapshot
 import com.widjet.app.data.weather.WeatherSnapshot
 import com.widjet.app.ui.MainViewModel
+import com.widjet.app.ui.components.BatteryWidgetPreview
 import com.widjet.app.ui.components.CalendarWidgetPreview
 import com.widjet.app.ui.components.DemoNowPlaying
+import com.widjet.app.ui.components.DiceWidgetPreview
+import com.widjet.app.ui.components.HydrationWidgetPreview
+import com.widjet.app.ui.components.MonthWidgetPreview
 import com.widjet.app.ui.components.MusicWidgetPreview
+import com.widjet.app.ui.components.NoteWidgetPreview
+import com.widjet.app.ui.components.PhotoWidgetPreview
+import com.widjet.app.ui.components.QuoteWidgetPreview
+import com.widjet.app.ui.components.SearchWidgetPreview
 import com.widjet.app.ui.components.ShortcutSlotIcon
 import com.widjet.app.ui.components.ShortcutsWidgetPreview
+import com.widjet.app.ui.components.SystemWidgetPreview
 import com.widjet.app.ui.components.WeatherWidgetPreview
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import java.io.File
+import java.time.LocalDate
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -143,6 +168,11 @@ fun WidgetConfigScreen(
     val nowPlaying by viewModel.nowPlaying.collectAsState()
     val hasMediaAccess by viewModel.hasMediaAccess.collectAsState()
     val installedApps by viewModel.installedApps.collectAsState()
+    val system by viewModel.systemStats.collectAsState()
+    val hydrationToday = settings.hydration.let { config ->
+        val today = LocalDate.now().toString()
+        if (config.date == today) config else config.copy(count = 0, date = today)
+    }
 
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
@@ -260,6 +290,36 @@ fun WidgetConfigScreen(
                     viewModel = viewModel,
                     settings = settings,
                     apps = installedApps,
+                )
+                WidgetType.BATTERY -> BatteryConfigSection(system = system)
+                WidgetType.SYSTEM -> SystemConfigSection(system = system)
+                WidgetType.HYDRATION -> HydrationConfigSection(
+                    viewModel = viewModel,
+                    config = hydrationToday,
+                )
+                WidgetType.QUOTE -> QuoteConfigSection(
+                    viewModel = viewModel,
+                    config = settings.quote,
+                )
+                WidgetType.NOTE -> NoteConfigSection(
+                    viewModel = viewModel,
+                    config = settings.note,
+                )
+                WidgetType.PHOTO -> PhotoConfigSection(
+                    viewModel = viewModel,
+                    config = settings.photo,
+                )
+                WidgetType.SEARCH -> SearchConfigSection(
+                    viewModel = viewModel,
+                    config = settings.search,
+                )
+                WidgetType.MONTH -> MonthConfigSection(
+                    viewModel = viewModel,
+                    config = settings.month,
+                )
+                WidgetType.DICE -> DiceConfigSection(
+                    viewModel = viewModel,
+                    config = settings.dice,
                 )
             }
             Spacer(Modifier.height(8.dp))
@@ -941,6 +1001,338 @@ private fun PickerRow(
             modifier = Modifier.size(18.dp),
         )
     }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Batterie, système, hydratation, citation, note, photo, recherche, mois, dé
+// ---------------------------------------------------------------------------------------------
+
+@Composable
+private fun BatteryConfigSection(system: SystemSnapshot) {
+    PreviewFrame {
+        BatteryWidgetPreview(battery = system.battery)
+    }
+    InfoNote(
+        icon = Icons.Rounded.Info,
+        text = "Le niveau de la batterie se met à jour à l'ouverture de l'application et à chaque actualisation du widget. Touchez le widget pour ouvrir Widjet.",
+    )
+}
+
+@Composable
+private fun SystemConfigSection(system: SystemSnapshot) {
+    PreviewFrame {
+        SystemWidgetPreview(snapshot = system)
+    }
+    InfoNote(
+        icon = Icons.Rounded.Info,
+        text = "Batterie, stockage et mémoire sont lus directement sur votre téléphone. Aucune autorisation n'est nécessaire.",
+    )
+}
+
+@Composable
+private fun HydrationConfigSection(viewModel: MainViewModel, config: HydrationConfig) {
+    val colors = MaterialTheme.colorScheme
+    var goal by rememberSaveable(config.goalGlasses) { mutableFloatStateOf(config.goalGlasses.toFloat()) }
+
+    PreviewFrame {
+        HydrationWidgetPreview(config = config, onDelta = viewModel::changeHydration)
+    }
+
+    SurfaceCard(
+        title = "Objectif quotidien",
+        subtitle = "Choisissez le nombre de verres à atteindre chaque jour.",
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "Verres par jour",
+                style = MaterialTheme.typography.titleSmall,
+                color = colors.onSurface,
+                modifier = Modifier.weight(1f),
+            )
+            Surface(shape = RoundedCornerShape(50), color = colors.primaryContainer) {
+                Text(
+                    text = "${goal.roundToInt()}",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colors.onPrimaryContainer,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+            }
+        }
+        Slider(
+            value = goal,
+            onValueChange = { goal = it },
+            onValueChangeFinished = { viewModel.setHydrationGoal(goal.roundToInt()) },
+            valueRange = 4f..16f,
+            steps = 11,
+        )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("4 verres", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            Text("16 verres", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+        }
+    }
+
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+        TextButton(onClick = viewModel::resetHydration) {
+            Text("Réinitialiser la journée")
+        }
+    }
+
+    InfoNote(
+        icon = Icons.Rounded.Info,
+        text = "Touchez « + » ou « − » dans l'aperçu ou sur le widget. Le compteur repart à zéro chaque jour.",
+    )
+}
+
+@Composable
+private fun QuoteConfigSection(viewModel: MainViewModel, config: QuoteConfig) {
+    PreviewFrame {
+        QuoteWidgetPreview(config = config, onNext = viewModel::nextQuote)
+    }
+    SwitchRow(
+        title = "Afficher l'auteur",
+        subtitle = "Le nom de l'auteur apparaît sous la citation.",
+        checked = config.showAuthor,
+        onCheckedChange = viewModel::setQuoteShowAuthor,
+    )
+    InfoNote(
+        icon = Icons.Rounded.Info,
+        text = "Touchez « Autre » dans le widget ou l'aperçu pour découvrir une nouvelle citation.",
+    )
+}
+
+@Composable
+private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig) {
+    var title by rememberSaveable(config.title) { mutableStateOf(config.title) }
+    var text by rememberSaveable(config.text) { mutableStateOf(config.text) }
+
+    PreviewFrame {
+        NoteWidgetPreview(config = config.copy(title = title, text = text))
+    }
+
+    SurfaceCard(title = "Titre de la note", subtitle = "Affiché en haut du widget.") {
+        OutlinedTextField(
+            value = title,
+            onValueChange = { value ->
+                val limited = value.take(24)
+                title = limited
+                viewModel.setNoteTitle(limited)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("Ma note") },
+            singleLine = true,
+            shape = RoundedCornerShape(18.dp),
+        )
+    }
+
+    SurfaceCard(title = "Texte de la note", subtitle = "Jusqu'à 220 caractères, sur plusieurs lignes.") {
+        OutlinedTextField(
+            value = text,
+            onValueChange = { value ->
+                val limited = value.take(220)
+                text = limited
+                viewModel.setNoteText(limited)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("Écrire une note…") },
+            minLines = 3,
+            maxLines = 5,
+            shape = RoundedCornerShape(18.dp),
+        )
+    }
+
+    InfoNote(
+        icon = Icons.Rounded.Info,
+        text = "Le widget affiche votre note. Touchez-le pour la modifier depuis Widjet.",
+    )
+}
+
+@Composable
+private fun PhotoConfigSection(viewModel: MainViewModel, config: PhotoConfig) {
+    val context = LocalContext.current
+    var caption by rememberSaveable(config.caption) { mutableStateOf(config.caption) }
+
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            // Copie l'image dans le stockage privé de l'application pour qu'elle reste
+            // toujours accessible, même après un redémarrage du téléphone.
+            val saved = runCatching {
+                val file = File(context.filesDir, "widget_photo.jpg")
+                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+                var sample = 1
+                while (bounds.outWidth / sample > 1080 || bounds.outHeight / sample > 1080) sample *= 2
+                val options = BitmapFactory.Options().apply { inSampleSize = sample }
+                val bitmap = context.contentResolver.openInputStream(uri)?.use {
+                    BitmapFactory.decodeStream(it, null, options)
+                }
+                if (bitmap != null) {
+                    file.outputStream().use { out -> bitmap.compress(Bitmap.CompressFormat.JPEG, 88, out) }
+                    bitmap.recycle()
+                    android.net.Uri.fromFile(file).toString()
+                } else {
+                    null
+                }
+            }.getOrNull()
+            if (saved != null) viewModel.setPhotoUri(saved)
+        }
+    }
+
+    PreviewFrame {
+        PhotoWidgetPreview(config = config.copy(caption = caption))
+    }
+
+    SurfaceCard(title = "Photo", subtitle = "Choisissez une image dans votre galerie. Elle reste sur votre téléphone.") {
+        FilledTonalButton(
+            onClick = {
+                runCatching {
+                    picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                }
+            },
+            modifier = Modifier.fillMaxWidth().height(48.dp),
+            shape = RoundedCornerShape(16.dp),
+        ) {
+            Icon(Icons.Rounded.Photo, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = if (config.uri.isBlank()) "Choisir une photo" else "Changer la photo",
+                style = MaterialTheme.typography.titleSmall,
+            )
+        }
+        if (config.uri.isNotBlank()) {
+            Spacer(Modifier.height(4.dp))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                TextButton(onClick = viewModel::clearPhoto) {
+                    Text("Retirer la photo")
+                }
+            }
+        }
+    }
+
+    SurfaceCard(title = "Légende", subtitle = "Petit texte affiché sous la photo. Laissez vide pour une photo plein cadre.") {
+        OutlinedTextField(
+            value = caption,
+            onValueChange = { value ->
+                val limited = value.take(40)
+                caption = limited
+                viewModel.setPhotoCaption(limited)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("Mon souvenir préféré") },
+            singleLine = true,
+            shape = RoundedCornerShape(18.dp),
+        )
+    }
+
+    InfoNote(
+        icon = Icons.Rounded.Info,
+        text = "L'image est lue depuis la galerie Android. Si elle n'est plus accessible, le widget affiche un cadre vide.",
+    )
+}
+
+@Composable
+private fun SearchConfigSection(viewModel: MainViewModel, config: SearchConfig) {
+    val colors = MaterialTheme.colorScheme
+    var title by rememberSaveable(config.title) { mutableStateOf(config.title) }
+
+    PreviewFrame {
+        SearchWidgetPreview(config = config.copy(title = title))
+    }
+
+    SurfaceCard(title = "Titre du widget", subtitle = "Affiché à gauche de la loupe.") {
+        OutlinedTextField(
+            value = title,
+            onValueChange = { value ->
+                val limited = value.take(24)
+                title = limited
+                viewModel.setSearchTitle(limited)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("Rechercher") },
+            singleLine = true,
+            shape = RoundedCornerShape(18.dp),
+        )
+    }
+
+    SurfaceCard(title = "Moteur de recherche", subtitle = "Le widget ouvre ce service dans votre navigateur.") {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            SearchEngine.entries.chunked(2).forEach { row ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    row.forEach { engine ->
+                        val selected = config.engine == engine
+                        Surface(
+                            onClick = { viewModel.setSearchEngine(engine) },
+                            shape = RoundedCornerShape(16.dp),
+                            color = if (selected) colors.primaryContainer else colors.surfaceContainerHigh,
+                            border = BorderStroke(
+                                if (selected) 2.dp else 1.dp,
+                                if (selected) colors.primary else colors.outlineVariant.copy(alpha = 0.45f),
+                            ),
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 11.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                if (selected) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Check,
+                                        contentDescription = null,
+                                        tint = colors.onPrimaryContainer,
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                    Spacer(Modifier.width(6.dp))
+                                }
+                                Text(
+                                    text = engine.label,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = if (selected) colors.onPrimaryContainer else colors.onSurface,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    InfoNote(
+        icon = Icons.Rounded.Info,
+        text = "Touchez le widget pour ouvrir ${config.engine.label} dans votre navigateur.",
+    )
+}
+
+@Composable
+private fun MonthConfigSection(viewModel: MainViewModel, config: MonthConfig) {
+    PreviewFrame {
+        MonthWidgetPreview(config = config)
+    }
+    SwitchRow(
+        title = "La semaine commence le lundi",
+        subtitle = "Désactivez pour commencer la semaine le dimanche.",
+        checked = config.startMonday,
+        onCheckedChange = viewModel::setMonthStartMonday,
+    )
+    InfoNote(
+        icon = Icons.Rounded.Info,
+        text = "Le jour d'aujourd'hui est mis en avant avec la couleur principale. Le widget se met à jour chaque mois.",
+    )
+}
+
+@Composable
+private fun DiceConfigSection(viewModel: MainViewModel, config: DiceConfig) {
+    PreviewFrame {
+        DiceWidgetPreview(config = config, onRoll = viewModel::rollDice)
+    }
+    InfoNote(
+        icon = Icons.Rounded.Info,
+        text = "Touchez le dé dans l'aperçu ou sur votre écran d'accueil pour le relancer. Chaque lancer donne un chiffre de 1 à 6.",
+    )
 }
 
 // ---------------------------------------------------------------------------------------------

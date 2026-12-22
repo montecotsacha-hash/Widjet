@@ -37,6 +37,69 @@ enum class WidgetType(
         shortTitle = "Raccourcis",
         description = "Quatre accès directs vers vos applications et actions préférées.",
         providerClassName = "com.widjet.app.widgets.shortcuts.ShortcutsWidgetReceiver",
+    ),
+    BATTERY(
+        key = "battery",
+        title = "Batterie",
+        shortTitle = "Batterie",
+        description = "Le niveau de votre batterie et son état de charge, en un coup d'œil.",
+        providerClassName = "com.widjet.app.widgets.extra.BatteryWidgetReceiver",
+    ),
+    SYSTEM(
+        key = "system",
+        title = "État du système",
+        shortTitle = "Système",
+        description = "Batterie, stockage et mémoire libre de votre téléphone.",
+        providerClassName = "com.widjet.app.widgets.extra.SystemWidgetReceiver",
+    ),
+    HYDRATION(
+        key = "hydration",
+        title = "Hydratation",
+        shortTitle = "Hydratation",
+        description = "Suivez vos verres d'eau du jour avec deux boutons simples.",
+        providerClassName = "com.widjet.app.widgets.extra.HydrationWidgetReceiver",
+    ),
+    QUOTE(
+        key = "quote",
+        title = "Citation du jour",
+        shortTitle = "Citation",
+        description = "Une citation inspirante à changer d'un simple toucher.",
+        providerClassName = "com.widjet.app.widgets.extra.QuoteWidgetReceiver",
+    ),
+    NOTE(
+        key = "note",
+        title = "Bloc-notes",
+        shortTitle = "Note",
+        description = "Gardez une pensée ou une liste sous les yeux sur votre écran d'accueil.",
+        providerClassName = "com.widjet.app.widgets.extra.NoteWidgetReceiver",
+    ),
+    PHOTO(
+        key = "photo",
+        title = "Cadre photo",
+        shortTitle = "Photo",
+        description = "Affichez votre photo préférée avec une légende personnalisée.",
+        providerClassName = "com.widjet.app.widgets.extra.PhotoWidgetReceiver",
+    ),
+    SEARCH(
+        key = "search",
+        title = "Recherche rapide",
+        shortTitle = "Recherche",
+        description = "Un raccourci de recherche vers Google, Wikipédia, YouTube ou Maps.",
+        providerClassName = "com.widjet.app.widgets.extra.SearchWidgetReceiver",
+    ),
+    MONTH(
+        key = "month",
+        title = "Calendrier du mois",
+        shortTitle = "Mois",
+        description = "Le mois en cours en un coup d'œil, avec le jour d'aujourd'hui mis en avant.",
+        providerClassName = "com.widjet.app.widgets.extra.MonthWidgetReceiver",
+    ),
+    DICE(
+        key = "dice",
+        title = "Dé à jouer",
+        shortTitle = "Dé",
+        description = "Un dé interactif : touchez-le pour lancer un nouveau chiffre de 1 à 6.",
+        providerClassName = "com.widjet.app.widgets.extra.DiceWidgetReceiver",
     );
 
     companion object {
@@ -179,10 +242,66 @@ data class ShortcutsConfig(
     }
 }
 
+data class HydrationConfig(
+    val goalGlasses: Int = 8,
+    val count: Int = 0,
+    val date: String = "",
+)
+
+data class QuoteConfig(
+    val index: Int = 0,
+    val showAuthor: Boolean = true,
+)
+
+data class NoteConfig(
+    val title: String = "Ma note",
+    val text: String = "Touchez pour écrire votre première note.",
+)
+
+data class PhotoConfig(
+    val uri: String = "",
+    val caption: String = "",
+)
+
+enum class SearchEngine(
+    val key: String,
+    val label: String,
+    val homeUrl: String,
+) {
+    GOOGLE("google", "Google", "https://www.google.com"),
+    WIKIPEDIA("wikipedia", "Wikipédia", "https://fr.wikipedia.org"),
+    YOUTUBE("youtube", "YouTube", "https://www.youtube.com"),
+    MAPS("maps", "Maps", "https://www.google.com/maps");
+
+    companion object {
+        fun fromKey(key: String?): SearchEngine = entries.firstOrNull { it.key == key } ?: GOOGLE
+    }
+}
+
+data class SearchConfig(
+    val title: String = "Rechercher",
+    val engine: SearchEngine = SearchEngine.GOOGLE,
+)
+
+data class MonthConfig(
+    val startMonday: Boolean = true,
+)
+
+data class DiceConfig(
+    val value: Int = 5,
+)
+
 data class UserSettings(
     val theme: ThemeSettings = ThemeSettings(),
     val weather: WeatherConfig = WeatherConfig(),
     val calendar: CalendarConfig = CalendarConfig(),
     val music: MusicConfig = MusicConfig(),
     val shortcuts: ShortcutsConfig = ShortcutsConfig(),
+    val hydration: HydrationConfig = HydrationConfig(),
+    val quote: QuoteConfig = QuoteConfig(),
+    val note: NoteConfig = NoteConfig(),
+    val photo: PhotoConfig = PhotoConfig(),
+    val search: SearchConfig = SearchConfig(),
+    val month: MonthConfig = MonthConfig(),
+    val dice: DiceConfig = DiceConfig(),
 )

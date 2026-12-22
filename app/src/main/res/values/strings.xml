@@ -9,5 +9,23 @@
     <string name="widget_calendar_description">Agenda intelligent et navigable jour par jour</string>
     <string name="widget_music_description">Lecteur de musique avec pochette et commandes</string>
     <string name="widget_shortcuts_description">Quatre raccourcis personnalisables</string>
+    <string name="widget_battery_label">Widjet · Batterie</string>
+    <string name="widget_system_label">Widjet · Système</string>
+    <string name="widget_hydration_label">Widjet · Hydratation</string>
+    <string name="widget_quote_label">Widjet · Citation</string>
+    <string name="widget_note_label">Widjet · Note</string>
+    <string name="widget_photo_label">Widjet · Photo</string>
+    <string name="widget_search_label">Widjet · Recherche</string>
+    <string name="widget_month_label">Widjet · Mois</string>
+    <string name="widget_dice_label">Widjet · Dé</string>
+    <string name="widget_battery_description">Niveau et état de charge de la batterie</string>
+    <string name="widget_system_description">Batterie, stockage et mémoire libre</string>
+    <string name="widget_hydration_description">Suivi des verres d\'eau du jour</string>
+    <string name="widget_quote_description">Citation inspirante à changer d\'un toucher</string>
+    <string name="widget_note_description">Bloc-notes personnel</string>
+    <string name="widget_photo_description">Cadre photo avec légende</string>
+    <string name="widget_search_description">Recherche rapide sur le web</string>
+    <string name="widget_month_description">Calendrier du mois en cours</string>
+    <string name="widget_dice_description">Dé interactif de 1 à 6</string>
     <string name="media_listener_label">Widjet · Contrôle des médias</string>
 </resources>

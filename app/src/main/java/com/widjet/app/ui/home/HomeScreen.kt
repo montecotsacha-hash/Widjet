@@ -29,6 +29,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items as lazyRowItems
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
@@ -40,11 +42,20 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.BatteryFull
 import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.CalendarViewMonth
+import androidx.compose.material.icons.rounded.Casino
+import androidx.compose.material.icons.rounded.FormatQuote
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Photo
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.StickyNote2
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -75,6 +86,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.widjet.app.core.model.HydrationConfig
 import com.widjet.app.core.model.ShortcutsConfig
 import com.widjet.app.core.model.UserSettings
 import com.widjet.app.core.model.WidgetType
@@ -82,18 +94,28 @@ import com.widjet.app.data.calendar.CalendarRepository
 import com.widjet.app.data.calendar.eventsForDay
 import com.widjet.app.data.media.NowPlaying
 import com.widjet.app.data.shortcuts.InstalledApp
+import com.widjet.app.data.system.SystemSnapshot
 import com.widjet.app.data.weather.WeatherSnapshot
 import com.widjet.app.data.weather.conditionLabel
 import com.widjet.app.data.weather.formatTemperature
 import com.widjet.app.ui.MainViewModel
 import com.widjet.app.ui.components.AnimatedWeatherArt
+import com.widjet.app.ui.components.BatteryWidgetPreview
 import com.widjet.app.ui.components.BrandMark
 import com.widjet.app.ui.components.CalendarWidgetPreview
 import com.widjet.app.ui.components.DemoNowPlaying
+import com.widjet.app.ui.components.DiceWidgetPreview
+import com.widjet.app.ui.components.HydrationWidgetPreview
+import com.widjet.app.ui.components.MonthWidgetPreview
 import com.widjet.app.ui.components.MusicWidgetPreview
+import com.widjet.app.ui.components.NoteWidgetPreview
+import com.widjet.app.ui.components.PhotoWidgetPreview
+import com.widjet.app.ui.components.QuoteWidgetPreview
 import com.widjet.app.ui.components.SampleBadge
+import com.widjet.app.ui.components.SearchWidgetPreview
 import com.widjet.app.ui.components.ShortcutSlotIcon
 import com.widjet.app.ui.components.ShortcutsWidgetPreview
+import com.widjet.app.ui.components.SystemWidgetPreview
 import com.widjet.app.ui.components.WeatherWidgetPreview
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -107,13 +129,25 @@ private data class GalleryFilter(
     val icon: ImageVector,
 )
 
-private val galleryFilters = listOf(
-    GalleryFilter(null, "Tous", Icons.Rounded.AutoAwesome),
-    GalleryFilter(WidgetType.WEATHER.key, "Météo", Icons.Rounded.WbSunny),
-    GalleryFilter(WidgetType.CALENDAR.key, "Agenda", Icons.Rounded.CalendarMonth),
-    GalleryFilter(WidgetType.MUSIC.key, "Musique", Icons.Rounded.GraphicEq),
-    GalleryFilter(WidgetType.SHORTCUTS.key, "Raccourcis", Icons.Rounded.Apps),
-)
+private fun iconFor(type: WidgetType): ImageVector = when (type) {
+    WidgetType.WEATHER -> Icons.Rounded.WbSunny
+    WidgetType.CALENDAR -> Icons.Rounded.CalendarMonth
+    WidgetType.MUSIC -> Icons.Rounded.GraphicEq
+    WidgetType.SHORTCUTS -> Icons.Rounded.Apps
+    WidgetType.BATTERY -> Icons.Rounded.BatteryFull
+    WidgetType.SYSTEM -> Icons.Rounded.Memory
+    WidgetType.HYDRATION -> Icons.Rounded.WaterDrop
+    WidgetType.QUOTE -> Icons.Rounded.FormatQuote
+    WidgetType.NOTE -> Icons.Rounded.StickyNote2
+    WidgetType.PHOTO -> Icons.Rounded.Photo
+    WidgetType.SEARCH -> Icons.Rounded.Search
+    WidgetType.MONTH -> Icons.Rounded.CalendarViewMonth
+    WidgetType.DICE -> Icons.Rounded.Casino
+}
+
+private val galleryFilters: List<GalleryFilter> =
+    listOf(GalleryFilter(null, "Tous", Icons.Rounded.AutoAwesome)) +
+        WidgetType.entries.map { GalleryFilter(it.key, it.shortTitle, iconFor(it)) }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -125,6 +159,12 @@ fun HomeScreen(viewModel: MainViewModel, settings: UserSettings) {
     val hasCalendarPermission by viewModel.hasCalendarPermission.collectAsState()
     val nowPlaying by viewModel.nowPlaying.collectAsState()
     val installedApps by viewModel.installedApps.collectAsState()
+    val system by viewModel.systemStats.collectAsState()
+
+    val hydrationToday = remember(settings.hydration) {
+        val today = LocalDate.now().toString()
+        if (settings.hydration.date == today) settings.hydration else settings.hydration.copy(count = 0, date = today)
+    }
 
     val sampleWeather = remember(settings.weather.city.id) { WeatherSnapshot.sample(settings.weather.city) }
     val shownWeather = weather?.takeIf { it.city.id == settings.weather.city.id } ?: sampleWeather
@@ -201,6 +241,8 @@ fun HomeScreen(viewModel: MainViewModel, settings: UserSettings) {
                         calendarTitle = calendarTitle,
                         nowPlaying = nowPlaying,
                         apps = installedApps,
+                        system = system,
+                        hydration = hydrationToday,
                         onConfigure = { viewModel.openConfig(type) },
                         modifier = Modifier.fillMaxWidth().animateItem(),
                     )
@@ -218,6 +260,8 @@ fun HomeScreen(viewModel: MainViewModel, settings: UserSettings) {
                         calendarTitle = calendarTitle,
                         nowPlaying = nowPlaying,
                         apps = installedApps,
+                        system = system,
+                        hydration = hydrationToday,
                         onConfigure = { viewModel.openConfig(type) },
                         modifier = Modifier.fillMaxWidth().animateItem(),
                     )
@@ -347,13 +391,12 @@ private fun GalleryHeader(
         )
 
         Spacer(Modifier.height(20.dp))
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 2.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        LazyRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(horizontal = 2.dp),
         ) {
-            galleryFilters.forEach { filter ->
+            lazyRowItems(galleryFilters, key = { it.key ?: "all" }) { filter ->
                 val selected = filter.key == selectedKey
                 val circleColor by animateColorAsState(
                     targetValue = if (selected) colors.primary else colors.surfaceContainerHigh,
@@ -367,7 +410,7 @@ private fun GalleryHeader(
                 )
                 Column(
                     modifier = Modifier
-                        .weight(1f)
+                        .width(72.dp)
                         .clip(RoundedCornerShape(20.dp))
                         .clickable { onFilter(filter.key) }
                         .padding(vertical = 4.dp),
@@ -390,7 +433,7 @@ private fun GalleryHeader(
                     Spacer(Modifier.height(6.dp))
                     Text(
                         text = filter.label,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                         color = if (selected) colors.onSurface else colors.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -451,6 +494,8 @@ private fun GalleryTile(
     calendarTitle: String,
     nowPlaying: NowPlaying?,
     apps: List<InstalledApp>,
+    system: SystemSnapshot,
+    hydration: HydrationConfig,
     onConfigure: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -483,6 +528,48 @@ private fun GalleryTile(
             onConfigure = onConfigure,
             modifier = modifier,
         )
+        WidgetType.BATTERY -> ExtraTile(onClick = onConfigure, modifier = modifier) {
+            BatteryWidgetPreview(battery = system.battery)
+        }
+        WidgetType.SYSTEM -> ExtraTile(onClick = onConfigure, modifier = modifier) {
+            SystemWidgetPreview(snapshot = system)
+        }
+        WidgetType.HYDRATION -> ExtraTile(onClick = onConfigure, modifier = modifier) {
+            HydrationWidgetPreview(config = hydration)
+        }
+        WidgetType.QUOTE -> ExtraTile(onClick = onConfigure, modifier = modifier) {
+            QuoteWidgetPreview(config = settings.quote)
+        }
+        WidgetType.NOTE -> ExtraTile(onClick = onConfigure, modifier = modifier) {
+            NoteWidgetPreview(config = settings.note)
+        }
+        WidgetType.PHOTO -> ExtraTile(onClick = onConfigure, modifier = modifier) {
+            PhotoWidgetPreview(config = settings.photo)
+        }
+        WidgetType.SEARCH -> ExtraTile(onClick = onConfigure, modifier = modifier) {
+            SearchWidgetPreview(config = settings.search)
+        }
+        WidgetType.MONTH -> ExtraTile(onClick = onConfigure, modifier = modifier) {
+            MonthWidgetPreview(config = settings.month)
+        }
+        WidgetType.DICE -> ExtraTile(onClick = onConfigure, modifier = modifier) {
+            DiceWidgetPreview(config = settings.dice)
+        }
+    }
+}
+
+@Composable
+private fun ExtraTile(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(28.dp))
+            .clickable(onClick = onClick),
+    ) {
+        content()
     }
 }
 
@@ -497,6 +584,8 @@ private fun FeaturedWidgetCard(
     calendarTitle: String,
     nowPlaying: NowPlaying?,
     apps: List<InstalledApp>,
+    system: SystemSnapshot,
+    hydration: HydrationConfig,
     onConfigure: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -530,6 +619,15 @@ private fun FeaturedWidgetCard(
                 config = settings.shortcuts,
                 apps = apps,
             )
+            WidgetType.BATTERY -> BatteryWidgetPreview(battery = system.battery)
+            WidgetType.SYSTEM -> SystemWidgetPreview(snapshot = system)
+            WidgetType.HYDRATION -> HydrationWidgetPreview(config = hydration)
+            WidgetType.QUOTE -> QuoteWidgetPreview(config = settings.quote)
+            WidgetType.NOTE -> NoteWidgetPreview(config = settings.note)
+            WidgetType.PHOTO -> PhotoWidgetPreview(config = settings.photo)
+            WidgetType.SEARCH -> SearchWidgetPreview(config = settings.search)
+            WidgetType.MONTH -> MonthWidgetPreview(config = settings.month)
+            WidgetType.DICE -> DiceWidgetPreview(config = settings.dice)
         }
         Spacer(Modifier.height(10.dp))
         FilledTonalButton(
