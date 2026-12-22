@@ -35,6 +35,7 @@ import com.widjet.app.ui.config.WidgetConfigScreen
 import com.widjet.app.ui.guide.GuideScreen
 import com.widjet.app.ui.home.HomeScreen
 import com.widjet.app.ui.theme.ThemeScreen
+import com.widjet.app.ui.update.UpdateDialogHost
 import kotlinx.coroutines.launch
 
 private data class TabSpec(val screen: Screen, val item: NavItem)
@@ -79,6 +80,7 @@ fun WidjetApp(viewModel: MainViewModel) {
                 )
             }
         }
+        UpdateDialogHost(viewModel = viewModel)
     }
 }
 
@@ -115,7 +117,7 @@ private fun MainTabs(
             when (tabs[page].screen) {
                 Screen.Home -> HomeScreen(viewModel = viewModel, settings = settings)
                 Screen.Theme -> ThemeScreen(viewModel = viewModel, settings = settings)
-                Screen.Guide -> GuideScreen()
+                Screen.Guide -> GuideScreen(viewModel = viewModel)
                 else -> Unit
             }
         }

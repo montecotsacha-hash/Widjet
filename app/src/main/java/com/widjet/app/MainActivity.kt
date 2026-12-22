@@ -34,6 +34,11 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.onAppResume()
+    }
+
     private fun handleIntent(intent: Intent?) {
         val key = intent?.getStringExtra(EXTRA_OPEN_WIDGET) ?: return
         viewModel.openConfigByKey(key)

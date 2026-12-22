@@ -12,3 +12,6 @@ app/build
 .kotlin
 .freebuff
 emulator.log
+
+keystore/
+keystore.properties

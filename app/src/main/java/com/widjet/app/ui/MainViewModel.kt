@@ -1,10 +1,12 @@
 package com.widjet.app.ui
 
 import android.app.Application
+import android.os.Build
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.widjet.app.BuildConfig
 import com.widjet.app.core.model.City
 import com.widjet.app.core.model.Palette
 import com.widjet.app.core.model.SearchEngine
@@ -25,10 +27,16 @@ import com.widjet.app.data.shortcuts.InstalledApp
 import com.widjet.app.data.shortcuts.ShortcutsRepository
 import com.widjet.app.data.system.SystemSnapshot
 import com.widjet.app.data.system.SystemStats
+import com.widjet.app.data.update.UpdateChecker
+import com.widjet.app.data.update.UpdateInfo
+import com.widjet.app.data.update.UpdateInstaller
+import com.widjet.app.data.update.UpdateUiState
 import com.widjet.app.data.weather.WeatherRepository
 import com.widjet.app.data.weather.WeatherSnapshot
 import com.widjet.app.widgets.WidgetUpdater
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -99,6 +107,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }.flowOn(Dispatchers.IO).stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    // Mises à jour
+
+    private val _updateState = MutableStateFlow<UpdateUiState>(UpdateUiState.Idle)
+    val updateState: StateFlow<UpdateUiState> = _updateState.asStateFlow()
+    private var lastUpdateCheckMs = 0L
+    private var updateJob: Job? = null
+    private var pendingUpdate: UpdateInfo? = null
+    private var dismissedVersion: String? = null
+
     init {
         viewModelScope.launch {
             weatherRepository.loadCached()
@@ -108,6 +125,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             _installedApps.value = ShortcutsRepository.loadInstalledApps(app)
         }
         reloadCalendarPreview()
+        viewModelScope.launch {
+            UpdateInstaller.events.collect { event ->
+                when (event) {
+                    is UpdateInstaller.InstallEvent.Success ->
+                        _updateState.value = UpdateUiState.Installed(event.versionName ?: BuildConfig.VERSION_NAME)
+                    is UpdateInstaller.InstallEvent.Failed ->
+                        _updateState.value = UpdateUiState.Failed(pendingUpdate, event.message)
+                    UpdateInstaller.InstallEvent.NeedsPermission ->
+                        pendingUpdate?.let { _updateState.value = UpdateUiState.NeedsPermission(it) }
+                    UpdateInstaller.InstallEvent.None -> Unit
+                }
+                if (event != UpdateInstaller.InstallEvent.None) UpdateInstaller.reset()
+            }
+        }
+        checkForUpdates()
     }
 
     // Navigation
@@ -383,6 +415,102 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             prefs.updateDice { it.copy(value = Random.nextInt(1, 7)) }
             WidgetUpdater.updateDice(app)
+        }
+    }
+
+    // Mises à jour
+
+    /** Interroge la dernière release GitHub. En automatique, au maximum une fois toutes les 30 minutes. */
+    fun checkForUpdates(manual: Boolean = false) {
+        val now = System.currentTimeMillis()
+        val state = _updateState.value
+        if (!manual) {
+            if (now - lastUpdateCheckMs < 30 * 60 * 1000L) return
+            if (state is UpdateUiState.Downloading || state is UpdateUiState.Installing || state is UpdateUiState.Checking ||
+                state is UpdateUiState.Available || state is UpdateUiState.NeedsPermission || state is UpdateUiState.Failed
+            ) return
+        } else if (state is UpdateUiState.Downloading || state is UpdateUiState.Installing || state is UpdateUiState.Checking) {
+            return
+        }
+        lastUpdateCheckMs = now
+        viewModelScope.launch {
+            if (manual) _updateState.value = UpdateUiState.Checking
+            val result = UpdateChecker.fetchLatest()
+            result.onSuccess { info ->
+                if (UpdateChecker.isNewer(info.versionName, BuildConfig.VERSION_NAME)) {
+                    if (manual || dismissedVersion != info.versionName) {
+                        pendingUpdate = info
+                        _updateState.value = UpdateUiState.Available(info)
+                    } else {
+                        _updateState.value = UpdateUiState.Idle
+                    }
+                } else {
+                    _updateState.value = if (manual) UpdateUiState.UpToDate else UpdateUiState.Idle
+                }
+            }.onFailure { error ->
+                _updateState.value = if (manual) {
+                    UpdateUiState.Error(error.message ?: "Vérification impossible.")
+                } else {
+                    UpdateUiState.Idle
+                }
+            }
+        }
+    }
+
+    /** Télécharge l'APK de la release puis lance l'installation Android, sans quitter l'application. */
+    fun startUpdate() {
+        val state = _updateState.value
+        val info = pendingUpdate
+            ?: (state as? UpdateUiState.Available)?.info
+            ?: (state as? UpdateUiState.NeedsPermission)?.info
+            ?: (state as? UpdateUiState.Failed)?.info
+            ?: return
+        pendingUpdate = info
+        updateJob?.cancel()
+        updateJob = viewModelScope.launch {
+            if (Build.VERSION.SDK_INT < 37 && !app.packageManager.canRequestPackageInstalls()) {
+                _updateState.value = UpdateUiState.NeedsPermission(info)
+                return@launch
+            }
+            _updateState.value = UpdateUiState.Downloading(info, 0)
+            val result = UpdateInstaller.download(app, info) { progress ->
+                _updateState.value = UpdateUiState.Downloading(info, progress)
+            }
+            result.onSuccess { file ->
+                _updateState.value = UpdateUiState.Installing(info)
+                UpdateInstaller.install(app, file, info.versionName)
+            }.onFailure { error ->
+                if (error is CancellationException) return@onFailure
+                _updateState.value = UpdateUiState.Failed(info, error.message ?: "Téléchargement impossible.")
+            }
+        }
+    }
+
+    fun cancelUpdate() {
+        updateJob?.cancel()
+        updateJob = null
+        pendingUpdate = null
+        _updateState.value = UpdateUiState.Idle
+    }
+
+    fun dismissUpdate() {
+        val state = _updateState.value
+        if (state is UpdateUiState.Downloading || state is UpdateUiState.Installing) return
+        if (state is UpdateUiState.Available) dismissedVersion = state.info.versionName
+        pendingUpdate = null
+        _updateState.value = UpdateUiState.Idle
+    }
+
+    /** Appelé quand l'application revient au premier plan (démarrage, retour des réglages Android…). */
+    fun onAppResume() {
+        val state = _updateState.value
+        if (state is UpdateUiState.NeedsPermission) {
+            if (Build.VERSION.SDK_INT >= 37 || app.packageManager.canRequestPackageInstalls()) {
+                pendingUpdate = state.info
+                startUpdate()
+            }
+        } else {
+            checkForUpdates(manual = false)
         }
     }
 

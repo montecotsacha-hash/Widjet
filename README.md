@@ -16,33 +16,29 @@
 
 <p align="center">
   <a href="https://github.com/montecotsacha-hash/Widjet/releases/latest">
-    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v1.2.0-7A2E0B?style=for-the-badge" alt="Télécharger l'APK">
+    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v1.2.1-7A2E0B?style=for-the-badge" alt="Télécharger l'APK">
   </a>
 </p>
 
 ---
 
-## 🆕 Quoi de neuf dans la v1.2.0 ?
+## 🆕 Quoi de neuf dans la v1.2.1 ?
 
-Neuf nouveaux widgets rejoignent Widjet, pour un total de **13 widgets** ! 🎉
+Widjet se met maintenant à jour tout seul, directement depuis GitHub, sans quitter l'application. 🚀
 
-- 🔋 **Batterie** : niveau, état de charge et température, avec une barre élégante.
-- 📊 **Système** : batterie, stockage et mémoire en un coup d'œil, avec trois barres de progression.
-- 💧 **Hydratation** : compteur de verres du jour avec boutons « + » et « − » directement sur le widget.
-- 💬 **Citation** : une citation inspirante à changer d'un simple toucher.
-- 📝 **Note** : un bloc-notes personnel avec titre et texte, modifiable depuis Widjet.
-- 🖼️ **Photo** : affichez votre photo préférée avec une légende, choisie via le sélecteur Android.
-- 🔎 **Recherche** : accès instantané à Google, Bing, DuckDuckGo ou Qwant.
-- 🗓️ **Mois** : calendrier complet du mois, aujourd'hui mis en avant, semaine au choix.
-- 🎲 **Dé** : un dé interactif de 1 à 6 à relancer d'un toucher.
+- 🔄 **Mises à jour détectées automatiquement** : au démarrage (et toutes les 30 minutes au retour dans l'app), Widjet lit la dernière release GitHub. Si une version plus récente existe, une fenêtre propose de l'installer.
+- ⬇️ **Téléchargement intégré** : l'APK se télécharge dans l'application avec une barre de progression, et peut être annulé.
+- 📲 **Installation sans quitter Widjet** : Android affiche sa fenêtre de confirmation, puis la mise à jour s'installe. Aucun navigateur, aucun gestionnaire de fichiers.
+- 🛡️ **Vérifications de sécurité** : l'APK téléchargé doit être Widjet, avoir une version plus récente et être signé par la même clé que l'application installée.
+- 🔎 **Vérification manuelle** : l'onglet Guide montre la version installée (Widjet 1.2.1) et un bouton « Vérifier les mises à jour ».
+- 🔐 **APK de release signé** : fini l'APK de debug ! Les releases sont signées avec une vraie clé (schémas v2 + v3), non debuggables et alignées pour les pages de 16 Ko, pour s'installer sur les Android récents (Pixel 8 sous Android 18 bêta compris).
 
-Les atouts de la v1.1.0 (interface inspirée de **Newthing Widjets Pro**) restent bien sûr au programme :
+Les atouts de la v1.2.0 restent bien sûr au programme :
 
-- 🧭 **Barre de navigation flottante** : trois onglets (Widgets, Apparence, Guide) et un glissement du doigt pour passer de l'un à l'autre.
+- 🧩 **13 widgets** : Météo, Agenda, Musique, Raccourcis, Batterie, Système, Hydratation, Citation, Note, Photo, Recherche, Mois et Dé.
 - ⭕ **Filtres ronds** : 13 catégories + « Tous », qui défilent horizontalement. Touchez-en une pour voir le widget en grand.
 - 🧱 **Grille en deux colonnes** : des cartes de tailles différentes qui s'animent quand on change de filtre.
-- 📜 **Défilement fluide** : le grand titre et les filtres défilent avec la grille pour laisser toute la place aux widgets.
-- 📖 **Nouvel onglet Guide** : ajouter un widget en trois étapes simples, avec les autorisations expliquées.
+- ⚙️ **Réglages complets** pour chaque widget : objectif d'hydratation, note, photo, moteur de recherche, semaine du mois…
 - 🌈 **Material You au centre** : les couleurs du téléphone s'appliquent partout, y compris à la barre de navigation.
 
 ## 📸 Aperçu de l'application
@@ -109,7 +105,7 @@ Les atouts de la v1.1.0 (interface inspirée de **Newthing Widjets Pro**) resten
 
 - 🏠 **Widgets** : la galerie principale avec les filtres ronds (13 widgets) et la grille en deux colonnes. Touchez une carte pour configurer le widget, ou un filtre pour l'agrandir.
 - 🎨 **Apparence** : Material You, mode clair / sombre / système et six palettes signature.
-- 📖 **Guide** : trois étapes pour ajouter un widget, et le détail des autorisations.
+- 📖 **Guide** : trois étapes pour ajouter un widget, le détail des autorisations et la section **Mises à jour** (version installée, vérification et téléchargement).
 - 🔄 **Gestes fluides** : glissez horizontalement entre les onglets et faites défiler la galerie en douceur.
 
 ## 🎨 Material You
@@ -125,12 +121,14 @@ Les atouts de la v1.1.0 (interface inspirée de **Newthing Widjets Pro**) resten
 ## 📲 Installation
 
 1. ⬇️ Ouvrez la page des [**Releases**](https://github.com/montecotsacha-hash/Widjet/releases/latest).
-2. 📦 Téléchargez le fichier **`Widjet-v1.2.0.apk`**.
+2. 📦 Téléchargez le fichier **`Widjet-v1.2.1.apk`**.
 3. 📱 Ouvrez le fichier sur votre téléphone Android et autorisez l'installation depuis cette source si Android le demande.
 4. 🚀 Lancez **Widjet**, choisissez un widget, configurez-le, puis touchez **« Ajouter à l'écran d'accueil »**.
 
 > 💡 Android 8.0 (API 26) ou plus récent est nécessaire.
-> L'APK de la release est une version de développement signée pour l'installation directe, pas pour le Play Store.
+> Les releases sont signées en release (v2 + v3) pour l'installation directe, pas pour le Play Store.
+> Après cette première installation de la v1.2.1, les versions suivantes se mettent à jour toutes seules depuis l'application.
+> Sur Android récent, si le téléphone demande l'autorisation d'installer des applications inconnues, choisissez « Autoriser » ou « Seulement cette fois » pour l'application qui ouvre le fichier (Chrome, Fichiers…).
 
 ## 🔐 Autorisations
 
@@ -139,6 +137,7 @@ Les atouts de la v1.1.0 (interface inspirée de **Newthing Widjets Pro**) resten
 | 🌐 **Internet** | Récupérer la météo réelle et les images de pochette. |
 | 📅 **Calendrier** | Lire uniquement les événements à venir pour le widget Agenda. |
 | 🔔 **Accès aux notifications** | Lire les commandes du lecteur musique actif. Aucune notification n'est conservée. |
+| 📦 **Installer des applications inconnues** | Installer les mises à jour de Widjet téléchargées depuis GitHub. Android demande votre accord avant chaque première installation. |
 
 Vous pouvez refuser ces autorisations : les widgets concernés utilisent alors un aperçu ou masquent les informations indisponibles.
 
@@ -163,8 +162,11 @@ cd Widjet
 ./gradlew assembleDebug
 ```
 
-L'APK est généré dans `app/build/outputs/apk/debug/app-debug.apk`.
+L'APK de debug est généré dans `app/build/outputs/apk/debug/app-debug.apk`.
+Pour l'APK de release (celui publié) : `./gradlew assembleRelease`, puis `app/build/outputs/apk/release/app-release.apk`.
 Il faut **JDK 17** et le **SDK Android 35**.
+
+> 🔐 Les releases officielles sont signées avec la clé locale `keystore/widjet-release.jks` (et ses mots de passe dans `keystore.properties`, tous deux ignorés par Git). Gardez-les précieusement : c'est cette même clé qui permet aux mises à jour de s'installer par-dessus l'application existante.
 
 ## 🗂️ Structure du projet
 
@@ -174,7 +176,7 @@ Widjet/
 │   └── src/main/
 │       ├── java/com/widjet/app/
 │       │   ├── core/          # Modèles et thème
-│       │   ├── data/          # Météo, agenda, musique, système, citations, préférences
+│       │   ├── data/          # Météo, agenda, musique, système, citations, préférences, mises à jour
 │       │   ├── ui/            # Accueil, apparence, guide, configuration
 │       │   │   └── components/# Aperçus et éléments d'interface
 │       │   ├── widgets/       # Les 13 widgets Glance (dont extra/ pour les 9 nouveaux)
@@ -194,7 +196,8 @@ Chaque version importante du projet a sa release GitHub avec l'APK joint.
 
 | Version | Date | Points forts |
 | :--- | :--- | :--- |
-| 🆕 **v1.2.0** | 22 décembre 2026 | Neuf nouveaux widgets : batterie, système, hydratation, citation, note, photo, recherche, mois et dé. 13 widgets au total, filtres défilants, interactions directes. |
+| 🆕 **v1.2.1** | 22 décembre 2026 | Mises à jour automatiques depuis GitHub : détection au démarrage, téléchargement avec progression, installation sans quitter l'app, vérification de signature. APK signé en release (v2 + v3), non debuggable. |
+| 🎉 **v1.2.0** | 22 décembre 2026 | Neuf nouveaux widgets : batterie, système, hydratation, citation, note, photo, recherche, mois et dé. 13 widgets au total, filtres défilants, interactions directes. |
 | 🎨 **v1.1.0** | 22 décembre 2026 | Interface inspirée de Newthing Widjets Pro : barre de navigation à 3 onglets, filtres ronds, grille en 2 colonnes, onglet Guide, Material You. |
 | 🎉 **v1.0.0** | 22 décembre 2026 | Première version complète : météo, agenda, musique, raccourcis, Material You, palettes, APK. |
 

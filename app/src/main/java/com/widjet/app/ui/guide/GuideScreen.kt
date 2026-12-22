@@ -23,13 +23,17 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Widgets
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,12 +43,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.widjet.app.BuildConfig
+import com.widjet.app.data.update.UpdateUiState
+import com.widjet.app.ui.MainViewModel
 import com.widjet.app.ui.components.BrandMark
 import com.widjet.app.ui.components.TabTitle
 
 @Composable
-fun GuideScreen() {
+fun GuideScreen(viewModel: MainViewModel) {
     val colors = MaterialTheme.colorScheme
+    val updateState by viewModel.updateState.collectAsState()
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
@@ -124,6 +131,12 @@ fun GuideScreen() {
                 }
             }
         }
+        item(key = "updates") {
+            UpdatesCard(
+                state = updateState,
+                onCheck = { viewModel.checkForUpdates(manual = true) },
+            )
+        }
         item(key = "about") {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -148,6 +161,88 @@ fun GuideScreen() {
                     text = "Votre écran, réinventé.",
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.onSurfaceVariant.copy(alpha = 0.8f),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun UpdatesCard(state: UpdateUiState, onCheck: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val busy = state is UpdateUiState.Checking || state is UpdateUiState.Downloading || state is UpdateUiState.Installing
+    val status = when (state) {
+        is UpdateUiState.Checking -> "Recherche en cours…"
+        is UpdateUiState.UpToDate -> "Vous avez la dernière version."
+        is UpdateUiState.Available -> "La version ${state.info.versionName} est disponible sur GitHub."
+        is UpdateUiState.Downloading -> "Téléchargement de la version ${state.info.versionName}…"
+        is UpdateUiState.Installing -> "Installation en cours…"
+        is UpdateUiState.NeedsPermission -> "Autorisation d'installation à accorder."
+        is UpdateUiState.Failed -> state.message
+        is UpdateUiState.Error -> state.message
+        is UpdateUiState.Installed -> "La version ${state.versionName} est installée."
+        UpdateUiState.Idle -> "Widjet recherche les nouvelles versions sur GitHub au démarrage."
+    }
+    Surface(
+        shape = RoundedCornerShape(26.dp),
+        color = colors.surfaceContainerLow,
+        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.45f)),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(18.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(colors.primaryContainer),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.SystemUpdate,
+                        contentDescription = null,
+                        tint = colors.onPrimaryContainer,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        text = "Mises à jour",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = colors.onSurface,
+                    )
+                    Text(
+                        text = "Widjet ${BuildConfig.VERSION_NAME}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                }
+            }
+            Text(
+                text = status,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+                modifier = Modifier.padding(top = 10.dp),
+            )
+            Spacer(Modifier.height(12.dp))
+            FilledTonalButton(
+                onClick = onCheck,
+                enabled = !busy,
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.fillMaxWidth().height(48.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.SystemUpdate,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = "Vérifier les mises à jour",
+                    style = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
+                    maxLines = 1,
+                    softWrap = false,
                 )
             }
         }
