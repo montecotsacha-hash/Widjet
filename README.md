@@ -33,6 +33,10 @@ Widjet se met maintenant à jour tout seul, directement depuis GitHub, sans quit
 - 🔎 **Vérification manuelle** : l'onglet Guide montre la version installée (Widjet 1.2.1) et un bouton « Vérifier les mises à jour ».
 - 🔐 **APK de release signé** : fini l'APK de debug ! Les releases sont signées avec une vraie clé (schémas v2 + v3), non debuggables et alignées pour les pages de 16 Ko, pour s'installer sur les Android récents (Pixel 8 sous Android 18 bêta compris).
 
+<p align="center">
+  <img src="docs/screenshots/mise-a-jour.jpg" width="280" alt="Fenêtre de mise à jour disponible">
+</p>
+
 Les atouts de la v1.2.0 restent bien sûr au programme :
 
 - 🧩 **13 widgets** : Météo, Agenda, Musique, Raccourcis, Batterie, Système, Hydratation, Citation, Note, Photo, Recherche, Mois et Dé.
