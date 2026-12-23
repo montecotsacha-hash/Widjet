@@ -16,13 +16,20 @@
 
 <p align="center">
   <a href="https://github.com/montecotsacha-hash/Widjet/releases/latest">
-    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v2.3.0-4338CA?style=for-the-badge" alt="Télécharger l'APK">
+    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v2.4.0-4338CA?style=for-the-badge" alt="Télécharger l'APK">
   </a>
 </p>
 
 ---
 
-## 🆕 Quoi de neuf dans la v2.3.0 ? Objectif de pas et compteur nommé 🎯
+## 🆕 Quoi de neuf dans la v2.4.0 ? Galerie de widgets, accueil visuel et barre flottante 🧭
+
+- 🖼️ **Catégories en galerie** : chaque catégorie s'ouvre sur une **carte vedette** puis une **grille à deux colonnes** ; chaque carte montre l'aperçu réel du widget, son nom, sa taille et un bouton crayon pour configurer. Les grands formats (3 colonnes et plus) gardent toute la largeur.
+- 🔀 **Onglets « Tous » et « Carrés »** : un soulignement animé filtre les widgets carrés, et le bouton ⓘ rappelle qu'un simple toucher épingle le widget.
+- 🏠 **Accueil repensé** : la marque et la recherche en haut, puis les **29 catégories en grandes cartes illustrées** — libellé, description et compteur à gauche, aperçu du widget dans un panneau à droite.
+- 🧭 **Barre de navigation flottante** : une pilule surélevée aux coins très arrondis, l'onglet actif en pastille avec son libellé, des icônes qui se compriment et rebondissent au toucher, des transitions glissées entre les écrans et des titres lisibles en thème sombre.
+
+## 🎯 La version précédente — v2.3.0 : Objectif de pas et compteur nommé
 
 - 👟 **Objectif de pas sur mesure** : les cinq widgets Podomètre (Objectif, Mini, Barre, Statistiques, Carte) suivent désormais **votre objectif** — de 1 000 à 50 000 pas, réglé par pas de 500 ou avec les raccourcis 4 000 / 8 000 / 12 000 / 20 000. La jauge, le pourcentage et le texte « x pas sur y » s'adaptent aussitôt.
 - 🏷️ **Compteur d'événements à votre nom** : donnez un nom aux dix widgets Compteur d'événements (« Cafés », « Séances de sport »…) ; sans nom, ils gardent « Événements ». Chaque widget conserve son propre total et ses boutons + / −.
@@ -61,10 +68,17 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 
 <table align="center">
   <tr>
-    <td align="center"><img src="docs/screenshots/accueil.jpg" width="215" alt="Accueil de Kadrel"><br><sub><b>🏠 Accueil Material You</b><br>Marque Kadrel, héros et recherche</sub></td>
-    <td align="center"><img src="docs/screenshots/categories.jpg" width="215" alt="Les 29 catégories"><br><sub><b>🗂️ 29 catégories</b><br>De App à Météo, dans l'ordre</sub></td>
-    <td align="center"><img src="docs/screenshots/categorie.jpg" width="215" alt="Catégorie Horloge"><br><sub><b>🕒 Catégorie Horloge</b><br>20 cadrans, épinglage en un geste</sub></td>
-    <td align="center"><img src="docs/screenshots/parametres.jpg" width="215" alt="Paramètres et sélecteur de langue"><br><sub><b>⚙️ Paramètres</b><br>Langue FR / EN, Material You, autorisations</sub></td>
+    <td align="center"><img src="docs/screenshots/accueil.jpg" width="215" alt="Accueil de Kadrel"><br><sub><b>🏠 Accueil repensé</b><br>Recherche, cartes illustrées et barre flottante</sub></td>
+    <td align="center"><img src="docs/screenshots/categories.jpg" width="215" alt="Les 29 catégories en cartes illustrées"><br><sub><b>🗂️ 29 catégories</b><br>De App à Météo, en cartes visuelles</sub></td>
+    <td align="center"><img src="docs/screenshots/categorie.jpg" width="215" alt="Galerie de la catégorie App"><br><sub><b>🖼️ Catégorie en galerie</b><br>Carte vedette, grille 2 colonnes, épingle au toucher</sub></td>
+    <td align="center"><img src="docs/screenshots/parametres.jpg" width="215" alt="Paramètres et sélecteur de langue"><br><sub><b>⚙️ Paramètres</b><br>Langue FR / EN, Material You, barre flottante</sub></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/galerie-carres.jpg" width="215" alt="Onglet Carrés de la catégorie App"><br><sub><b>🔀 Onglet « Carrés »</b><br>Soulignement animé et formats carrés</sub></td>
+    <td align="center"><img src="docs/screenshots/accueil-sombre.jpg" width="215" alt="Accueil en thème sombre"><br><sub><b>🌙 Thème sombre</b><br>Cartes, titres et barre flottante lisibles</sub></td>
   </tr>
 </table>
 
@@ -138,15 +152,16 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 
 ## 🧭 L'application
 
-- 🏠 **Accueil** : la marque Kadrel, un héros « Tous vos widgets, en 29 univers », une recherche instantanée qui filtre les catégories et les widgets, puis les 29 catégories dans l'ordre, chacune avec son icône, son compteur et sa description.
-- 🗂️ **Catégorie** : chaque widget est présenté avec son aperçu réel, son style, sa taille, puis un bouton **Épingler** (et **Configurer** pour les widgets qui le permettent). Un indice rappelle qu'un simple toucher suffit.
+- 🏠 **Accueil** : la marque Kadrel, la recherche instantanée qui filtre les catégories et les widgets, puis les 29 catégories en grandes cartes illustrées (libellé, description, compteur et aperçu réel du widget).
+- 🗂️ **Catégorie** : une galerie avec carte vedette et grille à deux colonnes ; chaque carte montre l'aperçu réel, le nom et la taille du widget, un crayon pour configurer (quand c'est possible) et un simple toucher pour l'épingler, avec les onglets **Tous / Carrés** et un bouton ⓘ qui rappelle le geste.
+- 🧭 **Barre flottante** : une pilule arrondie qui flotte au-dessus du contenu, onglet actif en pastille, icônes animées au toucher et transitions glissées entre les écrans (accueil, catégorie, configuration, paramètres).
 - ⚙️ **Paramètres Material You** : sélecteur de langue **Français / English**, couleurs dynamiques (Android 12+), thème Système / Clair / Sombre, réinitialisation des compteurs, raccourcis vers les autorisations, mise à jour intégrée et carte À propos.
 - 🔄 **Mises à jour intégrées** : au lancement et au retour dans l'application, Kadrel vérifie la dernière release GitHub, télécharge l'APK avec progression et lance l'installation ; à la réouverture, Kadrel confirme « Mise à jour installée ».
 
 ## 🎨 L'identité Kadrel
 
 - 🟣 **Le logo** : un conteneur arrondi en dégradé indigo → violet, portant quatre formes : carré blanc arrondi, cercle lavande `#C7D2FE`, pilule menthe `#99F6E4` et carré ambre `#FDE68A`. Même dessin dans l'icône adaptative, l'icône monochrome et l'écran de démarrage.
-- 🖋️ **Material You** : le thème suit votre fond d'écran (API 31+) ou les couleurs Material 3 de base ; typographie Roboto, formes 8–28 dp, composants Material 3 (NavigationBar, cartes, champs, boutons).
+- 🖋️ **Material You** : le thème suit votre fond d'écran (API 31+) ou les couleurs Material 3 de base ; typographie Roboto, formes 8–28 dp, composants Material 3 et barre de navigation flottante en pilule.
 - 🎨 **Des widgets libres** : chaque widget possède son propre style, ses formes, ses polices et ses couleurs ; il peut être sombre, clair, coloré ou minimal, sans jamais dépendre du thème de l'application.
 - 🌍 **Bilingue** : Français par défaut, English au choix. Les libellés du sélecteur système suivent aussi la langue (values / values-en).
 
@@ -155,7 +170,7 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 ## 📲 Installation
 
 1. ⬇️ Ouvrez la page des [**Releases**](https://github.com/montecotsacha-hash/Widjet/releases/latest).
-2. 📦 Téléchargez le fichier **`Kadrel-v2.3.0.apk`**.
+2. 📦 Téléchargez le fichier **`Kadrel-v2.4.0.apk`**.
 3. 📱 Ouvrez le fichier sur votre téléphone Android et autorisez l'installation depuis cette source si Android le demande.
 4. 🚀 Lancez **Kadrel**, parcourez les 29 catégories et touchez **Épingler** sur le widget de votre choix.
 
@@ -223,9 +238,9 @@ Widjet/
 │       │   ├── data/          # Météo, agenda, musique, système, raccourcis, mises à jour
 │       │   ├── ui/            # Accueil, catégories, paramètres, configuration, thème Material You
 │       │   │   ├── i18n/      # Textes français / anglais (AppStrings)
-│       │   │   ├── components/# Marque Kadrel, barre Material 3, aperçus
-│       │   │   ├── home/      # Recherche, héros et liste des 29 catégories
-│       │   │   ├── category/  # Aperçus réels, épinglage et configuration
+│       │   │   ├── components/# Marque Kadrel, barre flottante animée, aperçus
+│       │   │   ├── home/      # Recherche et grandes cartes illustrées des 29 catégories
+│       │   │   ├── category/  # Galerie 2 colonnes, onglets, épinglage et configuration
 │       │   │   ├── settings/  # Langue, apparence, compteurs, autorisations, mises à jour
 │       │   │   └── theme/     # Material You dynamique et repli Material 3
 │       │   └── widgets/
@@ -250,7 +265,8 @@ Chaque version importante du projet a sa release GitHub avec l'APK joint.
 
 | Version | Date | Points forts |
 | :--- | :--- | :--- |
-| 🆕 **v2.3.0** | 23 décembre 2026 | **Objectif de pas et compteur nommé** : objectif réglable (1 000 à 50 000 pas) dans les 5 widgets Podomètre avec jauge et pourcentages adaptés, nom commun aux 10 widgets Compteur d'événements, aperçus en direct et écrans FR/EN. |
+| 🆕 **v2.4.0** | 23 décembre 2026 | **Nouvelle interface** : catégories en galerie (carte vedette + grille à deux colonnes, onglets Tous / Carrés), accueil en grandes cartes illustrées, barre de navigation flottante en pilule avec icônes animées et transitions glissées entre écrans, titres lisibles en thème sombre. |
+| 🎯 **v2.3.0** | 23 décembre 2026 | **Objectif de pas et compteur nommé** : objectif réglable (1 000 à 50 000 pas) dans les 5 widgets Podomètre avec jauge et pourcentages adaptés, nom commun aux 10 widgets Compteur d'événements, aperçus en direct et écrans FR/EN. |
 | 📝 **v2.2.0** | 23 décembre 2026 | **Notes et listes personnalisables** : titre et articles modifiables (6 max) partagés par les 5 widgets de liste, cases à cocher conservées, exemples par défaut FR/EN et double aperçu en direct dans la configuration. |
 | 🌍 **v2.1.0** | 23 décembre 2026 | **Horloge mondiale personnalisable** : 3 villes parmi 60 avec recherche, échange automatique et heure/jour par fuseau dans les 5 widgets ; dates des 29 horloges localisées selon la langue de l'application ; nouvelle capture et configuration enrichie. |
 | 🎉 **v2.0.0** | 23 décembre 2026 | **Kadrel** : nouveau nom et nouveau logo, application Material You, français + sélecteur de langue, 29 catégories et 335 widgets (60 horloges en direct, 275 widgets Glance, 20 styles de widgets indépendants, 335 aperçus), épinglage direct et mise à jour intégrée. |

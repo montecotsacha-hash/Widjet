@@ -2,13 +2,13 @@ package com.widjet.app.ui.home
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,36 +21,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.AccessTime
-import androidx.compose.material.icons.rounded.Alarm
-import androidx.compose.material.icons.rounded.Apps
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.BatteryChargingFull
-import androidx.compose.material.icons.rounded.Calculate
-import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.ContactPage
-import androidx.compose.material.icons.rounded.DirectionsWalk
-import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.HourglassBottom
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.PhoneAndroid
-import androidx.compose.material.icons.rounded.Photo
-import androidx.compose.material.icons.rounded.Public
-import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.SportsEsports
-import androidx.compose.material.icons.rounded.StickyNote2
-import androidx.compose.material.icons.rounded.Tag
-import androidx.compose.material.icons.rounded.TouchApp
-import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VolumeUp
-import androidx.compose.material.icons.rounded.Watch
-import androidx.compose.material.icons.rounded.WbSunny
-import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -66,15 +38,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.widjet.app.R
 import com.widjet.app.core.model.KadCategory
 import com.widjet.app.core.model.KadWidget
 import com.widjet.app.core.model.KadrelCatalog
@@ -82,39 +51,6 @@ import com.widjet.app.core.model.UserSettings
 import com.widjet.app.ui.MainViewModel
 import com.widjet.app.ui.components.Wordmark
 import com.widjet.app.ui.i18n.LocalStrings
-
-fun categoryIcon(key: String): ImageVector = when (key) {
-    "Apps" -> Icons.Rounded.Apps
-    "Public" -> Icons.Rounded.Public
-    "Widgets" -> Icons.Rounded.Widgets
-    "BatteryChargingFull" -> Icons.Rounded.BatteryChargingFull
-    "Tag" -> Icons.Rounded.Tag
-    "Calculate" -> Icons.Rounded.Calculate
-    "CalendarMonth" -> Icons.Rounded.CalendarMonth
-    "Schedule" -> Icons.Rounded.Schedule
-    "AccessTime" -> Icons.Rounded.AccessTime
-    "Alarm" -> Icons.Rounded.Alarm
-    "TouchApp" -> Icons.Rounded.TouchApp
-    "Explore" -> Icons.Rounded.Explore
-    "ContactPage" -> Icons.Rounded.ContactPage
-    "Headphones" -> Icons.Rounded.Headphones
-    "Watch" -> Icons.Rounded.Watch
-    "Visibility" -> Icons.Rounded.Visibility
-    "Folder" -> Icons.Rounded.Folder
-    "SportsEsports" -> Icons.Rounded.SportsEsports
-    "AutoAwesome" -> Icons.Rounded.AutoAwesome
-    "MusicNote" -> Icons.Rounded.MusicNote
-    "StickyNote2" -> Icons.Rounded.StickyNote2
-    "PhoneAndroid" -> Icons.Rounded.PhoneAndroid
-    "DirectionsWalk" -> Icons.Rounded.DirectionsWalk
-    "Photo" -> Icons.Rounded.Photo
-    "Tune" -> Icons.Rounded.Tune
-    "VolumeUp" -> Icons.Rounded.VolumeUp
-    "Search" -> Icons.Rounded.Search
-    "HourglassBottom" -> Icons.Rounded.HourglassBottom
-    "WbSunny" -> Icons.Rounded.WbSunny
-    else -> Icons.Rounded.Widgets
-}
 
 @Composable
 fun HomeScreen(viewModel: MainViewModel, settings: UserSettings) {
@@ -140,7 +76,7 @@ fun HomeScreen(viewModel: MainViewModel, settings: UserSettings) {
     ) {
         item(key = "top") {
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Wordmark()
+                Wordmark(markSize = 34, fontSize = 25)
                 Spacer(Modifier.weight(1f))
                 Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.secondaryContainer) {
                     Text(
@@ -149,56 +85,6 @@ fun HomeScreen(viewModel: MainViewModel, settings: UserSettings) {
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                     )
-                }
-            }
-        }
-        item(key = "hero") {
-            val colors = MaterialTheme.colorScheme
-            Box(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
-                    .background(Brush.linearGradient(listOf(colors.primaryContainer, colors.tertiaryContainer, colors.secondaryContainer)))
-                    .padding(18.dp),
-            ) {
-                Column {
-                    Surface(shape = RoundedCornerShape(50), color = colors.surface.copy(alpha = 0.7f)) {
-                        Text(
-                            text = strings.heroBadge,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = colors.onSurface,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        text = strings.heroTitle,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.onPrimaryContainer,
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        text = strings.heroSubtitle,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = colors.onPrimaryContainer.copy(alpha = 0.82f),
-                    )
-                    Spacer(Modifier.height(14.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf(R.drawable.preview_kad_002, R.drawable.preview_kad_182, R.drawable.preview_kad_331).forEach { res ->
-                            Box(
-                                modifier = Modifier.size(64.dp).clip(RoundedCornerShape(16.dp))
-                                    .background(colors.surface.copy(alpha = 0.6f)).padding(5.dp),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Image(
-                                    painter = painterResource(res),
-                                    contentDescription = null,
-                                    contentScale = ContentScale.Fit,
-                                    modifier = Modifier.fillMaxSize(),
-                                )
-                            }
-                        }
-                    }
                 }
             }
         }
@@ -227,15 +113,15 @@ fun HomeScreen(viewModel: MainViewModel, settings: UserSettings) {
         }
         if (q.isBlank()) {
             item(key = "cat_header") {
-                Column(modifier = Modifier.padding(top = 6.dp)) {
-                    Text(strings.categoriesTitle, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Column(modifier = Modifier.padding(top = 6.dp, start = 4.dp, end = 4.dp)) {
+                    Text(strings.categoriesTitle, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                     Text(strings.categoriesSubtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             items(filteredCategories, key = { it.key }) { category ->
-                CategoryRow(category, strings.fr) { viewModel.openCategory(category.key) }
+                CategoryCard(category, strings.fr) { viewModel.openCategory(category.key) }
             }
-        } else if (filteredWidgets.isEmpty()) {
+        } else if (filteredCategories.isEmpty() && filteredWidgets.isEmpty()) {
             item(key = "empty") {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 40.dp),
@@ -248,66 +134,123 @@ fun HomeScreen(viewModel: MainViewModel, settings: UserSettings) {
                 }
             }
         } else {
-            item(key = "res_header") {
-                Text("${strings.resultsTitle} · ${filteredWidgets.size}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
+            if (filteredCategories.isNotEmpty()) {
+                item(key = "res_cat_header") {
+                    Text(
+                        text = "${strings.categoriesTitle} · ${filteredCategories.size}",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                }
+                items(filteredCategories, key = { it.key }) { category ->
+                    CategoryCard(category, strings.fr) { viewModel.openCategory(category.key) }
+                }
             }
-            items(filteredWidgets, key = { it.key }) { widget ->
-                SearchResultRow(widget, strings.fr) {
-                    viewModel.openCategory(widget.categoryKey)
+            if (filteredWidgets.isNotEmpty()) {
+                item(key = "res_header") {
+                    Text(
+                        text = "${strings.resultsTitle} · ${filteredWidgets.size}",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(top = if (filteredCategories.isEmpty()) 4.dp else 10.dp),
+                    )
+                }
+                items(filteredWidgets, key = { it.key }) { widget ->
+                    SearchResultRow(widget, strings.fr) {
+                        viewModel.openCategory(widget.categoryKey)
+                    }
                 }
             }
         }
     }
 }
 
+/** Grande carte de catégorie : libellé en bas à gauche, aperçu du widget dans un panneau sombre à droite. */
 @Composable
-private fun CategoryRow(category: KadCategory, fr: Boolean, onClick: () -> Unit) {
+private fun CategoryCard(category: KadCategory, fr: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val first = remember(category.key) {
+        val widgets = category.widgets
+        widgets.firstOrNull { it.cellsW >= 3 } ?: widgets.firstOrNull { it.cellsW >= 2 } ?: widgets.firstOrNull()
+    }
+    val second = remember(category.key) {
+        category.widgets.firstOrNull { it.key != first?.key }
+    }
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(28.dp),
         color = colors.surfaceContainerLow,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).background(colors.primaryContainer),
-                contentAlignment = Alignment.Center,
+        Row(modifier = Modifier.fillMaxWidth().height(148.dp)) {
+            Column(
+                modifier = Modifier.weight(1f).fillMaxHeight().padding(start = 18.dp, top = 14.dp, bottom = 16.dp, end = 8.dp),
+                verticalArrangement = Arrangement.Bottom,
             ) {
-                Icon(categoryIcon(category.iconKey), contentDescription = null, tint = colors.onPrimaryContainer, modifier = Modifier.size(26.dp))
-            }
-            Spacer(Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = category.name(fr),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(3.dp))
+                Text(
+                    text = category.desc(fr),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Spacer(Modifier.height(2.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Spacer(Modifier.height(9.dp))
+                Surface(shape = RoundedCornerShape(50), color = colors.secondaryContainer) {
                     Text(
-                        text = category.desc(fr),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f),
+                        text = "${category.count} widgets",
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.onSecondaryContainer,
                     )
-                    Spacer(Modifier.width(8.dp))
-                    Surface(shape = RoundedCornerShape(50), color = colors.secondaryContainer) {
-                        Text(
-                            text = "${category.count}",
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = colors.onSecondaryContainer,
-                            fontWeight = FontWeight.Bold,
+                }
+            }
+            Box(
+                modifier = Modifier
+                    .width(142.dp)
+                    .fillMaxHeight()
+                    .padding(8.dp)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(colors.surfaceContainerHighest),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (first != null) {
+                    Image(
+                        painter = painterResource(first.previewRes),
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize().padding(8.dp),
+                    )
+                }
+                if (second != null) {
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(4.dp)
+                            .size(46.dp)
+                            .clip(RoundedCornerShape(13.dp))
+                            .background(colors.surfaceContainerHigh)
+                            .padding(4.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Image(
+                            painter = painterResource(second.previewRes),
+                            contentDescription = null,
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.fillMaxSize(),
                         )
                     }
                 }
             }
-            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = colors.onSurfaceVariant)
         }
     }
 }

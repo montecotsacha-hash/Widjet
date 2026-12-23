@@ -1,26 +1,33 @@
 package com.widjet.app.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.foundation.background
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.widjet.app.ui.category.CategoryScreen
 import com.widjet.app.ui.components.NavItem
 import com.widjet.app.ui.components.WidjetNavBar
@@ -29,6 +36,14 @@ import com.widjet.app.ui.home.HomeScreen
 import com.widjet.app.ui.i18n.LocalStrings
 import com.widjet.app.ui.settings.SettingsScreen
 import com.widjet.app.ui.update.UpdateDialogHost
+
+/** Profondeur de chaque écran : sert à choisir le sens de l'animation d'entrée et de retour. */
+private fun Screen.order(): Int = when (this) {
+    Screen.Home -> 0
+    Screen.Settings -> 1
+    is Screen.Category -> 2
+    is Screen.Config -> 3
+}
 
 @Composable
 fun WidjetApp(viewModel: MainViewModel) {
@@ -44,23 +59,47 @@ fun WidjetApp(viewModel: MainViewModel) {
 
     BackHandler(enabled = screen !is Screen.Home) { viewModel.goBack() }
 
-    Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        when (val current = screen) {
-            Screen.Home -> HomeScreen(viewModel = viewModel, settings = settings)
-            Screen.Settings -> SettingsScreen(viewModel = viewModel, settings = settings)
-            is Screen.Category -> CategoryScreen(viewModel = viewModel, categoryKey = current.key)
-            is Screen.Config -> WidgetConfigScreen(viewModel = viewModel, settings = settings, type = current.type, widgetKey = current.widgetKey)
+    // Surface racine : fournit le fond et la couleur de texte onBackground, y compris en thème sombre.
+    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Box(modifier = Modifier.fillMaxSize()) {
+        AnimatedContent(
+            targetState = screen,
+            modifier = Modifier.fillMaxSize(),
+            transitionSpec = {
+                val forward = targetState.order() >= initialState.order()
+                val enter = slideInHorizontally(
+                    animationSpec = tween(360, easing = FastOutSlowInEasing),
+                ) { full -> if (forward) full / 5 else -full / 5 } + fadeIn(tween(240, delayMillis = 40))
+                val exit = slideOutHorizontally(
+                    animationSpec = tween(300, easing = FastOutSlowInEasing),
+                ) { full -> if (forward) -full / 8 else full / 8 } + fadeOut(tween(180))
+                (enter togetherWith exit).using(SizeTransform(clip = false))
+            },
+            label = "screen",
+        ) { current ->
+            when (current) {
+                Screen.Home -> HomeScreen(viewModel = viewModel, settings = settings)
+                Screen.Settings -> SettingsScreen(viewModel = viewModel, settings = settings)
+                is Screen.Category -> CategoryScreen(viewModel = viewModel, categoryKey = current.key)
+                is Screen.Config -> WidgetConfigScreen(viewModel = viewModel, settings = settings, type = current.type, widgetKey = current.widgetKey)
+            }
         }
 
-        if (showTabs) {
+        AnimatedVisibility(
+            visible = showTabs,
+            enter = slideInVertically(tween(340, easing = FastOutSlowInEasing)) { it } + fadeIn(tween(220)),
+            exit = slideOutVertically(tween(240, easing = FastOutSlowInEasing)) { it } + fadeOut(tween(160)),
+            modifier = Modifier.align(Alignment.BottomCenter),
+        ) {
             WidjetNavBar(
                 items = tabs,
                 selectedIndex = activeTab,
                 onSelect = { index -> viewModel.selectTab(if (index == 0) Screen.Home else Screen.Settings) },
-                modifier = Modifier.align(Alignment.BottomCenter),
+                modifier = Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
             )
         }
 
         UpdateDialogHost(viewModel = viewModel)
+        }
     }
 }

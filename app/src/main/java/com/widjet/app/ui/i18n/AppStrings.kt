@@ -22,6 +22,8 @@ class AppStrings(val language: AppLanguage) {
     val appName = "Kadrel"
     val tabWidgets = t("Widgets", "Widgets")
     val tabSettings = t("Paramètres", "Settings")
+    val tabAll = t("Tous", "All")
+    val tabSquares = t("Carrés", "Square")
 
     // Accueil
     val hello = t("Bonjour", "Hello")
