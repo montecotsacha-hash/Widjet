@@ -134,6 +134,7 @@ import com.widjet.app.ui.components.DiceWidgetPreview
 import com.widjet.app.ui.components.HydrationWidgetPreview
 import com.widjet.app.ui.components.MonthWidgetPreview
 import com.widjet.app.ui.components.MusicWidgetPreview
+import com.widjet.app.ui.components.NoteListPreview
 import com.widjet.app.ui.components.NoteWidgetPreview
 import com.widjet.app.ui.components.PhotoWidgetPreview
 import com.widjet.app.ui.components.QuoteWidgetPreview
@@ -1129,8 +1130,10 @@ private fun QuoteConfigSection(viewModel: MainViewModel, config: QuoteConfig) {
 @Composable
 private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig) {
     val strings = LocalStrings.current
-    var title by rememberSaveable(config.title) { mutableStateOf(config.title) }
-    var text by rememberSaveable(config.text) { mutableStateOf(config.text) }
+    var title by rememberSaveable { mutableStateOf(config.title) }
+    var text by rememberSaveable { mutableStateOf(config.text) }
+    var listTitle by rememberSaveable { mutableStateOf(config.listTitle) }
+    var listItemsText by rememberSaveable { mutableStateOf(config.listItems.joinToString("\n")) }
 
     PreviewFrame {
         NoteWidgetPreview(config = config.copy(title = title, text = text))
@@ -1166,6 +1169,58 @@ private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig) {
             shape = RoundedCornerShape(18.dp),
         )
     }
+
+    Text(
+        text = strings.cfgListPreview,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+    )
+    PreviewFrame {
+        val items = listItemsText.lines().map { it.trim() }.filter { it.isNotEmpty() }.take(6)
+        NoteListPreview(
+            title = listTitle.ifBlank { strings.cfgListDefaultTitle },
+            items = items.ifEmpty { strings.cfgListSample.split("\n") },
+        )
+    }
+
+    SurfaceCard(title = strings.cfgListTitle, subtitle = strings.cfgListTitleDesc) {
+        OutlinedTextField(
+            value = listTitle,
+            onValueChange = { value ->
+                val limited = value.take(24)
+                listTitle = limited
+                viewModel.setNoteListTitle(limited)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text(strings.cfgListTitlePlaceholder) },
+            singleLine = true,
+            shape = RoundedCornerShape(18.dp),
+        )
+    }
+
+    SurfaceCard(title = strings.cfgListItems, subtitle = strings.cfgListItemsDesc) {
+        OutlinedTextField(
+            value = listItemsText,
+            onValueChange = { value ->
+                val limited = value.take(192)
+                if (limited.lines().size <= 6) {
+                    listItemsText = limited
+                    viewModel.setNoteListItems(limited.lines().map { it.trim() }.filter { it.isNotEmpty() })
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text(strings.cfgListItemsPlaceholder) },
+            minLines = 3,
+            maxLines = 6,
+            shape = RoundedCornerShape(18.dp),
+        )
+    }
+
+    InfoNote(
+        icon = Icons.Rounded.Info,
+        text = strings.cfgListInfo,
+    )
 
     InfoNote(
         icon = Icons.Rounded.Info,

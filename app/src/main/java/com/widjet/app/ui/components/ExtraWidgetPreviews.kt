@@ -58,6 +58,7 @@ import com.widjet.app.core.model.SearchConfig
 import com.widjet.app.data.quotes.QuoteCatalog
 import com.widjet.app.data.system.BatteryInfo
 import com.widjet.app.data.system.SystemSnapshot
+import com.widjet.app.ui.i18n.LocalStrings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.DayOfWeek
@@ -378,6 +379,9 @@ fun NoteWidgetPreview(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
+    val strings = LocalStrings.current
+    val shownTitle = if (config.title.isBlank() || config.title == "Ma note") strings.cfgMyNote else config.title
+    val shownText = if (config.text.isBlank() || config.text == "Touchez pour écrire votre première note.") strings.cfgNotePreviewEmpty else config.text
     Surface(
         shape = RoundedCornerShape(10.dp),
         color = colors.primaryContainer,
@@ -385,7 +389,7 @@ fun NoteWidgetPreview(
     ) {
         Column(Modifier.padding(14.dp)) {
             Text(
-                text = config.title.ifBlank { "Ma note" }.uppercase(Locale.FRENCH),
+                text = shownTitle.uppercase(Locale.getDefault()),
                 style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.sp, fontSize = 10.sp),
                 color = colors.onPrimaryContainer.copy(alpha = 0.8f),
                 maxLines = 1,
@@ -393,7 +397,7 @@ fun NoteWidgetPreview(
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                text = config.text.ifBlank { "Touchez pour écrire une note." },
+                text = shownText,
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.onPrimaryContainer,
                 maxLines = 6,
@@ -401,7 +405,60 @@ fun NoteWidgetPreview(
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "Touchez pour modifier",
+                text = strings.cfgNoteEdit,
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                color = colors.onPrimaryContainer.copy(alpha = 0.65f),
+            )
+        }
+    }
+}
+
+@Composable
+fun NoteListPreview(
+    title: String,
+    items: List<String>,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val strings = LocalStrings.current
+    Surface(
+        shape = RoundedCornerShape(10.dp),
+        color = colors.primaryContainer,
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(14.dp)) {
+            Text(
+                text = title.ifBlank { strings.cfgListDefaultTitle }.uppercase(Locale.getDefault()),
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.sp, fontSize = 10.sp),
+                color = colors.onPrimaryContainer.copy(alpha = 0.8f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(6.dp))
+            items.take(6).forEach { label ->
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(14.dp)
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(colors.onPrimaryContainer.copy(alpha = 0.16f)),
+                    )
+                    Spacer(Modifier.width(7.dp))
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
+                        color = colors.onPrimaryContainer,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = strings.cfgNoteEdit,
                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
                 color = colors.onPrimaryContainer.copy(alpha = 0.65f),
             )

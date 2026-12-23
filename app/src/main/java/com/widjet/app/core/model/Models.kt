@@ -408,6 +408,8 @@ data class QuoteConfig(
 data class NoteConfig(
     val title: String = "Ma note",
     val text: String = "Touchez pour écrire votre première note.",
+    val listTitle: String = "",
+    val listItems: List<String> = emptyList(),
 )
 
 data class PhotoConfig(

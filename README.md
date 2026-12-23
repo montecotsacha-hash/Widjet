@@ -16,13 +16,20 @@
 
 <p align="center">
   <a href="https://github.com/montecotsacha-hash/Widjet/releases/latest">
-    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v2.1.0-4338CA?style=for-the-badge" alt="Télécharger l'APK">
+    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v2.2.0-4338CA?style=for-the-badge" alt="Télécharger l'APK">
   </a>
 </p>
 
 ---
 
-## 🆕 Quoi de neuf dans la v2.1.0 ? Horloge mondiale personnalisable 🌍
+## 🆕 Quoi de neuf dans la v2.2.0 ? Notes et listes personnalisables 📝
+
+- ✅ **Vos listes, vos articles** : les cinq widgets de liste (À faire, Liste de courses, Tâches, Liste et Bandeau de tâches) affichent désormais **vos propres articles** — jusqu'à 6, un par ligne — avec un titre commun personnalisable. Sans titre, chacun garde le sien.
+- 🖊️ **Cases à cocher conservées** : touchez un article dans le widget pour le cocher ou le décocher ; le compteur « x sur y terminée(s) » suit vos articles.
+- 🌍 **Exemples par défaut bilingues** : si vous laissez la liste vide, chaque widget retrouve ses exemples traduits (français / anglais) ; les notes par défaut suivent aussi la langue de l'application.
+- 🪞 **Configuration avec deux aperçus en direct** : la note et la liste s'affichent côte à côte dans l'écran « Notes et listes », avec titre, articles et aperçu mis à jour à chaque frappe.
+
+## 🌍 La version précédente — v2.1.0 : Horloge mondiale personnalisable
 
 - 🏙️ **Horloge mondiale sur mesure** : choisissez **3 villes parmi 60** (Europe, Amériques, Afrique, Moyen-Orient, Asie, Océanie) avec recherche instantanée, accents ignorés, pays et décalage UTC. Si vous choisissez une ville déjà prise, les deux emplacements s'échangent.
 - 🕰️ **Les 5 widgets Horloge mondiale suivent vos villes** : liste, duo, bandeau, pastille et carte affichent l'heure réelle de chaque fuseau, avec « Aujourd'hui », « Demain » ou « Hier » calculé par rapport à votre journée et la date locale de la ville sur la carte.
@@ -69,6 +76,13 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
   </tr>
 </table>
 
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/notes-listes.jpg" width="215" alt="Configuration des notes et listes personnalisables"><br><sub><b>📝 Notes et listes</b><br>Aperçu de la liste et articles personnalisés</sub></td>
+    <td align="center"><img src="docs/screenshots/widgets-listes.jpg" width="215" alt="Widgets de liste personnalisés sur l'accueil"><br><sub><b>✅ Listes à cocher</b><br>« Mes courses » en 4×2, 2×2 et bandeau 4×1</sub></td>
+  </tr>
+</table>
+
 ---
 
 ## 🗂️ Les 29 catégories et leurs 335 widgets
@@ -95,7 +109,7 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 | 18 | 🎲 **Jeux** | 5 | Dés interactifs et mini-jeux à toucher. |
 | 19 | 🤖 **IA et raccourcis** | 5 | Assistant, Gemini, recherche vocale et raccourcis. |
 | 20 | 🎵 **Musique** | 5 | Lecteur, commandes, pochette, bandeau. |
-| 21 | 📝 **Notes et listes** | 10 | Bloc-notes, listes à cocher, pense-bêtes. |
+| 21 | 📝 **Notes et listes** | 10 | Bloc-notes personnalisable, listes à cocher avec vos articles, pense-bêtes. |
 | 22 | 📱 **Infos appareil** | 5 | Modèle, batterie, stockage, mémoire, réseau. |
 | 23 | 🚶 **Podomètre** | 5 | Pas du jour, objectif, anneaux et barres. |
 | 24 | 🖼️ **Photo** | 5 | Votre photo préférée : polaroïd, galerie, légende. |
@@ -126,7 +140,7 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 ## 📲 Installation
 
 1. ⬇️ Ouvrez la page des [**Releases**](https://github.com/montecotsacha-hash/Widjet/releases/latest).
-2. 📦 Téléchargez le fichier **`Kadrel-v2.1.0.apk`**.
+2. 📦 Téléchargez le fichier **`Kadrel-v2.2.0.apk`**.
 3. 📱 Ouvrez le fichier sur votre téléphone Android et autorisez l'installation depuis cette source si Android le demande.
 4. 🚀 Lancez **Kadrel**, parcourez les 29 catégories et touchez **Épingler** sur le widget de votre choix.
 
@@ -221,7 +235,8 @@ Chaque version importante du projet a sa release GitHub avec l'APK joint.
 
 | Version | Date | Points forts |
 | :--- | :--- | :--- |
-| 🆕 **v2.1.0** | 23 décembre 2026 | **Horloge mondiale personnalisable** : 3 villes parmi 60 avec recherche, échange automatique et heure/jour par fuseau dans les 5 widgets ; dates des 29 horloges localisées selon la langue de l'application ; nouvelle capture et configuration enrichie. |
+| 🆕 **v2.2.0** | 23 décembre 2026 | **Notes et listes personnalisables** : titre et articles modifiables (6 max) partagés par les 5 widgets de liste, cases à cocher conservées, exemples par défaut FR/EN et double aperçu en direct dans la configuration. |
+| 🌍 **v2.1.0** | 23 décembre 2026 | **Horloge mondiale personnalisable** : 3 villes parmi 60 avec recherche, échange automatique et heure/jour par fuseau dans les 5 widgets ; dates des 29 horloges localisées selon la langue de l'application ; nouvelle capture et configuration enrichie. |
 | 🎉 **v2.0.0** | 23 décembre 2026 | **Kadrel** : nouveau nom et nouveau logo, application Material You, français + sélecteur de langue, 29 catégories et 335 widgets (60 horloges en direct, 275 widgets Glance, 20 styles de widgets indépendants, 335 aperçus), épinglage direct et mise à jour intégrée. |
 | ✒️ **v1.5.0** | 23 décembre 2026 | Refonte éditoriale de Widjet : encre, papier, cobalt et citron, Instrument Serif / Barlow / IBM Plex Mono, aperçus réels (150 variantes, 150 miniatures), 163 widgets. |
 | 🧩 **v1.4.0** | 23 décembre 2026 | 30 variantes par catégorie (6 mises en page × 5 palettes, de 1×1 à 5×2), 163 widgets au total. |

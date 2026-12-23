@@ -402,6 +402,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun setNoteListTitle(title: String) {
+        viewModelScope.launch {
+            prefs.updateNote { it.copy(listTitle = title.take(24)) }
+            WidgetUpdater.updateCategory(app, "notes_lists")
+        }
+    }
+
+    fun setNoteListItems(items: List<String>) {
+        val clean = items.map { it.trim().take(32) }.filter { it.isNotEmpty() }.take(6)
+        viewModelScope.launch {
+            prefs.updateNote { it.copy(listItems = clean) }
+            WidgetUpdater.updateCategory(app, "notes_lists")
+        }
+    }
+
     fun setPhotoUri(uri: String) {
         viewModelScope.launch {
             prefs.updatePhoto { it.copy(uri = uri) }

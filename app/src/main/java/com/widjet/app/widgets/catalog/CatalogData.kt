@@ -292,6 +292,8 @@ object CatalogData {
         val layout = widget.layoutKey
         c.mainIntent = openAppIntent(context, WidgetType.NOTE.key)
         val note = settings.note
+        val customTitle = note.listTitle.trim()
+        val customItems = note.listItems.map { it.trim() }.filter { it.isNotEmpty() }.take(6)
         when (layout) {
             "note_sticky", "note_plain", "note_mini", "note_dark", "note_free" -> {
                 c.eyebrow = when (layout) {
@@ -300,54 +302,59 @@ object CatalogData {
                     "note_mini" -> ""
                     else -> "NOTE"
                 }
-                c.title = note.title
-                c.text = note.text
+                c.title = if (!fr && note.title == "Ma note") "My note" else note.title
+                c.text = if (!fr && note.text == "Touchez pour écrire votre première note.") "Tap to write your first note." else note.text
                 c.footer = if (fr) "Touchez pour modifier" else "Tap to edit"
             }
             else -> {
-                val (title, items) = when (layout) {
+                val (defaultTitle, defaultItems) = when (layout) {
                     "note_todo" -> (if (fr) "À faire" else "To-do") to listOf(
-                        Triple(if (fr) "Courses" else "Groceries", true, 0),
-                        Triple(if (fr) "Sport" else "Workout", false, 1),
-                        Triple(if (fr) "Appeler mamie" else "Call grandma", false, 2),
+                        (if (fr) "Courses" else "Groceries") to true,
+                        (if (fr) "Sport" else "Workout") to false,
+                        (if (fr) "Appeler mamie" else "Call grandma") to false,
                     )
                     "list_shop" -> (if (fr) "Courses" else "Shopping list") to listOf(
-                        Triple(if (fr) "Lait" else "Milk", true, 0),
-                        Triple(if (fr) "Œufs" else "Eggs", true, 1),
-                        Triple(if (fr) "Pain" else "Bread", false, 2),
-                        Triple(if (fr) "Café" else "Coffee", false, 3),
-                        Triple(if (fr) "Pommes" else "Apples", false, 4),
+                        (if (fr) "Lait" else "Milk") to true,
+                        (if (fr) "Œufs" else "Eggs") to true,
+                        (if (fr) "Pain" else "Bread") to false,
+                        (if (fr) "Café" else "Coffee") to false,
+                        (if (fr) "Pommes" else "Apples") to false,
                     )
                     "list_todo" -> (if (fr) "Tâches" else "Tasks") to listOf(
-                        Triple(if (fr) "Rendre le dossier" else "Hand in the file", true, 0),
-                        Triple(if (fr) "Répondre à Léo" else "Reply to Leo", false, 1),
-                        Triple(if (fr) "Payer le loyer" else "Pay the rent", false, 2),
-                        Triple(if (fr) "Réserver le resto" else "Book the restaurant", false, 3),
+                        (if (fr) "Rendre le dossier" else "Hand in the file") to true,
+                        (if (fr) "Répondre à Léo" else "Reply to Leo") to false,
+                        (if (fr) "Payer le loyer" else "Pay the rent") to false,
+                        (if (fr) "Réserver le resto" else "Book the restaurant") to false,
                     )
                     "list_plain" -> (if (fr) "À faire aujourd'hui" else "Today's to-do") to listOf(
-                        Triple(if (fr) "Appeler le plombier" else "Call the plumber", true, 0),
-                        Triple(if (fr) "Acheter du pain" else "Buy bread", false, 1),
-                        Triple(if (fr) "Sport à 18 h" else "Gym at 6 pm", false, 2),
+                        (if (fr) "Appeler le plombier" else "Call the plumber") to true,
+                        (if (fr) "Acheter du pain" else "Buy bread") to false,
+                        (if (fr) "Sport à 18 h" else "Gym at 6 pm") to false,
                     )
                     else -> (if (fr) "Cette semaine" else "This week") to listOf(
-                        Triple(if (fr) "Lundi · Dossier" else "Monday · File", true, 0),
-                        Triple(if (fr) "Mardi · Sport" else "Tuesday · Gym", true, 1),
-                        Triple(if (fr) "Mercredi · Courses" else "Wednesday · Groceries", false, 2),
-                        Triple(if (fr) "Jeudi · Resto" else "Thursday · Dinner", false, 3),
-                        Triple(if (fr) "Vendredi · Cinéma" else "Friday · Cinema", false, 4),
+                        (if (fr) "Lundi · Dossier" else "Monday · File") to true,
+                        (if (fr) "Mardi · Sport" else "Tuesday · Gym") to true,
+                        (if (fr) "Mercredi · Courses" else "Wednesday · Groceries") to false,
+                        (if (fr) "Jeudi · Resto" else "Thursday · Dinner") to false,
+                        (if (fr) "Vendredi · Cinéma" else "Friday · Cinema") to false,
                     )
                 }
-                val defaultMask = items.fold(0) { acc, it -> if (it.second) acc or (1 shl it.third) else acc }
-                var mask = prefs.intState("check_${widget.key}", -1)
+                val source: List<Pair<String, Boolean>> =
+                    if (customItems.isNotEmpty()) customItems.map { it to false } else defaultItems
+                val defaultMask = source.foldIndexed(0) { idx, acc, item -> if (item.second) acc or (1 shl idx) else acc }
+                val signature = source.joinToString("|") { it.first }
+                val storedSignature = prefs.stringState("list_sig_${widget.key}", "")
+                var mask = if (storedSignature == signature) prefs.intState("check_${widget.key}", -1) else -1
+                if (storedSignature != signature) prefs.setStringState("list_sig_${widget.key}", signature)
                 if (mask == -1) { mask = defaultMask; prefs.setIntState("check_${widget.key}", mask) }
-                c.title = title
-                val lines = items.map { (label, default, idx) ->
+                c.title = customTitle.ifBlank { defaultTitle }
+                val lines = source.mapIndexed { idx, (label, _) ->
                     val checked = (mask and (1 shl idx)) != 0
-                    CLine(label, idx.toString(), checked)
+                    CLine(label.take(32), idx.toString(), checked)
                 }
                 val done = lines.count { it.active }
-                c.items = lines
-                c.footer = if (fr) "$done sur ${lines.size} terminée${if (done > 1) "s" else ""}" else "$done of ${lines.size} done"
+                c.items = if (layout == "list_plain") lines.take(4) else lines
+                c.footer = if (fr) "$done sur ${lines.size} terminée${if (done != 1) "s" else ""}" else "$done of ${lines.size} done"
                 if (layout == "list_plain") c.horizontal = true
                 if (layout == "list_strip") c.eyebrow = if (fr) "LISTE DE TÂCHES" else "TO-DO LIST"
             }

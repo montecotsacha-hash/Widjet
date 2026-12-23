@@ -257,11 +257,15 @@ class WidgetPreferences(private val context: Context) {
     private fun Preferences.toNote(): NoteConfig = NoteConfig(
         title = this[KeyNoteTitle] ?: "Ma note",
         text = this[KeyNoteText] ?: "Touchez pour écrire votre première note.",
+        listTitle = this[KeyNoteListTitle] ?: "",
+        listItems = (this[KeyNoteListItems] ?: "").split("\n").map { it.trim() }.filter { it.isNotEmpty() }.take(6),
     )
 
     private fun MutablePreferences.writeNote(config: NoteConfig) {
         this[KeyNoteTitle] = config.title
         this[KeyNoteText] = config.text
+        this[KeyNoteListTitle] = config.listTitle
+        this[KeyNoteListItems] = config.listItems.map { it.trim() }.filter { it.isNotEmpty() }.take(6).joinToString("\n")
     }
 
     private fun Preferences.toPhoto(): PhotoConfig = PhotoConfig(
@@ -405,6 +409,8 @@ class WidgetPreferences(private val context: Context) {
         val KeyQuoteAuthor = booleanPreferencesKey("quote_author")
         val KeyNoteTitle = stringPreferencesKey("note_title")
         val KeyNoteText = stringPreferencesKey("note_text")
+        val KeyNoteListTitle = stringPreferencesKey("note_list_title")
+        val KeyNoteListItems = stringPreferencesKey("note_list_items")
         val KeyPhotoUri = stringPreferencesKey("photo_uri")
         val KeyPhotoCaption = stringPreferencesKey("photo_caption")
         val KeySearchTitle = stringPreferencesKey("search_title")
