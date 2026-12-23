@@ -28,7 +28,16 @@ class UpdateInstallReceiver : BroadcastReceiver() {
                 }
             }
 
-            PackageInstaller.STATUS_SUCCESS -> UpdateInstaller.notifySuccess()
+            PackageInstaller.STATUS_SUCCESS -> {
+                val version = intent.getStringExtra(EXTRA_VERSION)
+                UpdateInstaller.notifySuccess(version)
+                // Android a remplacé l'application : on la rouvre pour confirmer la mise à jour.
+                val open = Intent(context, com.widjet.app.MainActivity::class.java).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    putExtra(com.widjet.app.MainActivity.EXTRA_UPDATED_VERSION, version ?: "")
+                }
+                runCatching { context.startActivity(open) }
+            }
 
             else -> {
                 val message = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
@@ -40,5 +49,6 @@ class UpdateInstallReceiver : BroadcastReceiver() {
 
     companion object {
         const val ACTION_INSTALL_STATUS = "com.widjet.app.action.INSTALL_STATUS"
+        const val EXTRA_VERSION = "com.widjet.app.extra.INSTALL_VERSION"
     }
 }

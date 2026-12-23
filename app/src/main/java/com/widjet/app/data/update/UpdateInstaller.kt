@@ -42,8 +42,8 @@ object UpdateInstaller {
         _events.value = InstallEvent.None
     }
 
-    internal fun notifySuccess() {
-        _events.value = InstallEvent.Success(pendingVersionName)
+    internal fun notifySuccess(versionName: String? = pendingVersionName) {
+        _events.value = InstallEvent.Success(versionName)
     }
 
     internal fun notifyFailed(message: String) {
@@ -119,7 +119,7 @@ object UpdateInstaller {
         val archive = packageManager.getPackageArchiveInfo(file.absolutePath, signingFlags())
             ?: error("Le fichier téléchargé n'est pas une application valide.")
         if (archive.packageName != context.packageName) {
-            error("Le fichier téléchargé ne correspond pas à Widjet.")
+            error("Le fichier téléchargé ne correspond pas à Kadrel.")
         }
 
         val remoteVersion = if (Build.VERSION.SDK_INT >= 28) archive.longVersionCode else @Suppress("DEPRECATION") archive.versionCode.toLong()
@@ -180,6 +180,7 @@ object UpdateInstaller {
                 }
                 val statusIntent = Intent(context, UpdateInstallReceiver::class.java)
                     .setAction(UpdateInstallReceiver.ACTION_INSTALL_STATUS)
+                    .putExtra(UpdateInstallReceiver.EXTRA_VERSION, versionName)
                 val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
                 val pendingIntent = PendingIntent.getBroadcast(context, sessionId, statusIntent, flags)
                 session.commit(pendingIntent.intentSender)

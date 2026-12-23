@@ -56,6 +56,12 @@ class MainActivity : ComponentActivity() {
 
     private fun handleIntent(intent: Intent?) {
         if (intent == null) return
+        val updatedVersion = intent.getStringExtra(EXTRA_UPDATED_VERSION)
+        if (updatedVersion != null) {
+            viewModel.showUpdateInstalled(updatedVersion.ifBlank { BuildConfig.VERSION_NAME })
+            intent.removeExtra(EXTRA_UPDATED_VERSION)
+            return
+        }
         val key = intent.getStringExtra(EXTRA_OPEN_WIDGET)
         if (key != null) {
             viewModel.openConfigByKey(key)
@@ -72,5 +78,6 @@ class MainActivity : ComponentActivity() {
     companion object {
         const val EXTRA_OPEN_WIDGET = "com.widjet.app.extra.OPEN_WIDGET"
         const val EXTRA_OPEN_CATEGORY = "com.widjet.app.extra.OPEN_CATEGORY"
+        const val EXTRA_UPDATED_VERSION = "com.widjet.app.extra.UPDATED_VERSION"
     }
 }

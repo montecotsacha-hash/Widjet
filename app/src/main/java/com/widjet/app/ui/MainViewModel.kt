@@ -428,13 +428,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // Mises à jour
+    fun showUpdateInstalled(version: String) {
+        _updateState.value = UpdateUiState.Installed(version)
+    }
+
     fun checkForUpdates(manual: Boolean = false) {
         val now = System.currentTimeMillis()
         val state = _updateState.value
         if (!manual) {
             if (now - lastUpdateCheckMs < 30 * 60 * 1000L) return
             if (state is UpdateUiState.Downloading || state is UpdateUiState.Installing || state is UpdateUiState.Checking ||
-                state is UpdateUiState.Available || state is UpdateUiState.NeedsPermission || state is UpdateUiState.Failed
+                state is UpdateUiState.Available || state is UpdateUiState.NeedsPermission || state is UpdateUiState.Failed ||
+                state is UpdateUiState.Installed
             ) return
         } else if (state is UpdateUiState.Downloading || state is UpdateUiState.Installing || state is UpdateUiState.Checking) {
             return

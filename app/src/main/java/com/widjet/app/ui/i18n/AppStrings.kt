@@ -100,7 +100,7 @@ class AppStrings(val language: AppLanguage) {
     val close = t("Fermer", "Close")
     val checkFailed = t("Vérification impossible", "Check failed")
     val updated = t("Mise à jour installée", "Update installed")
-    fun updatedBody(version: String) = t("Kadrel $version est maintenant installé. Profitez des nouveautés !", "Kadrel $version is now installed. Enjoy what's new!")
+    fun updatedBody(version: String) = t("Kadrel $version est maintenant installée. Profitez des nouveautés !", "Kadrel $version is now installed. Enjoy what's new!")
     val great = t("Super", "Great")
     val english = t("English", "English")
     val french = t("Français", "Français")
