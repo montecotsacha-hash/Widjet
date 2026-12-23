@@ -32,12 +32,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -46,111 +47,60 @@ import kotlin.math.min
 
 data class NavItem(val label: String, val icon: ImageVector)
 
-/** Police de points 5 × 7 pour la marque : rien que des points, comme un afficheur. */
-private val dotGlyphs: Map<Char, List<String>> = mapOf(
-    'W' to listOf("#...#", "#...#", "#...#", "#.#.#", "#.#.#", "#.#.#", ".#.#."),
-    'I' to listOf("#####", "..#..", "..#..", "..#..", "..#..", "..#..", "#####"),
-    'D' to listOf("####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."),
-    'J' to listOf("..###", "...#.", "...#.", "...#.", "...#.", "#..#.", ".##.."),
-    'E' to listOf("#####", "#....", "#....", "####.", "#....", "#....", "#####"),
-    'T' to listOf("#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."),
-    '0' to listOf(".###.", "#...#", "#..##", "#.#.#", "##..#", "#...#", ".###."),
-    '1' to listOf("..#..", ".##..", "..#..", "..#..", "..#..", "..#..", ".###."),
-    '2' to listOf(".###.", "#...#", "....#", "...#.", "..#..", ".#...", "#####"),
-    '3' to listOf("####.", "....#", "....#", ".###.", "....#", "....#", "####."),
-    '4' to listOf("...#.", "..##.", ".#.#.", "#..#.", "#####", "...#.", "...#."),
-    '5' to listOf("#####", "#....", "####.", "....#", "....#", "#...#", ".###."),
-    '6' to listOf(".###.", "#....", "#....", "####.", "#...#", "#...#", ".###."),
-    '7' to listOf("#####", "....#", "...#.", "..#..", "..#..", "..#..", "..#.."),
-    '8' to listOf(".###.", "#...#", "#...#", ".###.", "#...#", "#...#", ".###."),
-    '9' to listOf(".###.", "#...#", "#...#", ".####", "....#", "....#", ".###."),
-    '/' to listOf("....#", "....#", "...#.", "..#..", ".#...", "#....", "#...."),
-    ' ' to listOf(".....", ".....", ".....", ".....", ".....", ".....", "....."),
-)
-
-/** Texte dessiné en points, pour la marque et les numéros de section. */
-@Composable
-fun DotMatrixText(
-    text: String,
-    modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.onSurface,
-) {
-    val chars = text.uppercase(Locale.FRENCH).filter { it in dotGlyphs }
-    Canvas(modifier) {
-        if (chars.isEmpty()) return@Canvas
-        val cols = chars.length * 6 - 1
-        val cell = min(size.width / cols, size.height / 7f)
-        val radius = cell * 0.34f
-        var offset = 0
-        chars.forEach { ch ->
-            val glyph = dotGlyphs.getValue(ch)
-            glyph.forEachIndexed { row, line ->
-                line.forEachIndexed { col, c ->
-                    if (c == '#') {
-                        drawCircle(
-                            color = color,
-                            radius = radius,
-                            center = Offset((offset + col + 0.5f) * cell, (row + 0.5f) * cell),
-                        )
-                    }
-                }
-            }
-            offset += 6
-        }
-    }
-}
-
-/** Marque Widjet : un W en points, avec un seul point rouge. */
+/**
+ * Marque Widjet : quatre tuiles posées en carré, dont une mandarine et une menthe.
+ * Le coin bas-gauche de la marque rappelle la tuile signature des cartes.
+ */
 @Composable
 fun BrandMark(
     modifier: Modifier = Modifier,
     tint: Color = MaterialTheme.colorScheme.onSurface,
     accent: Color = MaterialTheme.colorScheme.primary,
+    secondaryColor: Color = MaterialTheme.colorScheme.secondary,
 ) {
     Canvas(modifier) {
-        val glyph = dotGlyphs.getValue('W')
-        val cell = min(size.width / 5f, size.height / 7f)
-        val startX = (size.width - cell * 5f) / 2f
-        val startY = (size.height - cell * 7f) / 2f
-        glyph.forEachIndexed { row, line ->
-            line.forEachIndexed { col, c ->
-                if (c == '#') {
-                    val isAccent = row == 0 && col == 4
-                    drawCircle(
-                        color = if (isAccent) accent else tint,
-                        radius = cell * 0.36f,
-                        center = Offset(startX + (col + 0.5f) * cell, startY + (row + 0.5f) * cell),
-                    )
-                }
-            }
-        }
+        val tile = size.minDimension * 0.44f
+        val gap = size.minDimension * 0.12f
+        val radius = CornerRadius(tile * 0.28f, tile * 0.28f)
+        val second = tile + gap
+        // Tuile haute-gauche : encre
+        drawRoundRect(tint, Offset(0f, 0f), Size(tile, tile), radius)
+        // Tuile haute-droite : mandarine
+        drawRoundRect(accent, Offset(second, 0f), Size(tile, tile), radius)
+        // Tuile basse-gauche : menthe
+        drawRoundRect(secondaryColor, Offset(0f, second), Size(tile, tile), radius)
+        // Tuile basse-droite : encre atténuée
+        drawRoundRect(tint.copy(alpha = 0.38f), Offset(second, second), Size(tile, tile), radius)
     }
 }
 
-/** Trame de petits points, motif de fond de l'identité Widjet. */
+/** Trame de tuiles : petits carrés arrondis en quinconce, motif de fond Widjet. */
 @Composable
-fun DotGrid(
+fun TilePattern(
     modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
-    step: Dp = 16.dp,
-    dot: Dp = 1.6.dp,
+    color: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.055f),
+    step: Dp = 22.dp,
+    tile: Dp = 5.dp,
 ) {
     Canvas(modifier) {
         val spacing = step.toPx()
-        val radius = dot.toPx() / 2f
-        var y = spacing / 2f
+        val side = tile.toPx()
+        val radius = CornerRadius(side * 0.32f, side * 0.32f)
+        var row = 0
+        var y = spacing * 0.25f
         while (y < size.height) {
-            var x = spacing / 2f
+            var x = if (row % 2 == 0) spacing * 0.25f else spacing * 0.75f
             while (x < size.width) {
-                drawCircle(color, radius, Offset(x, y))
+                drawRoundRect(color, Offset(x, y), Size(side, side), radius)
                 x += spacing
             }
             y += spacing
+            row++
         }
     }
 }
 
-/** En-tête d'onglet : petit index rouge, titre lourd, sous-titre. */
+/** En-tête d'onglet : petit index, titre lourd, sous-titre. */
 @Composable
 fun TabTitle(
     eyebrow: String,
@@ -161,11 +111,11 @@ fun TabTitle(
     val colors = MaterialTheme.colorScheme
     Column(modifier = modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier
-                    .size(7.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(colors.primary),
+            BrandMark(
+                modifier = Modifier.size(14.dp),
+                tint = colors.onSurface,
+                accent = colors.primary,
+                secondaryColor = colors.secondary,
             )
             Spacer(Modifier.width(8.dp))
             Text(
@@ -196,7 +146,7 @@ fun TabTitle(
     }
 }
 
-/** Barre de navigation flottante : deux onglets, un indicateur rouge qui glisse. */
+/** Barre de navigation flottante : deux onglets, un indicateur qui glisse avec un ressort. */
 @Composable
 fun WidjetNavBar(
     items: List<NavItem>,
@@ -284,7 +234,7 @@ fun WidjetNavBar(
                                 style = MaterialTheme.typography.labelMedium.copy(
                                     fontSize = 10.sp,
                                     letterSpacing = 0.7.sp,
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.ExtraBold,
                                 ),
                                 color = contentColor,
                                 maxLines = 1,

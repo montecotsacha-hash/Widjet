@@ -10,27 +10,27 @@
 </p>
 
 <p align="center">
-  ✨ <b>Widjet</b> transforme votre écran d'accueil avec 13 widgets utiles, dans une identité simple et forte :<br>
-  du noir, du blanc, des points, et un seul rouge. Deux onglets, cinq catégories, tout est à portée de pouce.
+  ✨ <b>Widjet</b> transforme votre écran d'accueil avec 13 widgets utiles, dans une identité simple et chaleureuse :<br>
+  de l'encre indigo, du papier crème, une touche de mandarine et de menthe, et des cartes en forme de tuiles. Deux onglets, cinq catégories, tout est à portée de pouce.
 </p>
 
 <p align="center">
   <a href="https://github.com/montecotsacha-hash/Widjet/releases/latest">
-    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v1.3.0-D71921?style=for-the-badge" alt="Télécharger l'APK">
+    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v1.3.1-C8431D?style=for-the-badge" alt="Télécharger l'APK">
   </a>
 </p>
 
 ---
 
-## 🆕 Quoi de neuf dans la v1.3.0 ?
+## 🆕 Quoi de neuf dans la v1.3.1 ?
 
-Widjet change de peau et se simplifie, avec une identité inspirée de **Nothing** appliquée partout. 🖤
+Widjet a enfin sa propre identité : **encre indigo, papier crème, mandarine et menthe**, avec des tuiles et un coin presque droit comme signature. 🧡
 
 - 🧭 **Deux onglets seulement** : **Widgets** et **Paramètres**, dans une barre de navigation flottante. L'indicateur rouge glisse d'un onglet à l'autre.
 - 🗂️ **Des catégories de widgets** : la page d'accueil montre cinq catégories (Météo, Agenda & mois, Musique, Essentiels, Personnel). Touchez-en une pour découvrir ses widgets, puis configurez celui qui vous plaît.
 - ✨ **Des animations partout** : les pages glissent et se fondent au changement d'onglet, les cartes apparaissent l'une après l'autre, les en-têtes se replient en un petit bandeau flottant au défilement, et les écrans de catégorie glissent sur le côté.
-- 🎨 **Identité Widjet** : marque en points, titres lourds, étiquettes techniques en monospace, trame de points, cartes claires ou noires et un rouge unique. Le thème s'applique à l'application, aux widgets et à l'icône.
-- 🖤 **Icône et ouverture à l'image** : nouveau logo W en points sur fond noir, écran d'ouverture noir ou blanc cassé.
+- 🎨 **Identité Widjet originale** : marque en quatre tuiles (encre, mandarine, menthe), titres lourds, étiquettes en petites capitales espacées, trame de tuiles en quinconce et cartes à coin signature. Le thème s'applique à l'application, aux widgets et à l'icône.
+- 🧡 **Icône et ouverture à l'image** : quatre tuiles sur fond encre, écran d'ouverture crème ou indigo selon le mode.
 - ⚙️ **Paramètres simplifiés** : apparence (système, clair, sombre), guide en 3 étapes, autorisations, mises à jour et à propos réunis dans un seul onglet.
 - 🔄 **Mises à jour automatiques conservées** : Widjet suit toujours les releases GitHub et s'installe sans quitter l'application.
 
@@ -56,8 +56,7 @@ Widjet change de peau et se simplifie, avec une identité inspirée de **Nothing
 
 <table align="center">
   <tr>
-    <td align="center"><img src="docs/screenshots/mode-sombre.jpg" width="300" alt="Accueil Widjet en mode sombre"><br><sub><b>🖤 Le thème signature en mode sombre</b></sub></td>
-    <td align="center"><img src="docs/screenshots/mise-a-jour.jpg" width="300" alt="Fenêtre de mise à jour disponible"><br><sub><b>🔄 Mise à jour proposée dans l'application</b></sub></td>
+    <td align="center"><img src="docs/screenshots/mode-sombre.jpg" width="300" alt="Accueil Widjet en mode sombre"><br><sub><b>🌙 Le thème signature en mode sombre</b></sub></td>
   </tr>
 </table>
 
@@ -85,17 +84,17 @@ Cinq catégories, treize widgets :
 
 ## 🧭 Les menus
 
-- 🏠 **Widgets** : la page d'accueil présente les cinq catégories. Chaque carte affiche son numéro en points, ses widgets et une flèche. Touchez une catégorie pour ouvrir ses widgets, puis « Configurer » pour ouvrir l'écran de réglage.
+- 🏠 **Widgets** : la page d'accueil présente les cinq catégories. Chaque carte affiche son numéro en mandarine, ses widgets et une flèche. Touchez une catégorie pour ouvrir ses widgets, puis « Configurer » pour ouvrir l'écran de réglage.
 - ⚙️ **Paramètres** : l'apparence (mode système, clair ou sombre), le guide en trois étapes, les autorisations, la version installée avec le bouton « Vérifier les mises à jour » et la carte « À propos ».
 - 🧭 **Barre flottante** : deux boutons seulement, Widgets et Paramètres. L'indicateur rouge glisse avec un ressort quand on change d'onglet, et on peut aussi glisser horizontalement entre les pages.
 - ✨ **Animations** : fondu et léger zoom entre les onglets, apparition en cascade des cartes, en-tête qui se replie en bandeau flottant au défilement, et glissement latéral à l'ouverture d'une catégorie ou d'une configuration.
 
 ## 🎨 L'identité Widjet
 
-- 🖤 **Noir, blanc, rouge** : un thème unique, clair ou sombre, avec un seul rouge (#D71921) pour les accents. Les widgets suivent le même thème.
-- 🔴 **Les points** : le logo W, le mot WIDJET, les numéros de catégories et les trames de fond sont dessinés en points, comme un afficheur.
-- 🔤 **Typographie** : titres très gras en majuscules, petites étiquettes techniques en monospace avec un point rouge.
-- 🌙 **Clair, sombre ou système** : Widjet suit votre téléphone ou garde le mode que vous choisissez.
+- 🧡 **Encre, crème, mandarine, menthe** : l'encre indigo (#1D1B3A) et le papier crème (#F7F2E8) forment la base, la mandarine (#FF6B35) et la menthe (#17B8A6) apportent les accents. Les widgets suivent le même thème.
+- 🟧 **Les tuiles** : le logo est un carré de quatre tuiles, les fonds sont une trame de tuiles en quinconce et les cartes ont trois coins ronds et un coin presque droit.
+- 🔤 **Typographie** : titres très gras, étiquettes en petites capitales espacées et numéros de catégories en mandarine.
+- 🌙 **Clair, sombre ou système** : Widjet suit votre téléphone ou garde le mode que vous choisissez, avec des barres système lisibles dans les deux modes.
 - 🔋 **Économe en énergie** : cache météo de 30 minutes, mise à jour intelligente toutes les heures, report si la batterie est faible ou en économie d'énergie.
 - 🎞️ **Animations respectueuses** : les animations continues s'arrêtent si les animations système sont désactivées.
 
@@ -104,7 +103,7 @@ Cinq catégories, treize widgets :
 ## 📲 Installation
 
 1. ⬇️ Ouvrez la page des [**Releases**](https://github.com/montecotsacha-hash/Widjet/releases/latest).
-2. 📦 Téléchargez le fichier **`Widjet-v1.3.0.apk`**.
+2. 📦 Téléchargez le fichier **`Widjet-v1.3.1.apk`**.
 3. 📱 Ouvrez le fichier sur votre téléphone Android et autorisez l'installation depuis cette source si Android le demande.
 4. 🚀 Lancez **Widjet**, choisissez une catégorie, configurez votre widget, puis touchez **« Ajouter à l'écran d'accueil »**.
 
@@ -168,21 +167,21 @@ Widjet/
 │       │   ├── core/          # Modèles (widgets, catégories, préférences)
 │       │   ├── data/          # Météo, agenda, musique, système, citations, mises à jour
 │       │   ├── ui/            # Accueil, catégories, paramètres, configuration
-│       │   │   ├── components/# Marque en points, barre flottante, aperçus, animations
+│       │   │   ├── components/# Marque en tuiles, barre flottante, aperçus, animations
 │       │   │   ├── home/      # Catégories
 │       │   │   ├── category/  # Widgets d'une catégorie
 │       │   │   ├── settings/  # Paramètres, guide, mises à jour, à propos
-│       │   │   └── theme/     # Thème signature noir / blanc / rouge
+│       │   │   └── theme/     # Thème signature encre / crème / mandarine / menthe
 │       │   ├── widgets/       # Les 13 widgets Glance
 │       │   └── work/          # Mises à jour en arrière-plan
-│       └── res/               # Icône en points, animations, aperçus launcher
+│       └── res/               # Icône en tuiles, animations, aperçus launcher
 ├── docs/                      # Captures et bannière du dépôt
 └── README.md
 ```
 
 ## 🎯 Direction artistique
 
-Widjet s'inspire de **Nothing** : monochrome noir et blanc, un seul rouge en accent, typographie de points pour la marque, étiquettes techniques en monospace, trames de points et cartes sobres à fines bordures. Cette identité est appliquée à l'application, aux aperçus, aux widgets et à l'icône, en mode clair comme en mode sombre.
+Widjet a sa propre identité, pensée comme un atelier de tuiles : encre indigo et papier crème en base, mandarine et menthe en accents, marque en quatre tuiles, trame de carrés arrondis en quinconce et cartes au coin signature. Elle est appliquée à l'application, aux aperçus, aux widgets et à l'icône, en mode clair comme en mode sombre.
 
 ## 📦 Releases
 
@@ -190,7 +189,8 @@ Chaque version importante du projet a sa release GitHub avec l'APK joint.
 
 | Version | Date | Points forts |
 | :--- | :--- | :--- |
-| 🆕 **v1.3.0** | 23 décembre 2026 | Identité Widjet inspirée de Nothing (noir, blanc, rouge, points), barre flottante à 2 onglets (Widgets, Paramètres), 5 catégories de widgets, animations d'onglets et de défilement, nouvelle icône, paramètres simplifiés. |
+| 🆕 **v1.3.1** | 23 décembre 2026 | Identité Widjet originale : encre indigo, papier crème, mandarine, menthe, marque et trames de tuiles, cartes à coin signature, nouvelle icône et barres système adaptées au thème. |
+| 🧭 **v1.3.0** | 23 décembre 2026 | Barre flottante à 2 onglets (Widgets, Paramètres), 5 catégories de widgets, animations d'onglets et de défilement, paramètres simplifiés. |
 | 🔄 **v1.2.1** | 22 décembre 2026 | Mises à jour automatiques depuis GitHub : détection, téléchargement avec progression, installation sans quitter l'app, vérification de signature. APK signé en release (v2 + v3). |
 | 🎉 **v1.2.0** | 22 décembre 2026 | Neuf nouveaux widgets : batterie, système, hydratation, citation, note, photo, recherche, mois et dé. 13 widgets au total. |
 | 🎨 **v1.1.0** | 22 décembre 2026 | Barre de navigation à 3 onglets, filtres ronds, grille en 2 colonnes, onglet Guide, Material You. |
@@ -200,5 +200,5 @@ Chaque version importante du projet a sa release GitHub avec l'APK joint.
 
 <p align="center">
   Fait avec ❤️ pour Android.<br>
-  <sub>Widjet · Votre écran, rien de trop 🖤</sub>
+  <sub>Widjet · Votre écran, en mieux 🧡</sub>
 </p>

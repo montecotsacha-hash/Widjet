@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -57,9 +56,9 @@ import com.widjet.app.core.model.WidgetCategory
 import com.widjet.app.ui.MainViewModel
 import com.widjet.app.ui.Screen
 import com.widjet.app.ui.components.BrandMark
-import com.widjet.app.ui.components.DotGrid
-import com.widjet.app.ui.components.DotMatrixText
 import com.widjet.app.ui.components.Reveal
+import com.widjet.app.ui.components.TilePattern
+import com.widjet.app.ui.theme.WidjetShapes
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -93,7 +92,7 @@ fun HomeScreen(viewModel: MainViewModel, settings: UserSettings) {
     val first = categories.first()
 
     Box(modifier = Modifier.fillMaxSize().background(colors.background)) {
-        DotGrid(
+        TilePattern(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
@@ -190,15 +189,21 @@ private fun HomeHeader(dateLabel: String) {
                 color = colors.onSurfaceVariant,
             )
         }
-        Spacer(Modifier.height(20.dp))
-        DotMatrixText(
-            text = "WIDJET",
-            modifier = Modifier
-                .align(Alignment.CenterHorizontally)
-                .height(18.dp)
-                .aspectRatio(5f),
-            color = colors.onSurface,
-        )
+        Spacer(Modifier.height(18.dp))
+        Row(
+            modifier = Modifier.align(Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            BrandMark(modifier = Modifier.size(22.dp))
+            Spacer(Modifier.width(10.dp))
+            Text(
+                text = "WIDJET",
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Black,
+                letterSpacing = 5.sp,
+                color = colors.onSurface,
+            )
+        }
         Spacer(Modifier.height(14.dp))
         Text(
             text = "WIDGETS",
@@ -262,15 +267,16 @@ private fun CategoryHeroCard(
     val colors = MaterialTheme.colorScheme
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(30.dp),
+        shape = WidjetShapes.Card,
         color = colors.inverseSurface,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
-            DotGrid(
+            TilePattern(
                 modifier = Modifier.matchParentSize(),
-                color = colors.inverseOnSurface.copy(alpha = 0.10f),
-                step = 18.dp,
+                color = colors.inverseOnSurface.copy(alpha = 0.09f),
+                step = 24.dp,
+                tile = 6.dp,
             )
             Column(modifier = Modifier.fillMaxWidth().padding(20.dp)) {
                 Row(
@@ -279,14 +285,15 @@ private fun CategoryHeroCard(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Column {
-                        DotMatrixText(
+                        Text(
                             text = category.number,
-                            modifier = Modifier
-                                .height(20.dp)
-                                .aspectRatio(11f / 7f),
+                            fontSize = 28.sp,
+                            lineHeight = 30.sp,
+                            fontWeight = FontWeight.Black,
+                            letterSpacing = (-1).sp,
                             color = colors.primary,
                         )
-                        Spacer(Modifier.height(4.dp))
+                        Spacer(Modifier.height(2.dp))
                         Text(
                             text = "CATÉGORIE ${category.number}/${WidgetCategory.entries.size.toString().padStart(2, '0')}",
                             style = MaterialTheme.typography.labelSmall,
@@ -373,7 +380,7 @@ private fun CategoryCard(
     val colors = MaterialTheme.colorScheme
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(26.dp),
+        shape = WidjetShapes.Card,
         color = colors.surfaceContainerLow,
         border = BorderStroke(1.dp, colors.outlineVariant),
         modifier = Modifier.fillMaxWidth(),
@@ -385,14 +392,15 @@ private fun CategoryCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    DotMatrixText(
+                    Text(
                         text = category.number,
-                        modifier = Modifier
-                            .height(14.dp)
-                            .aspectRatio(11f / 7f),
+                        fontSize = 18.sp,
+                        lineHeight = 20.sp,
+                        fontWeight = FontWeight.Black,
+                        letterSpacing = (-0.5).sp,
                         color = colors.primary,
                     )
-                    Spacer(Modifier.width(10.dp))
+                    Spacer(Modifier.width(8.dp))
                     Text(
                         text = "${category.widgets.size.toString().padStart(2, '0')} WIDGET${if (category.widgets.size > 1) "S" else ""}",
                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
@@ -469,7 +477,7 @@ private fun FooterLink(
     val colors = MaterialTheme.colorScheme
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(24.dp),
+        shape = WidjetShapes.Card,
         color = colors.surfaceContainerLow,
         border = BorderStroke(1.dp, colors.outlineVariant),
         modifier = modifier.fillMaxWidth(),
@@ -519,11 +527,9 @@ private fun CompactTopBar(onClick: () -> Unit) {
         ) {
             BrandMark(modifier = Modifier.size(16.dp), tint = colors.onSurface, accent = colors.primary)
             Spacer(Modifier.width(10.dp))
-            DotMatrixText(
+            Text(
                 text = "WIDJET",
-                modifier = Modifier
-                    .height(8.dp)
-                    .aspectRatio(5f),
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 2.2.sp),
                 color = colors.onSurface,
             )
             Spacer(Modifier.width(10.dp))

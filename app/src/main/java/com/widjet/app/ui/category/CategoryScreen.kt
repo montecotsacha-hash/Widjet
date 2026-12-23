@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -62,11 +61,10 @@ import com.widjet.app.data.system.SystemSnapshot
 import com.widjet.app.data.weather.WeatherSnapshot
 import com.widjet.app.ui.MainViewModel
 import com.widjet.app.ui.components.BatteryWidgetPreview
+import com.widjet.app.ui.components.BrandMark
 import com.widjet.app.ui.components.CalendarWidgetPreview
 import com.widjet.app.ui.components.DemoNowPlaying
 import com.widjet.app.ui.components.DiceWidgetPreview
-import com.widjet.app.ui.components.DotGrid
-import com.widjet.app.ui.components.DotMatrixText
 import com.widjet.app.ui.components.HydrationWidgetPreview
 import com.widjet.app.ui.components.MonthWidgetPreview
 import com.widjet.app.ui.components.MusicWidgetPreview
@@ -77,7 +75,9 @@ import com.widjet.app.ui.components.Reveal
 import com.widjet.app.ui.components.SearchWidgetPreview
 import com.widjet.app.ui.components.ShortcutsWidgetPreview
 import com.widjet.app.ui.components.SystemWidgetPreview
+import com.widjet.app.ui.components.TilePattern
 import com.widjet.app.ui.components.WeatherWidgetPreview
+import com.widjet.app.ui.theme.WidjetShapes
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.util.Locale
@@ -117,7 +117,7 @@ fun CategoryScreen(viewModel: MainViewModel, settings: UserSettings, category: W
     }
 
     Box(modifier = Modifier.fillMaxSize().background(colors.background)) {
-        DotGrid(
+        TilePattern(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
@@ -199,12 +199,7 @@ private fun CategoryHeader(category: WidgetCategory, onBack: () -> Unit) {
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        modifier = Modifier
-                            .size(6.dp)
-                            .clip(CircleShape)
-                            .background(colors.primary),
-                    )
+                    BrandMark(modifier = Modifier.size(11.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(
                         text = "WIDJET / ${category.number}",
@@ -222,15 +217,16 @@ private fun CategoryHeader(category: WidgetCategory, onBack: () -> Unit) {
         }
         Spacer(Modifier.height(22.dp))
         Row(verticalAlignment = Alignment.Bottom) {
-            DotMatrixText(
+            Text(
                 text = category.number,
-                modifier = Modifier
-                    .padding(bottom = 5.dp)
-                    .height(22.dp)
-                    .aspectRatio(11f / 7f),
+                fontSize = 32.sp,
+                lineHeight = 34.sp,
+                fontWeight = FontWeight.Black,
+                letterSpacing = (-1).sp,
                 color = colors.primary,
+                modifier = Modifier.padding(bottom = 2.dp),
             )
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(8.dp))
             Text(
                 text = category.title.uppercase(Locale.FRENCH),
                 fontSize = 34.sp,
@@ -304,7 +300,7 @@ private fun WidgetCard(
     onConfigure: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(28.dp)
+    val shape = WidjetShapes.Card
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -319,14 +315,15 @@ private fun WidgetCard(
                 .padding(horizontal = 4.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            DotMatrixText(
+            Text(
                 text = index.toString().padStart(2, '0'),
-                modifier = Modifier
-                    .height(11.dp)
-                    .aspectRatio(11f / 7f),
+                fontSize = 16.sp,
+                lineHeight = 18.sp,
+                fontWeight = FontWeight.Black,
+                letterSpacing = (-0.4).sp,
                 color = colors.primary,
             )
-            Spacer(Modifier.width(9.dp))
+            Spacer(Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = type.shortTitle.uppercase(Locale.FRENCH),

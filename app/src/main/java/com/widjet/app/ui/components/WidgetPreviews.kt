@@ -109,7 +109,7 @@ fun WeatherWidgetPreview(
             .clip(RoundedCornerShape(32.dp))
             .background(
                 Brush.linearGradient(
-                    listOf(Color(0xFF0A0A0A), Color(0xFF1C1C1C), Color(0xFF3A0C0E)),
+                    listOf(Color(0xFF1D1B3A), Color(0xFF2A2350), Color(0xFF7A2E1A)),
                 )
             ),
     ) {
@@ -398,7 +398,7 @@ fun MusicWidgetPreview(
                         .clip(RoundedCornerShape(22.dp))
                         .background(
                             Brush.linearGradient(
-                                listOf(Color(0xFFD71921), Color(0xFF7A0F14), Color(0xFF0A0A0A))
+                                listOf(Color(0xFFFF6B35), Color(0xFF17B8A6), Color(0xFF1D1B3A))
                             )
                         ),
                     contentAlignment = Alignment.Center,

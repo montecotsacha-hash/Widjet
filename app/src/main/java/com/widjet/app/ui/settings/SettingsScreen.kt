@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -49,10 +48,11 @@ import com.widjet.app.core.model.ThemeMode
 import com.widjet.app.core.model.UserSettings
 import com.widjet.app.data.update.UpdateUiState
 import com.widjet.app.ui.MainViewModel
-import com.widjet.app.ui.components.DotGrid
-import com.widjet.app.ui.components.DotMatrixText
+import com.widjet.app.ui.components.BrandMark
 import com.widjet.app.ui.components.Reveal
 import com.widjet.app.ui.components.TabTitle
+import com.widjet.app.ui.components.TilePattern
+import com.widjet.app.ui.theme.WidjetShapes
 
 @Composable
 fun SettingsScreen(viewModel: MainViewModel, settings: UserSettings) {
@@ -60,7 +60,7 @@ fun SettingsScreen(viewModel: MainViewModel, settings: UserSettings) {
     val updateState by viewModel.updateState.collectAsState()
 
     Box(modifier = Modifier.fillMaxSize().background(colors.background)) {
-        DotGrid(
+        TilePattern(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
@@ -77,7 +77,7 @@ fun SettingsScreen(viewModel: MainViewModel, settings: UserSettings) {
                 TabTitle(
                     eyebrow = "WIDJET / PARAMÈTRES",
                     title = "Paramètres",
-                    subtitle = "Rien de trop. Tout ce qu'il faut.",
+                    subtitle = "Des widgets qui ont du caractère.",
                     modifier = Modifier.padding(bottom = 4.dp),
                 )
             }
@@ -95,7 +95,7 @@ fun SettingsScreen(viewModel: MainViewModel, settings: UserSettings) {
             item(key = "steps") {
                 Reveal(index = 1) {
                     Surface(
-                        shape = RoundedCornerShape(26.dp),
+                        shape = WidjetShapes.Card,
                         color = colors.surfaceContainerLow,
                         border = BorderStroke(1.dp, colors.outlineVariant),
                         modifier = Modifier.fillMaxWidth(),
@@ -166,7 +166,7 @@ private fun SectionLabel(number: String, title: String) {
 private fun AppearanceCard(themeMode: ThemeMode, onMode: (ThemeMode) -> Unit) {
     val colors = MaterialTheme.colorScheme
     Surface(
-        shape = RoundedCornerShape(26.dp),
+        shape = WidjetShapes.Card,
         color = colors.surfaceContainerLow,
         border = BorderStroke(1.dp, colors.outlineVariant),
         modifier = Modifier.fillMaxWidth(),
@@ -210,35 +210,32 @@ private fun AppearanceCard(themeMode: ThemeMode, onMode: (ThemeMode) -> Unit) {
                 }
             }
             Spacer(Modifier.height(16.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(Color(0xFF0A0A0A), Color(0xFFF5F5F2), Color(0xFFD71921)).forEach { swatch ->
-                        Box(
-                            modifier = Modifier
-                                .size(22.dp)
-                                .clip(CircleShape)
-                                .background(swatch)
-                                .border(1.dp, colors.outlineVariant, CircleShape),
-                        )
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf(Color(0xFF1D1B3A), Color(0xFFF7F2E8), Color(0xFFFF6B35), Color(0xFF17B8A6)).forEach { swatch ->
+                            Box(
+                                modifier = Modifier
+                                    .size(22.dp)
+                                    .clip(CircleShape)
+                                    .background(swatch)
+                                    .border(1.dp, colors.outlineVariant, CircleShape),
+                            )
+                        }
                     }
-                }
-                Spacer(Modifier.width(12.dp))
-                Column(modifier = Modifier.weight(1f)) {
+                    Spacer(Modifier.width(12.dp))
                     Text(
-                        text = "Thème signature Widjet",
+                        text = "Identité Widjet",
                         style = MaterialTheme.typography.titleSmall,
                         color = colors.onSurface,
                     )
-                    Text(
-                        text = "Noir, blanc, rouge : la même identité dans l'app et dans les widgets.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 2.dp),
-                    )
                 }
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = "Encre, crème, mandarine et menthe : la même identité dans l'app et dans les widgets.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
             }
         }
     }
@@ -274,7 +271,7 @@ private fun GuideStep(number: String, title: String, text: String) {
 private fun PermissionsCard() {
     val colors = MaterialTheme.colorScheme
     Surface(
-        shape = RoundedCornerShape(26.dp),
+        shape = WidjetShapes.Card,
         color = colors.surfaceContainerLow,
         border = BorderStroke(1.dp, colors.outlineVariant),
         modifier = Modifier.fillMaxWidth(),
@@ -354,7 +351,7 @@ private fun UpdatesCard(state: UpdateUiState, onCheck: () -> Unit) {
         UpdateUiState.Idle -> "Widjet recherche les nouvelles versions sur GitHub au démarrage."
     }
     Surface(
-        shape = RoundedCornerShape(26.dp),
+        shape = WidjetShapes.Card,
         color = colors.surfaceContainerLow,
         border = BorderStroke(1.dp, colors.outlineVariant),
         modifier = Modifier.fillMaxWidth(),
@@ -434,27 +431,37 @@ private fun UpdatesCard(state: UpdateUiState, onCheck: () -> Unit) {
 private fun AboutCard() {
     val colors = MaterialTheme.colorScheme
     Surface(
-        shape = RoundedCornerShape(28.dp),
+        shape = WidjetShapes.Card,
         color = colors.inverseSurface,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
-            DotGrid(
+            TilePattern(
                 modifier = Modifier.matchParentSize(),
                 color = colors.inverseOnSurface.copy(alpha = 0.08f),
-                step = 18.dp,
+                step = 24.dp,
+                tile = 6.dp,
             )
             Column(
                 modifier = Modifier.fillMaxWidth().padding(22.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                DotMatrixText(
-                    text = "WIDJET",
-                    modifier = Modifier
-                        .height(15.dp)
-                        .aspectRatio(5f),
-                    color = colors.inverseOnSurface,
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    BrandMark(
+                        modifier = Modifier.size(20.dp),
+                        tint = colors.inverseOnSurface,
+                        accent = colors.primary,
+                        secondaryColor = colors.secondary,
+                    )
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        text = "WIDJET",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Black,
+                        letterSpacing = 4.sp,
+                        color = colors.inverseOnSurface,
+                    )
+                }
                 Spacer(Modifier.height(12.dp))
                 Text(
                     text = "VERSION ${BuildConfig.VERSION_NAME}",
@@ -463,7 +470,7 @@ private fun AboutCard() {
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    text = "Votre écran, rien de trop.",
+                    text = "Votre écran, en mieux.",
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.inverseOnSurface.copy(alpha = 0.82f),
                     textAlign = TextAlign.Center,

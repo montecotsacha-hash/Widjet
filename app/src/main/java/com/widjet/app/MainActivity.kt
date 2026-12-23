@@ -6,8 +6,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.core.view.WindowCompat
+import com.widjet.app.core.model.ThemeMode
 import com.widjet.app.ui.MainViewModel
 import com.widjet.app.ui.WidjetApp
 import com.widjet.app.ui.theme.WidjetTheme
@@ -22,6 +26,17 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
         setContent {
             val settings by viewModel.settings.collectAsState()
+            val systemDark = isSystemInDarkTheme()
+            val dark = when (settings.theme.mode) {
+                ThemeMode.SYSTEM -> systemDark
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+            }
+            SideEffect {
+                val controller = WindowCompat.getInsetsController(window, window.decorView)
+                controller.isAppearanceLightStatusBars = !dark
+                controller.isAppearanceLightNavigationBars = !dark
+            }
             WidjetTheme(theme = settings.theme) {
                 WidjetApp(viewModel)
             }

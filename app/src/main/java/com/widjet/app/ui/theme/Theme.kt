@@ -15,14 +15,15 @@ import com.widjet.app.core.model.ThemeMode
 import com.widjet.app.core.model.ThemeSettings
 
 object WidjetShapes {
-    val Card = RoundedCornerShape(28.dp)
-    val Panel = RoundedCornerShape(24.dp)
+    /** Tuile signature : trois coins ronds, un coin presque droit. */
+    val Card = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomEnd = 28.dp, bottomStart = 8.dp)
+    val Panel = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomEnd = 24.dp, bottomStart = 8.dp)
     val Control = RoundedCornerShape(18.dp)
     val Pill = RoundedCornerShape(50)
     val Tile = RoundedCornerShape(16.dp)
 }
 
-/** Typographie Widjet : titres lourds, étiquettes techniques en monospace. */
+/** Typographie Widjet : titres lourds, étiquettes en petites capitales espacées. */
 private val WidjetTypography = Typography(
     displayLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
@@ -90,21 +91,21 @@ private val WidjetTypography = Typography(
         lineHeight = 17.sp,
     ),
     labelLarge = TextStyle(
-        fontFamily = FontFamily.Monospace,
-        fontWeight = FontWeight.Bold,
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.ExtraBold,
         fontSize = 13.sp,
         lineHeight = 17.sp,
-        letterSpacing = 0.8.sp,
-    ),
-    labelMedium = TextStyle(
-        fontFamily = FontFamily.Monospace,
-        fontWeight = FontWeight.Bold,
-        fontSize = 11.sp,
-        lineHeight = 15.sp,
         letterSpacing = 1.sp,
     ),
+    labelMedium = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.ExtraBold,
+        fontSize = 11.sp,
+        lineHeight = 15.sp,
+        letterSpacing = 1.3.sp,
+    ),
     labelSmall = TextStyle(
-        fontFamily = FontFamily.Monospace,
+        fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Bold,
         fontSize = 10.sp,
         lineHeight = 13.sp,
@@ -116,8 +117,8 @@ private val WidjetShapesSpec = Shapes(
     extraSmall = RoundedCornerShape(10.dp),
     small = RoundedCornerShape(14.dp),
     medium = RoundedCornerShape(20.dp),
-    large = RoundedCornerShape(26.dp),
-    extraLarge = RoundedCornerShape(32.dp),
+    large = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp, bottomEnd = 26.dp, bottomStart = 8.dp),
+    extraLarge = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp, bottomEnd = 32.dp, bottomStart = 10.dp),
 )
 
 @Composable
