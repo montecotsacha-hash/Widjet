@@ -29,6 +29,7 @@ import com.widjet.app.core.model.Palette
 import com.widjet.app.core.model.ShortcutSlot
 import com.widjet.app.core.model.ShortcutType
 import com.widjet.app.core.model.ShortcutsConfig
+import com.widjet.app.core.model.SuiviLimits
 import com.widjet.app.core.model.TemperatureUnit
 import com.widjet.app.core.model.ThemeMode
 import com.widjet.app.core.model.ThemeSettings
@@ -279,11 +280,11 @@ class WidgetPreferences(private val context: Context) {
     }
 
     private fun Preferences.toPedometer(): PedometerConfig = PedometerConfig(
-        goalSteps = (this[KeyPedometerGoal] ?: 8000).coerceIn(1000, 50000),
+        goalSteps = SuiviLimits.clampGoal(this[KeyPedometerGoal] ?: SuiviLimits.PEDOMETER_GOAL_DEFAULT),
     )
 
     private fun MutablePreferences.writePedometer(config: PedometerConfig) {
-        this[KeyPedometerGoal] = config.goalSteps.coerceIn(1000, 50000)
+        this[KeyPedometerGoal] = SuiviLimits.clampGoal(config.goalSteps)
     }
 
     private fun Preferences.toCounter(): CounterConfig = CounterConfig(
@@ -291,7 +292,7 @@ class WidgetPreferences(private val context: Context) {
     )
 
     private fun MutablePreferences.writeCounter(config: CounterConfig) {
-        this[KeyCounterLabel] = config.label.take(24)
+        this[KeyCounterLabel] = config.label.take(SuiviLimits.COUNTER_LABEL_MAX)
     }
 
     private fun Preferences.toPhoto(): PhotoConfig = PhotoConfig(

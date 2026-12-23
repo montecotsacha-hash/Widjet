@@ -418,7 +418,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setPedometerGoal(steps: Int) {
-        val goal = steps.coerceIn(1000, 50000)
+        val goal = com.widjet.app.core.model.SuiviLimits.clampGoal(steps)
         viewModelScope.launch {
             prefs.updatePedometer { it.copy(goalSteps = goal) }
             WidgetUpdater.updateCategory(app, "pedometer")
@@ -427,7 +427,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setCounterLabel(label: String) {
         viewModelScope.launch {
-            prefs.updateCounter { it.copy(label = label.take(24)) }
+            prefs.updateCounter { it.copy(label = label.take(com.widjet.app.core.model.SuiviLimits.COUNTER_LABEL_MAX)) }
             WidgetUpdater.updateCategory(app, "event_counter")
         }
     }

@@ -6,6 +6,8 @@ import android.os.Build
 import android.util.DisplayMetrics
 import com.widjet.app.core.model.AppLanguage
 import com.widjet.app.core.model.KadWidget
+import com.widjet.app.core.model.SuiviLimits
+import com.widjet.app.core.model.groupDigits
 import com.widjet.app.core.model.TemperatureUnit
 import com.widjet.app.core.model.UserSettings
 import com.widjet.app.core.model.WidgetType
@@ -35,16 +37,6 @@ import java.util.Locale
 object CatalogDataB {
 
     private fun loc(fr: Boolean) = if (fr) Locale.FRENCH else Locale.ENGLISH
-
-    private fun groupDigits(n: Int): String {
-        val s = n.toString()
-        val out = StringBuilder()
-        for ((i, ch) in s.withIndex()) {
-            if (i > 0 && (s.length - i) % 3 == 0) out.append(' ')
-            out.append(ch)
-        }
-        return out.toString()
-    }
 
     private fun fmtGb(v: Float): String = String.format(Locale.US, "%.1f", v).replace('.', ',')
     private fun fmtGbEn(v: Float): String = String.format(Locale.US, "%.1f", v)
@@ -381,7 +373,7 @@ object CatalogDataB {
         val rawSteps = CatalogLive.stepsToday(context, prefs)
         val available = rawSteps != null
         val steps = rawSteps ?: 0
-        val goal = settings.pedometer.goalSteps.coerceIn(1000, 50000)
+        val goal = SuiviLimits.clampGoal(settings.pedometer.goalSteps)
         val goalText = groupDigits(goal)
         val pct = (steps.toFloat() / goal).coerceIn(0f, 1f)
         val stepsText = groupDigits(steps)

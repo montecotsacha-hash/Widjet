@@ -426,8 +426,28 @@ data class NoteConfig(
     val listItems: List<String> = emptyList(),
 )
 
+object SuiviLimits {
+    const val PEDOMETER_GOAL_MIN = 1000
+    const val PEDOMETER_GOAL_MAX = 50000
+    const val PEDOMETER_GOAL_STEP = 500
+    const val PEDOMETER_GOAL_DEFAULT = 8000
+    const val COUNTER_LABEL_MAX = 24
+    fun clampGoal(steps: Int): Int = steps.coerceIn(PEDOMETER_GOAL_MIN, PEDOMETER_GOAL_MAX)
+}
+
+/** Groupe les milliers par une espace : 12000 devient « 12 000 ». */
+fun groupDigits(n: Int): String {
+    val s = n.toString()
+    val out = StringBuilder()
+    for ((i, ch) in s.withIndex()) {
+        if (i > 0 && (s.length - i) % 3 == 0) out.append(' ')
+        out.append(ch)
+    }
+    return out.toString()
+}
+
 data class PedometerConfig(
-    val goalSteps: Int = 8000,
+    val goalSteps: Int = SuiviLimits.PEDOMETER_GOAL_DEFAULT,
 )
 
 data class CounterConfig(
