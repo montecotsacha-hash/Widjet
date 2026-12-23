@@ -29,12 +29,17 @@ class UpdateInstallReceiver : BroadcastReceiver() {
             }
 
             PackageInstaller.STATUS_SUCCESS -> {
-                val version = intent.getStringExtra(EXTRA_VERSION)
+                val version = intent.getStringExtra(EXTRA_VERSION)?.takeIf { it.isNotBlank() }
+                    ?: com.widjet.app.BuildConfig.VERSION_NAME
                 UpdateInstaller.notifySuccess(version)
-                // Android a remplacé l'application : on la rouvre pour confirmer la mise à jour.
+                // Android remplace le processus : on mémorise la version pour l'afficher au prochain démarrage.
+                context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                    .putString(KEY_INSTALLED_VERSION, version)
+                    .apply()
+                // Tentative de réouverture immédiate (autorisée par les anciens Android, sinon bloquée par le système).
                 val open = Intent(context, com.widjet.app.MainActivity::class.java).apply {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                    putExtra(com.widjet.app.MainActivity.EXTRA_UPDATED_VERSION, version ?: "")
+                    putExtra(com.widjet.app.MainActivity.EXTRA_UPDATED_VERSION, version)
                 }
                 runCatching { context.startActivity(open) }
             }
@@ -50,5 +55,7 @@ class UpdateInstallReceiver : BroadcastReceiver() {
     companion object {
         const val ACTION_INSTALL_STATUS = "com.widjet.app.action.INSTALL_STATUS"
         const val EXTRA_VERSION = "com.widjet.app.extra.INSTALL_VERSION"
+        const val PREFS = "kadrel_update"
+        const val KEY_INSTALLED_VERSION = "installed_version"
     }
 }

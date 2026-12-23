@@ -12,6 +12,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.core.view.WindowCompat
 import com.widjet.app.core.model.ThemeMode
+import com.widjet.app.data.update.UpdateInstallReceiver
 import com.widjet.app.ui.MainViewModel
 import com.widjet.app.ui.WidjetApp
 import com.widjet.app.ui.theme.WidjetTheme
@@ -54,12 +55,21 @@ class MainActivity : ComponentActivity() {
         viewModel.onAppResume()
     }
 
+    private fun consumeInstalledVersion(): String? {
+        val prefs = getSharedPreferences(UpdateInstallReceiver.PREFS, MODE_PRIVATE)
+        val version = prefs.getString(UpdateInstallReceiver.KEY_INSTALLED_VERSION, null)
+        if (version != null) prefs.edit().remove(UpdateInstallReceiver.KEY_INSTALLED_VERSION).apply()
+        return version
+    }
+
     private fun handleIntent(intent: Intent?) {
         if (intent == null) return
         val updatedVersion = intent.getStringExtra(EXTRA_UPDATED_VERSION)
-        if (updatedVersion != null) {
-            viewModel.showUpdateInstalled(updatedVersion.ifBlank { BuildConfig.VERSION_NAME })
+        val pendingInstalled = consumeInstalledVersion()
+        if (updatedVersion != null || pendingInstalled != null) {
             intent.removeExtra(EXTRA_UPDATED_VERSION)
+            val version = (updatedVersion ?: pendingInstalled).orEmpty().ifBlank { BuildConfig.VERSION_NAME }
+            viewModel.showUpdateInstalled(version)
             return
         }
         val key = intent.getStringExtra(EXTRA_OPEN_WIDGET)
