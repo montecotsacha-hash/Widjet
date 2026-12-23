@@ -51,6 +51,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.widjet.app.BuildConfig
+import com.widjet.app.core.model.GeneratedWidgetCatalog
 import com.widjet.app.core.model.UserSettings
 import com.widjet.app.core.model.WidgetCategory
 import com.widjet.app.ui.MainViewModel
@@ -361,7 +362,7 @@ private fun CategoryHeroCard(
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            text = "${category.widgets.size.toString().padStart(2, '0')}",
+                            text = GeneratedWidgetCatalog.totalCount(category).toString().padStart(2, '0'),
                             style = MaterialTheme.typography.labelSmall,
                             color = colors.inverseOnSurface,
                         )
@@ -402,7 +403,7 @@ private fun CategoryCard(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text = "${category.widgets.size.toString().padStart(2, '0')} WIDGET${if (category.widgets.size > 1) "S" else ""}",
+                        text = GeneratedWidgetCatalog.totalCount(category).toString().padStart(2, '0') + " WIDGETS",
                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
                         color = colors.onSurfaceVariant,
                     )
@@ -460,7 +461,7 @@ private fun CategoryCard(
             }
             Spacer(Modifier.height(12.dp))
             Text(
-                text = category.widgets.joinToString(" · ") { it.shortTitle.uppercase(Locale.FRENCH) },
+                text = category.widgets.joinToString(" · ") { it.shortTitle.uppercase(Locale.FRENCH) } + "  + ${GeneratedWidgetCatalog.forCategory(category).size} VARIANTES",
                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, letterSpacing = 0.7.sp),
                 color = colors.onSurfaceVariant,
                 maxLines = 1,

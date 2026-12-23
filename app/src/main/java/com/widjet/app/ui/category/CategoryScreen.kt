@@ -1,5 +1,9 @@
 package com.widjet.app.ui.category
 
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
+import android.content.Context
+import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -23,14 +27,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -46,9 +51,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.widjet.app.core.model.GeneratedWidgetCatalog
+import com.widjet.app.core.model.GeneratedWidgetSpec
 import com.widjet.app.core.model.HydrationConfig
 import com.widjet.app.core.model.UserSettings
 import com.widjet.app.core.model.WidgetCategory
@@ -108,7 +118,9 @@ fun CategoryScreen(viewModel: MainViewModel, settings: UserSettings, category: W
     val isSampleCalendar = !realCalendar
     val calendarTitle = settings.calendar.title.ifBlank { "Mon agenda" }
 
-    val listState = rememberLazyListState()
+    val generated = remember(category) { GeneratedWidgetCatalog.forCategory(category) }
+    val context = LocalContext.current
+    val listState = remember(category) { LazyListState() }
     val scope = rememberCoroutineScope()
     val collapsed by remember {
         derivedStateOf {
@@ -154,6 +166,20 @@ fun CategoryScreen(viewModel: MainViewModel, settings: UserSettings, category: W
                         system = system,
                         hydration = hydrationToday,
                         onConfigure = { viewModel.openConfig(type) },
+                    )
+                }
+            }
+            item(key = "variants-header") {
+                VariantsHeader(count = generated.size)
+            }
+            itemsIndexed(
+                items = generated,
+                key = { _, spec -> spec.key },
+            ) { index, spec ->
+                Reveal(index = index.coerceAtMost(5)) {
+                    GeneratedWidgetRow(
+                        spec = spec,
+                        onAdd = { addGeneratedWidget(context, spec) },
                     )
                 }
             }
@@ -208,7 +234,7 @@ private fun CategoryHeader(category: WidgetCategory, onBack: () -> Unit) {
                     )
                 }
                 Text(
-                    text = "${category.widgets.size.toString().padStart(2, '0')} WIDGET${if (category.widgets.size > 1) "S" else ""}",
+                    text = GeneratedWidgetCatalog.totalCount(category).toString().padStart(2, '0') + " WIDGETS",
                     style = MaterialTheme.typography.labelSmall,
                     color = colors.onSurfaceVariant,
                     modifier = Modifier.padding(top = 2.dp),
@@ -241,6 +267,12 @@ private fun CategoryHeader(category: WidgetCategory, onBack: () -> Unit) {
             text = category.subtitle,
             style = MaterialTheme.typography.bodyMedium,
             color = colors.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = "${category.widgets.size} essentiel${if (category.widgets.size > 1) "s" else ""} + ${GeneratedWidgetCatalog.forCategory(category).size} variantes de tailles et de couleurs",
+            style = MaterialTheme.typography.labelSmall,
+            color = colors.primary,
         )
         Spacer(Modifier.height(6.dp))
     }
@@ -405,6 +437,152 @@ private fun WidgetCard(
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),
             )
+        }
+    }
+}
+
+private fun addGeneratedWidget(context: Context, spec: GeneratedWidgetSpec) {
+    val requested = runCatching {
+        val component = ComponentName(context.packageName, spec.receiverClass)
+        AppWidgetManager.getInstance(context).requestPinAppWidget(component, null, null)
+    }.getOrDefault(false)
+    val message = if (requested) {
+        "Confirmez l'ajout de « ${spec.layout.label} » sur votre écran d'accueil."
+    } else {
+        "Votre lanceur ne propose pas l'ajout direct. Ajoutez « ${spec.label} » depuis le sélecteur de widgets."
+    }
+    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+}
+
+@Composable
+private fun VariantsHeader(count: Int) {
+    val colors = MaterialTheme.colorScheme
+    Column(modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .size(width = 18.dp, height = 3.dp)
+                    .clip(CircleShape)
+                    .background(colors.primary),
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = "VARIANTES",
+                style = MaterialTheme.typography.labelMedium,
+                color = colors.onSurface,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = count.toString().padStart(2, '0'),
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.primary,
+            )
+        }
+        Spacer(Modifier.height(4.dp))
+        Text(
+            text = "Mêmes données, autres tailles et couleurs. Touchez une variante pour l'ajouter à l'écran d'accueil.",
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun GeneratedWidgetRow(spec: GeneratedWidgetSpec, onAdd: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val bg = Color(spec.palette.bg)
+    val fg = Color(spec.palette.fg)
+    val accent = Color(spec.palette.accent)
+    Surface(
+        onClick = onAdd,
+        shape = RoundedCornerShape(20.dp),
+        color = colors.surfaceContainerLow,
+        border = BorderStroke(1.dp, colors.outlineVariant),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(54.dp)
+                    .clip(RoundedCornerShape(15.dp))
+                    .background(colors.surfaceContainerHighest),
+                contentAlignment = Alignment.Center,
+            ) {
+                val previewW = (spec.layout.cellsW * 9).coerceIn(16, 46).dp
+                val previewH = (spec.layout.cellsH * 9).coerceIn(16, 46).dp
+                Row(
+                    modifier = Modifier
+                        .size(width = previewW, height = previewH)
+                        .clip(RoundedCornerShape(5.dp))
+                        .background(bg)
+                        .padding(3.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(9.dp)
+                            .clip(RoundedCornerShape(3.dp))
+                            .background(accent),
+                    )
+                    Spacer(Modifier.width(3.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Box(
+                            modifier = Modifier
+                                .size(width = 10.dp, height = 3.dp)
+                                .clip(RoundedCornerShape(2.dp))
+                                .background(fg),
+                        )
+                        Box(
+                            modifier = Modifier
+                                .size(width = 7.dp, height = 3.dp)
+                                .clip(RoundedCornerShape(2.dp))
+                                .background(fg.copy(alpha = 0.55f)),
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = spec.layout.label,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = colors.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = "${spec.sizeLabel} · ${spec.palette.label}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = colors.primary,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+                Text(
+                    text = spec.layout.description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
+            Spacer(Modifier.width(8.dp))
+            Box(
+                modifier = Modifier
+                    .size(34.dp)
+                    .clip(CircleShape)
+                    .background(colors.primaryContainer),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Widgets,
+                    contentDescription = "Ajouter ${spec.label}",
+                    tint = colors.onPrimaryContainer,
+                    modifier = Modifier.size(17.dp),
+                )
+            }
         }
     }
 }

@@ -55,12 +55,22 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleIntent(intent: Intent?) {
-        val key = intent?.getStringExtra(EXTRA_OPEN_WIDGET) ?: return
-        viewModel.openConfigByKey(key)
-        intent.removeExtra(EXTRA_OPEN_WIDGET)
+        if (intent == null) return
+        val key = intent.getStringExtra(EXTRA_OPEN_WIDGET)
+        if (key != null) {
+            viewModel.openConfigByKey(key)
+            intent.removeExtra(EXTRA_OPEN_WIDGET)
+            return
+        }
+        val categoryKey = intent.getStringExtra(EXTRA_OPEN_CATEGORY)
+        if (categoryKey != null) {
+            viewModel.openCategoryByKey(categoryKey)
+            intent.removeExtra(EXTRA_OPEN_CATEGORY)
+        }
     }
 
     companion object {
         const val EXTRA_OPEN_WIDGET = "com.widjet.app.extra.OPEN_WIDGET"
+        const val EXTRA_OPEN_CATEGORY = "com.widjet.app.extra.OPEN_CATEGORY"
     }
 }

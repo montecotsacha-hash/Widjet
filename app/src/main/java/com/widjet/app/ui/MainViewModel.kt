@@ -156,6 +156,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _screen.value = Screen.Category(category)
     }
 
+    fun openCategoryByKey(key: String?) {
+        WidgetCategory.fromKey(key)?.let { openCategory(it) }
+    }
+
     fun selectTab(target: Screen) {
         if (target is Screen.Home || target is Screen.Settings) {
             _screen.value = target

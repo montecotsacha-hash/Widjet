@@ -192,6 +192,1806 @@
         </receiver>
 
         <receiver
+            android:name=".widgets.generated.GenWeather01Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Pastille · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather02Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Pastille · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather03Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Pastille · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather04Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Pastille · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather05Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Pastille · Nuit">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather06Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Bandeau · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather07Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Bandeau · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather08Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Bandeau · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather09Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Bandeau · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather10Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Bandeau · Nuit">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather11Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Carré · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather12Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Carré · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather13Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Carré · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather14Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Carré · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather15Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Carré · Nuit">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather16Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Heures · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather17Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Heures · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather18Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Heures · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather19Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Heures · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather20Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Heures · Nuit">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather21Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Classique · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather22Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Classique · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather23Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Classique · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather24Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Classique · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather25Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Classique · Nuit">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather26Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Panorama · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_5x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather27Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Panorama · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_5x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather28Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Panorama · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_5x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather29Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Panorama · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_5x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenWeather30Receiver"
+            android:exported="true"
+            android:label="Widjet · Météo · Panorama · Nuit">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_5x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda01Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Jour · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda02Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Jour · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda03Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Jour · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda04Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Jour · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda05Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Jour · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda06Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Prochain · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda07Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Prochain · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda08Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Prochain · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda09Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Prochain · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda10Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Prochain · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda11Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Aujourd&#x27;hui · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda12Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Aujourd&#x27;hui · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda13Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Aujourd&#x27;hui · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda14Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Aujourd&#x27;hui · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda15Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Aujourd&#x27;hui · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda16Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Semaine · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda17Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Semaine · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda18Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Semaine · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda19Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Semaine · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda20Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Semaine · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda21Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Mois · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x3" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda22Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Mois · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x3" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda23Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Mois · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x3" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda24Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Mois · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x3" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda25Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Mois · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x3" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda26Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Agenda · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda27Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Agenda · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda28Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Agenda · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda29Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Agenda · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenAgenda30Receiver"
+            android:exported="true"
+            android:label="Widjet · Agenda · Agenda · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic01Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Pastille · Nuit">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic02Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Pastille · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic03Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Pastille · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic04Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Pastille · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic05Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Pastille · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic06Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Titre · Nuit">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic07Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Titre · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic08Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Titre · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic09Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Titre · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic10Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Titre · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic11Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Commandes · Nuit">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic12Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Commandes · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic13Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Commandes · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic14Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Commandes · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic15Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Commandes · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic16Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Bandeau · Nuit">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_5x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic17Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Bandeau · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_5x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic18Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Bandeau · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_5x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic19Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Bandeau · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_5x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic20Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Bandeau · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_5x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic21Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Carré · Nuit">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic22Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Carré · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic23Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Carré · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic24Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Carré · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic25Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Carré · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic26Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Étiquette · Nuit">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic27Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Étiquette · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic28Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Étiquette · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic29Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Étiquette · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenMusic30Receiver"
+            android:exported="true"
+            android:label="Widjet · Musique · Étiquette · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials01Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Batterie · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials02Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Batterie · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials03Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Batterie · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials04Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Batterie · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials05Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Batterie · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials06Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Charge · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials07Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Charge · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials08Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Charge · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials09Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Charge · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials10Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Charge · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials11Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Système · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials12Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Système · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials13Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Système · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials14Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Système · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials15Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Système · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials16Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Tableau de bord · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials17Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Tableau de bord · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials18Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Tableau de bord · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials19Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Tableau de bord · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials20Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Tableau de bord · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials21Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Raccourcis · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials22Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Raccourcis · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials23Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Raccourcis · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials24Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Raccourcis · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials25Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Raccourcis · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials26Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Recherche · Encre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials27Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Recherche · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials28Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Recherche · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials29Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Recherche · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenEssentials30Receiver"
+            android:exported="true"
+            android:label="Widjet · Essentiels · Recherche · Océan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal01Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Eau · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal02Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Eau · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal03Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Eau · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal04Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Eau · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal05Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Eau · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_1x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal06Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Hydratation · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal07Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Hydratation · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal08Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Hydratation · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal09Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Hydratation · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal10Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Hydratation · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_3x1" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal11Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Citation · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal12Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Citation · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal13Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Citation · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal14Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Citation · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal15Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Citation · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal16Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Pensée · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal17Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Pensée · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal18Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Pensée · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal19Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Pensée · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal20Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Pensée · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal21Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Note · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal22Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Note · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal23Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Note · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal24Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Note · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal25Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Note · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_4x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal26Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Dé · Crème">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal27Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Dé · Mandarine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal28Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Dé · Menthe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal29Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Dé · Prune">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.generated.GenPersonal30Receiver"
+            android:exported="true"
+            android:label="Widjet · Personnel · Dé · Soleil">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_gen_2x2" />
+        </receiver>
+
+        <receiver
             android:name=".data.update.UpdateInstallReceiver"
             android:exported="false" />
 

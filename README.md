@@ -10,29 +10,28 @@
 </p>
 
 <p align="center">
-  ✨ <b>Widjet</b> transforme votre écran d'accueil avec 13 widgets utiles, dans une identité simple et chaleureuse :<br>
+  ✨ <b>Widjet</b> transforme votre écran d'accueil avec 163 widgets utiles — 13 essentiels et 150 variantes de toutes tailles et de toutes couleurs — dans une identité simple et chaleureuse :<br>
   de l'encre indigo, du papier crème, une touche de mandarine et de menthe, et des cartes en forme de tuiles. Deux onglets, cinq catégories, tout est à portée de pouce.
 </p>
 
 <p align="center">
   <a href="https://github.com/montecotsacha-hash/Widjet/releases/latest">
-    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v1.3.1-C8431D?style=for-the-badge" alt="Télécharger l'APK">
+    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v1.4.0-C8431D?style=for-the-badge" alt="Télécharger l'APK">
   </a>
 </p>
 
 ---
 
-## 🆕 Quoi de neuf dans la v1.3.1 ?
+## 🆕 Quoi de neuf dans la v1.4.0 ?
 
-Widjet a enfin sa propre identité : **encre indigo, papier crème, mandarine et menthe**, avec des tuiles et un coin presque droit comme signature. 🧡
+Widjet passe à **163 widgets** : chaque catégorie reçoit **30 variantes** en plus de ses widgets essentiels. 🧩
 
-- 🧭 **Deux onglets seulement** : **Widgets** et **Paramètres**, dans une barre de navigation flottante. L'indicateur rouge glisse d'un onglet à l'autre.
-- 🗂️ **Des catégories de widgets** : la page d'accueil montre cinq catégories (Météo, Agenda & mois, Musique, Essentiels, Personnel). Touchez-en une pour découvrir ses widgets, puis configurez celui qui vous plaît.
-- ✨ **Des animations partout** : les pages glissent et se fondent au changement d'onglet, les cartes apparaissent l'une après l'autre, les en-têtes se replient en un petit bandeau flottant au défilement, et les écrans de catégorie glissent sur le côté.
-- 🎨 **Identité Widjet originale** : marque en quatre tuiles (encre, mandarine, menthe), titres lourds, étiquettes en petites capitales espacées, trame de tuiles en quinconce et cartes à coin signature. Le thème s'applique à l'application, aux widgets et à l'icône.
-- 🧡 **Icône et ouverture à l'image** : quatre tuiles sur fond encre, écran d'ouverture crème ou indigo selon le mode.
-- ⚙️ **Paramètres simplifiés** : apparence (système, clair, sombre), guide en 3 étapes, autorisations, mises à jour et à propos réunis dans un seul onglet.
-- 🔄 **Mises à jour automatiques conservées** : Widjet suit toujours les releases GitHub et s'installe sans quitter l'application.
+- 🧩 **30 variantes par catégorie** : 6 mises en page différentes × 5 palettes, soit 31 à 35 widgets par catégorie.
+- 📐 **De toutes les tailles** : de la pastille 1×1 au panorama 5×2, en passant par 3×1, 2×2, 4×1, 4×2 et le mois 4×3.
+- 🎨 **De toutes les couleurs** : 8 palettes — Encre, Crème, Mandarine, Menthe, Soleil, Prune, Océan et Nuit — réparties différemment dans chaque catégorie.
+- 👆 **Ajout en un geste** : dans une catégorie, la section **Variantes** montre chaque modèle en miniature ; touchez-en un pour l'épingler directement sur l'écran d'accueil.
+- 🔄 **Des widgets vivants** : chaque variante affiche les mêmes données réelles que son widget essentiel (météo, agenda, musique, batterie et système, hydratation, citation, note, dé) et ouvre l'application sur sa catégorie au toucher.
+- ✨ **Tout le reste de la v1.3.1** : identité encre, crème, mandarine et menthe, deux onglets flottants, cinq catégories, animations et mises à jour automatiques.
 
 ## 📸 Aperçu de l'application
 
@@ -42,6 +41,13 @@ Widjet a enfin sa propre identité : **encre indigo, papier crème, mandarine et
     <td align="center"><img src="docs/screenshots/categories.jpg" width="215" alt="Catégories de widgets"><br><sub><b>🗂️ Les catégories</b><br>Chaque rayon et ses widgets</sub></td>
     <td align="center"><img src="docs/screenshots/categorie.jpg" width="215" alt="Catégorie Météo"><br><sub><b>🌦️ Catégorie Météo</b><br>Aperçu et configuration</sub></td>
     <td align="center"><img src="docs/screenshots/config-meteo.jpg" width="215" alt="Configuration de la météo"><br><sub><b>🌦️ Configurer la météo</b><br>Ville, unité, aperçu en direct</sub></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/variantes.jpg" width="215" alt="Variantes d'un widget"><br><sub><b>🧩 30 variantes par catégorie</b><br>Mêmes données, autres tailles et couleurs</sub></td>
+    <td align="center"><img src="docs/screenshots/widgets.jpg" width="215" alt="Variantes posées sur l'écran d'accueil"><br><sub><b>📲 Variantes à l'écran d'accueil</b><br>Météo Heures · Crème et Agenda · Prune</sub></td>
   </tr>
 </table>
 
@@ -64,7 +70,7 @@ Widjet a enfin sa propre identité : **encre indigo, papier crème, mandarine et
 
 ## ✨ Les widgets
 
-Cinq catégories, treize widgets :
+Cinq catégories, treize widgets essentiels et 150 variantes, soit 163 widgets :
 
 | Catégorie | Widget | Ce qu'il fait |
 | :--- | :--- | :--- |
@@ -82,9 +88,24 @@ Cinq catégories, treize widgets :
 | 🖼️ **Personnel** | Photo | Votre photo préférée avec une légende, choisie via le sélecteur Android sans accès à toute la galerie. |
 | 🎲 **Personnel** | Dé | Un dé interactif de 1 à 6 : touchez le widget pour relancer. |
 
+### 🧩 Les variantes générées (30 par catégorie)
+
+Chaque catégorie ajoute **30 variantes** : 6 mises en page × 5 palettes. Elles lisent les mêmes données réelles que les widgets essentiels et s'ajoutent d'un simple toucher depuis la section **Variantes** de la catégorie.
+
+| Catégorie | Mises en page (taille) | Palettes | Variantes | Total |
+| :--- | :--- | :--- | :---: | :---: |
+| 🌤️ **Météo** | Pastille 1×1, Bandeau 3×1, Carré 2×2, Heures 4×1, Classique 4×2, Panorama 5×2 | Encre, Crème, Mandarine, Océan, Nuit | 30 | **31** |
+| 📅 **Agenda & mois** | Jour 1×1, Prochain 3×1, Aujourd'hui 4×2, Semaine 4×1, Mois 4×3, Agenda 2×2 | Crème, Prune, Menthe, Soleil, Encre | 30 | **32** |
+| 🎵 **Musique** | Pastille 1×1, Titre 3×1, Commandes 4×2, Bandeau 5×1, Carré 2×2, Étiquette 4×1 | Nuit, Mandarine, Prune, Océan, Encre | 30 | **31** |
+| ⚡ **Essentiels** | Batterie 1×1, Charge 3×1, Système 2×2, Tableau de bord 4×2, Raccourcis 4×1, Recherche 4×1 | Encre, Crème, Menthe, Soleil, Océan | 30 | **34** |
+| 💧 **Personnel** | Eau 1×1, Hydratation 3×1, Citation 4×2, Pensée 2×2, Note 4×2, Dé 2×2 | Crème, Mandarine, Menthe, Prune, Soleil | 30 | **35** |
+
+> 🎨 Les 8 palettes des variantes : **Encre** (indigo et crème), **Crème** (papier et encre), **Mandarine** (orange chaud), **Menthe** (vert d'eau), **Soleil** (jaune miel), **Prune** (violet profond), **Océan** (bleu profond) et **Nuit** (noir doux).
+> 👆 Un toucher sur une variante ouvre la confirmation d'Android pour l'ajouter à l'écran d'accueil ; si votre lanceur ne propose pas l'ajout direct, la variante reste disponible dans le sélecteur de widgets sous le nom « Widjet · Catégorie · Mise en page · Palette ».
+
 ## 🧭 Les menus
 
-- 🏠 **Widgets** : la page d'accueil présente les cinq catégories. Chaque carte affiche son numéro en mandarine, ses widgets et une flèche. Touchez une catégorie pour ouvrir ses widgets, puis « Configurer » pour ouvrir l'écran de réglage.
+- 🏠 **Widgets** : la page d'accueil présente les cinq catégories avec leur nombre total de widgets. Chaque catégorie réunit ses widgets essentiels (aperçu + « Configurer ») puis ses 30 variantes (miniature, taille, palette, ajout au toucher).
 - ⚙️ **Paramètres** : l'apparence (mode système, clair ou sombre), le guide en trois étapes, les autorisations, la version installée avec le bouton « Vérifier les mises à jour » et la carte « À propos ».
 - 🧭 **Barre flottante** : deux boutons seulement, Widgets et Paramètres. L'indicateur rouge glisse avec un ressort quand on change d'onglet, et on peut aussi glisser horizontalement entre les pages.
 - ✨ **Animations** : fondu et léger zoom entre les onglets, apparition en cascade des cartes, en-tête qui se replie en bandeau flottant au défilement, et glissement latéral à l'ouverture d'une catégorie ou d'une configuration.
@@ -103,9 +124,9 @@ Cinq catégories, treize widgets :
 ## 📲 Installation
 
 1. ⬇️ Ouvrez la page des [**Releases**](https://github.com/montecotsacha-hash/Widjet/releases/latest).
-2. 📦 Téléchargez le fichier **`Widjet-v1.3.1.apk`**.
+2. 📦 Téléchargez le fichier **`Widjet-v1.4.0.apk`**.
 3. 📱 Ouvrez le fichier sur votre téléphone Android et autorisez l'installation depuis cette source si Android le demande.
-4. 🚀 Lancez **Widjet**, choisissez une catégorie, configurez votre widget, puis touchez **« Ajouter à l'écran d'accueil »**.
+4. 🚀 Lancez **Widjet**, choisissez une catégorie, configurez un widget essentiel ou touchez une **variante** pour l'ajouter à l'écran d'accueil.
 
 > 💡 Android 8.0 (API 26) ou plus récent est nécessaire.
 > Les releases sont signées en release (v2 + v3) pour l'installation directe, pas pour le Play Store.
@@ -164,7 +185,7 @@ Widjet/
 ├── app/
 │   └── src/main/
 │       ├── java/com/widjet/app/
-│       │   ├── core/          # Modèles (widgets, catégories, préférences)
+│       │   ├── core/          # Modèles (widgets, catégories, catalogue des 150 variantes)
 │       │   ├── data/          # Météo, agenda, musique, système, citations, mises à jour
 │       │   ├── ui/            # Accueil, catégories, paramètres, configuration
 │       │   │   ├── components/# Marque en tuiles, barre flottante, aperçus, animations
@@ -172,7 +193,7 @@ Widjet/
 │       │   │   ├── category/  # Widgets d'une catégorie
 │       │   │   ├── settings/  # Paramètres, guide, mises à jour, à propos
 │       │   │   └── theme/     # Thème signature encre / crème / mandarine / menthe
-│       │   ├── widgets/       # Les 13 widgets Glance
+│       │   ├── widgets/       # Les 13 widgets Glance + widgets/generated (variantes)
 │       │   └── work/          # Mises à jour en arrière-plan
 │       └── res/               # Icône en tuiles, animations, aperçus launcher
 ├── docs/                      # Captures et bannière du dépôt
@@ -189,7 +210,8 @@ Chaque version importante du projet a sa release GitHub avec l'APK joint.
 
 | Version | Date | Points forts |
 | :--- | :--- | :--- |
-| 🆕 **v1.3.1** | 23 décembre 2026 | Identité Widjet originale : encre indigo, papier crème, mandarine, menthe, marque et trames de tuiles, cartes à coin signature, nouvelle icône et barres système adaptées au thème. |
+| 🆕 **v1.4.0** | 23 décembre 2026 | 30 variantes par catégorie (6 mises en page × 5 palettes, de 1×1 à 5×2), 8 palettes de couleurs, 163 widgets au total, ajout au toucher depuis la section Variantes. |
+| 🎨 **v1.3.1** | 23 décembre 2026 | Identité Widjet originale : encre indigo, papier crème, mandarine, menthe, marque et trames de tuiles, cartes à coin signature, nouvelle icône et barres système adaptées au thème. |
 | 🧭 **v1.3.0** | 23 décembre 2026 | Barre flottante à 2 onglets (Widgets, Paramètres), 5 catégories de widgets, animations d'onglets et de défilement, paramètres simplifiés. |
 | 🔄 **v1.2.1** | 22 décembre 2026 | Mises à jour automatiques depuis GitHub : détection, téléchargement avec progression, installation sans quitter l'app, vérification de signature. APK signé en release (v2 + v3). |
 | 🎉 **v1.2.0** | 22 décembre 2026 | Neuf nouveaux widgets : batterie, système, hydratation, citation, note, photo, recherche, mois et dé. 13 widgets au total. |

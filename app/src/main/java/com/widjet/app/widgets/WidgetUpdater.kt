@@ -1,7 +1,11 @@
 package com.widjet.app.widgets
 
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Context
 import androidx.glance.appwidget.updateAll
+import com.widjet.app.core.model.GeneratedWidgetCatalog
+import com.widjet.app.widgets.generated.GenericGlanceWidget
 import com.widjet.app.widgets.calendar.CalendarWidget
 import com.widjet.app.widgets.extra.BatteryWidget
 import com.widjet.app.widgets.extra.DiceWidget
@@ -31,6 +35,18 @@ object WidgetUpdater {
         updateSearch(context)
         updateMonth(context)
         updateDice(context)
+        updateGenerated(context)
+    }
+
+    /** Met à jour uniquement les variantes générées qui sont posées sur un écran d'accueil. */
+    suspend fun updateGenerated(context: Context) {
+        val manager = AppWidgetManager.getInstance(context)
+        GeneratedWidgetCatalog.all.forEach { spec ->
+            val ids = runCatching { manager.getAppWidgetIds(ComponentName(context.packageName, spec.receiverClass)) }.getOrDefault(IntArray(0))
+            if (ids.isNotEmpty()) {
+                runCatching { GenericGlanceWidget(spec.key).updateAll(context) }
+            }
+        }
     }
 
     suspend fun updateWeather(context: Context) {

@@ -28,4 +28,5 @@
     <string name="widget_month_description">Calendrier du mois en cours</string>
     <string name="widget_dice_description">Dé interactif de 1 à 6</string>
     <string name="media_listener_label">Widjet · Contrôle des médias</string>
+    <string name="widget_generated_description">Widget Widjet personnalisable</string>
 </resources>
