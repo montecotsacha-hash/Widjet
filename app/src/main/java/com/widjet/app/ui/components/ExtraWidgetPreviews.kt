@@ -441,7 +441,7 @@ fun PhotoWidgetPreview(
                         if (bitmap == null) {
                             Brush.linearGradient(listOf(colors.surfaceVariant, colors.surfaceVariant))
                         } else {
-                            Brush.linearGradient(listOf(Color(0xFF1746E0), Color(0xFF7A4BFF)))
+                            Brush.linearGradient(listOf(Color(0xFFD71921), Color(0xFF0A0A0A)))
                         }
                     ),
                 contentAlignment = Alignment.Center,

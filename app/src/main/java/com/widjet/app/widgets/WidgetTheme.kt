@@ -2,7 +2,6 @@ package com.widjet.app.widgets
 
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.glance.GlanceTheme
 import androidx.glance.color.ColorProviders
@@ -10,18 +9,17 @@ import androidx.glance.material3.ColorProviders as materialColorProviders
 import com.widjet.app.MainActivity
 import com.widjet.app.core.model.ThemeMode
 import com.widjet.app.core.model.ThemeSettings
-import com.widjet.app.ui.theme.darkScheme
-import com.widjet.app.ui.theme.lightScheme
+import com.widjet.app.ui.theme.widjetDarkScheme
+import com.widjet.app.ui.theme.widjetLightScheme
 
 /**
- * Material You dynamique sur Android 12+ (mode Système), sinon palette choisie dans l'application.
+ * Les widgets suivent l'identité Widjet : noir, blanc et rouge, en clair comme en sombre.
+ * Sur Android 12+, Material You n'est plus utilisé : tous les widgets gardent le même style.
  */
 @Composable
 fun widgetColorProviders(theme: ThemeSettings): ColorProviders {
-    val useDynamic = theme.useDynamicColor && theme.mode == ThemeMode.SYSTEM && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    if (useDynamic) return GlanceTheme.colors
-    val light = theme.palette.lightScheme()
-    val dark = theme.palette.darkScheme()
+    val light = widjetLightScheme()
+    val dark = widjetDarkScheme()
     return when (theme.mode) {
         ThemeMode.SYSTEM -> materialColorProviders(light = light, dark = dark)
         ThemeMode.LIGHT -> materialColorProviders(light = light, dark = light)

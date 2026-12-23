@@ -107,6 +107,26 @@ enum class WidgetType(
     }
 }
 
+/** Rayons de la galerie : chaque catégorie regroupe ses widgets. */
+enum class WidgetCategory(
+    val key: String,
+    val number: String,
+    val title: String,
+    val subtitle: String,
+    val widgets: List<WidgetType>,
+) {
+    WEATHER("weather", "01", "Météo", "Le temps qu'il fait, en un regard.", listOf(WidgetType.WEATHER)),
+    AGENDA("agenda", "02", "Agenda & mois", "Vos rendez-vous et le calendrier.", listOf(WidgetType.CALENDAR, WidgetType.MONTH)),
+    MUSIC("music", "03", "Musique", "Ce que vous écoutez, en direct.", listOf(WidgetType.MUSIC)),
+    ESSENTIALS("essentials", "04", "Essentiels", "Raccourcis, recherche et état du téléphone.", listOf(WidgetType.SHORTCUTS, WidgetType.SEARCH, WidgetType.BATTERY, WidgetType.SYSTEM)),
+    PERSONAL("personal", "05", "Personnel", "Bien-être, notes, souvenirs et jeu.", listOf(WidgetType.HYDRATION, WidgetType.QUOTE, WidgetType.NOTE, WidgetType.PHOTO, WidgetType.DICE));
+
+    companion object {
+        fun fromKey(key: String?): WidgetCategory? = entries.firstOrNull { it.key == key }
+        fun of(type: WidgetType): WidgetCategory = entries.first { type in it.widgets }
+    }
+}
+
 enum class ThemeMode(val key: String, val label: String) {
     SYSTEM("system", "Système"),
     LIGHT("light", "Clair"),

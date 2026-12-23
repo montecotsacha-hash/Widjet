@@ -1,15 +1,11 @@
 package com.widjet.app.ui.theme
 
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -19,66 +15,67 @@ import com.widjet.app.core.model.ThemeMode
 import com.widjet.app.core.model.ThemeSettings
 
 object WidjetShapes {
-    val Card = RoundedCornerShape(32.dp)
-    val Panel = RoundedCornerShape(28.dp)
-    val Control = RoundedCornerShape(20.dp)
+    val Card = RoundedCornerShape(28.dp)
+    val Panel = RoundedCornerShape(24.dp)
+    val Control = RoundedCornerShape(18.dp)
     val Pill = RoundedCornerShape(50)
-    val Tile = RoundedCornerShape(18.dp)
+    val Tile = RoundedCornerShape(16.dp)
 }
 
+/** Typographie Widjet : titres lourds, étiquettes techniques en monospace. */
 private val WidjetTypography = Typography(
     displayLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.ExtraBold,
+        fontWeight = FontWeight.Black,
         fontSize = 52.sp,
-        lineHeight = 56.sp,
-        letterSpacing = (-1.5).sp,
+        lineHeight = 54.sp,
+        letterSpacing = (-2).sp,
     ),
     displayMedium = TextStyle(
         fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.ExtraBold,
+        fontWeight = FontWeight.Black,
         fontSize = 42.sp,
-        lineHeight = 46.sp,
-        letterSpacing = (-1).sp,
+        lineHeight = 44.sp,
+        letterSpacing = (-1.4).sp,
     ),
     headlineLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Bold,
-        fontSize = 32.sp,
+        fontWeight = FontWeight.Black,
+        fontSize = 34.sp,
         lineHeight = 38.sp,
-        letterSpacing = (-0.5).sp,
+        letterSpacing = (-1).sp,
     ),
     headlineMedium = TextStyle(
         fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.ExtraBold,
         fontSize = 27.sp,
-        lineHeight = 32.sp,
-        letterSpacing = (-0.4).sp,
+        lineHeight = 31.sp,
+        letterSpacing = (-0.6).sp,
     ),
     titleLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.ExtraBold,
         fontSize = 21.sp,
-        lineHeight = 27.sp,
-        letterSpacing = (-0.2).sp,
+        lineHeight = 26.sp,
+        letterSpacing = (-0.3).sp,
     ),
     titleMedium = TextStyle(
         fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Bold,
         fontSize = 16.sp,
-        lineHeight = 22.sp,
+        lineHeight = 21.sp,
     ),
     titleSmall = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.SemiBold,
         fontSize = 14.sp,
-        lineHeight = 20.sp,
+        lineHeight = 19.sp,
     ),
     bodyLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
-        lineHeight = 24.sp,
+        lineHeight = 23.sp,
     ),
     bodyMedium = TextStyle(
         fontFamily = FontFamily.SansSerif,
@@ -93,52 +90,46 @@ private val WidjetTypography = Typography(
         lineHeight = 17.sp,
     ),
     labelLarge = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 14.sp,
-        lineHeight = 18.sp,
+        fontFamily = FontFamily.Monospace,
+        fontWeight = FontWeight.Bold,
+        fontSize = 13.sp,
+        lineHeight = 17.sp,
+        letterSpacing = 0.8.sp,
     ),
     labelMedium = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.2.sp,
+        fontFamily = FontFamily.Monospace,
+        fontWeight = FontWeight.Bold,
+        fontSize = 11.sp,
+        lineHeight = 15.sp,
+        letterSpacing = 1.sp,
     ),
     labelSmall = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.SemiBold,
+        fontFamily = FontFamily.Monospace,
+        fontWeight = FontWeight.Bold,
         fontSize = 10.sp,
-        lineHeight = 14.sp,
-        letterSpacing = 0.6.sp,
+        lineHeight = 13.sp,
+        letterSpacing = 1.1.sp,
     ),
 )
 
 private val WidjetShapesSpec = Shapes(
-    extraSmall = RoundedCornerShape(12.dp),
-    small = RoundedCornerShape(16.dp),
-    medium = RoundedCornerShape(22.dp),
-    large = RoundedCornerShape(28.dp),
-    extraLarge = RoundedCornerShape(36.dp),
+    extraSmall = RoundedCornerShape(10.dp),
+    small = RoundedCornerShape(14.dp),
+    medium = RoundedCornerShape(20.dp),
+    large = RoundedCornerShape(26.dp),
+    extraLarge = RoundedCornerShape(32.dp),
 )
 
 @Composable
 fun WidjetTheme(theme: ThemeSettings, content: @Composable () -> Unit) {
-    val context = LocalContext.current
     val systemDark = isSystemInDarkTheme()
     val dark = when (theme.mode) {
         ThemeMode.SYSTEM -> systemDark
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
-    val dynamicAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    val colorScheme = if (theme.useDynamicColor && dynamicAvailable) {
-        if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-    } else {
-        if (dark) theme.palette.darkScheme() else theme.palette.lightScheme()
-    }
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = if (dark) widjetDarkScheme() else widjetLightScheme(),
         typography = WidjetTypography,
         shapes = WidjetShapesSpec,
         content = content,

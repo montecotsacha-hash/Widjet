@@ -8,7 +8,6 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.widjet.app.BuildConfig
 import com.widjet.app.core.model.City
-import com.widjet.app.core.model.Palette
 import com.widjet.app.core.model.SearchEngine
 import com.widjet.app.core.model.ShortcutSlot
 import com.widjet.app.core.model.ShortcutsConfig
@@ -16,6 +15,7 @@ import com.widjet.app.core.model.ThemeMode
 import com.widjet.app.core.model.ThemeSettings
 import com.widjet.app.core.model.TemperatureUnit
 import com.widjet.app.core.model.UserSettings
+import com.widjet.app.core.model.WidgetCategory
 import com.widjet.app.core.model.WidgetType
 import com.widjet.app.data.calendar.CalendarEvent
 import com.widjet.app.data.calendar.CalendarRepository
@@ -51,8 +51,8 @@ import kotlin.random.Random
 
 sealed interface Screen {
     data object Home : Screen
-    data object Theme : Screen
-    data object Guide : Screen
+    data object Settings : Screen
+    data class Category(val category: WidgetCategory) : Screen
     data class Config(val type: WidgetType) : Screen
 }
 
@@ -152,16 +152,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         WidgetType.fromKey(key)?.let { openConfig(it) }
     }
 
-    fun openTheme() {
-        _screen.value = Screen.Theme
-    }
-
-    fun openGuide() {
-        _screen.value = Screen.Guide
+    fun openCategory(category: WidgetCategory) {
+        _screen.value = Screen.Category(category)
     }
 
     fun selectTab(target: Screen) {
-        if (target is Screen.Home || target is Screen.Theme || target is Screen.Guide) {
+        if (target is Screen.Home || target is Screen.Settings) {
             _screen.value = target
         }
     }
@@ -171,28 +167,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun goBack() {
-        _screen.value = Screen.Home
+        _screen.value = when (val current = _screen.value) {
+            is Screen.Config -> Screen.Category(WidgetCategory.of(current.type))
+            is Screen.Category -> Screen.Home
+            is Screen.Settings -> Screen.Home
+            Screen.Home -> Screen.Home
+        }
     }
 
     // Apparence
 
-    fun setUseDynamicColor(enabled: Boolean) {
-        viewModelScope.launch {
-            prefs.updateTheme { it.copy(useDynamicColor = enabled) }
-            WidgetUpdater.updateAll(app)
-        }
-    }
-
     fun setThemeMode(mode: ThemeMode) {
         viewModelScope.launch {
             prefs.updateTheme { it.copy(mode = mode) }
-            WidgetUpdater.updateAll(app)
-        }
-    }
-
-    fun setPalette(palette: Palette) {
-        viewModelScope.launch {
-            prefs.updateTheme { it.copy(palette = palette, useDynamicColor = false) }
             WidgetUpdater.updateAll(app)
         }
     }
