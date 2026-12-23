@@ -417,6 +417,7 @@ fun NoteWidgetPreview(
 fun NoteListPreview(
     title: String,
     items: List<String>,
+    footer: String = "",
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -428,14 +429,15 @@ fun NoteListPreview(
     ) {
         Column(Modifier.padding(14.dp)) {
             Text(
-                text = title.ifBlank { strings.cfgListDefaultTitle }.uppercase(Locale.getDefault()),
+                text = title.ifBlank { strings.cfgListDefaultTitle("list_shop") }.uppercase(Locale.getDefault()),
                 style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.sp, fontSize = 10.sp),
                 color = colors.onPrimaryContainer.copy(alpha = 0.8f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(6.dp))
-            items.take(6).forEach { label ->
+            items.take(6).forEach { raw ->
+                val label = raw.take(32)
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
@@ -455,6 +457,15 @@ fun NoteListPreview(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+            }
+            if (footer.isNotBlank()) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = footer,
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                    color = colors.onPrimaryContainer.copy(alpha = 0.75f),
+                    maxLines = 1,
+                )
             }
             Spacer(Modifier.height(8.dp))
             Text(

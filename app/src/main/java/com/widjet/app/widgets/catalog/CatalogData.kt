@@ -342,9 +342,10 @@ object CatalogData {
                 val source: List<Pair<String, Boolean>> =
                     if (customItems.isNotEmpty()) customItems.map { it to false } else defaultItems
                 val defaultMask = source.foldIndexed(0) { idx, acc, item -> if (item.second) acc or (1 shl idx) else acc }
-                val signature = source.joinToString("|") { it.first }
+                val signature = source.joinToString("\u0001") { it.first }
                 val storedSignature = prefs.stringState("list_sig_${widget.key}", "")
-                var mask = if (storedSignature == signature) prefs.intState("check_${widget.key}", -1) else -1
+                val signatureMatches = storedSignature == signature || (storedSignature.isEmpty() && customItems.isEmpty())
+                var mask = if (signatureMatches) prefs.intState("check_${widget.key}", -1) else -1
                 if (storedSignature != signature) prefs.setStringState("list_sig_${widget.key}", signature)
                 if (mask == -1) { mask = defaultMask; prefs.setIntState("check_${widget.key}", mask) }
                 c.title = customTitle.ifBlank { defaultTitle }

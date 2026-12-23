@@ -73,6 +73,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -321,6 +322,7 @@ fun WidgetConfigScreen(
                 WidgetType.NOTE -> NoteConfigSection(
                     viewModel = viewModel,
                     config = settings.note,
+                    defaultListTitle = strings.cfgListDefaultTitle(sourceWidget?.layoutKey ?: "list_shop"),
                 )
                 WidgetType.PHOTO -> PhotoConfigSection(
                     viewModel = viewModel,
@@ -1128,12 +1130,23 @@ private fun QuoteConfigSection(viewModel: MainViewModel, config: QuoteConfig) {
 }
 
 @Composable
-private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig) {
+private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig, defaultListTitle: String) {
     val strings = LocalStrings.current
     var title by rememberSaveable { mutableStateOf(config.title) }
     var text by rememberSaveable { mutableStateOf(config.text) }
     var listTitle by rememberSaveable { mutableStateOf(config.listTitle) }
     var listItemsText by rememberSaveable { mutableStateOf(config.listItems.joinToString("\n")) }
+    var titleEdited by rememberSaveable { mutableStateOf(false) }
+    var textEdited by rememberSaveable { mutableStateOf(false) }
+    var listTitleEdited by rememberSaveable { mutableStateOf(false) }
+    var listItemsEdited by rememberSaveable { mutableStateOf(false) }
+
+    // Les réglages arrivent de DataStore de façon asynchrone : tant que l'utilisateur n'a rien
+    // saisi, les brouillons suivent les valeurs enregistrées (deep link au démarrage compris).
+    LaunchedEffect(config.title) { if (!titleEdited) title = config.title }
+    LaunchedEffect(config.text) { if (!textEdited) text = config.text }
+    LaunchedEffect(config.listTitle) { if (!listTitleEdited) listTitle = config.listTitle }
+    LaunchedEffect(config.listItems) { if (!listItemsEdited) listItemsText = config.listItems.joinToString("\n") }
 
     PreviewFrame {
         NoteWidgetPreview(config = config.copy(title = title, text = text))
@@ -1144,6 +1157,7 @@ private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig) {
             value = title,
             onValueChange = { value ->
                 val limited = value.take(24)
+                titleEdited = true
                 title = limited
                 viewModel.setNoteTitle(limited)
             },
@@ -1159,6 +1173,7 @@ private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig) {
             value = text,
             onValueChange = { value ->
                 val limited = value.take(220)
+                textEdited = true
                 text = limited
                 viewModel.setNoteText(limited)
             },
@@ -1170,6 +1185,12 @@ private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig) {
         )
     }
 
+    val previewItems = listItemsText.lines()
+        .map { it.trim().take(32) }
+        .filter { it.isNotEmpty() }
+        .take(6)
+        .ifEmpty { strings.cfgListSample.split("\n") }
+
     Text(
         text = strings.cfgListPreview,
         style = MaterialTheme.typography.labelLarge,
@@ -1177,10 +1198,10 @@ private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig) {
         modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
     )
     PreviewFrame {
-        val items = listItemsText.lines().map { it.trim() }.filter { it.isNotEmpty() }.take(6)
         NoteListPreview(
-            title = listTitle.ifBlank { strings.cfgListDefaultTitle },
-            items = items.ifEmpty { strings.cfgListSample.split("\n") },
+            title = listTitle.ifBlank { defaultListTitle },
+            items = previewItems,
+            footer = strings.cfgListDone(0, previewItems.size),
         )
     }
 
@@ -1189,6 +1210,7 @@ private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig) {
             value = listTitle,
             onValueChange = { value ->
                 val limited = value.take(24)
+                listTitleEdited = true
                 listTitle = limited
                 viewModel.setNoteListTitle(limited)
             },
@@ -1203,10 +1225,12 @@ private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig) {
         OutlinedTextField(
             value = listItemsText,
             onValueChange = { value ->
-                val limited = value.take(192)
-                if (limited.lines().size <= 6) {
-                    listItemsText = limited
-                    viewModel.setNoteListItems(limited.lines().map { it.trim() }.filter { it.isNotEmpty() })
+                val lines = value.take(192).split("\n")
+                if (lines.size <= 6) {
+                    val capped = lines.joinToString("\n") { it.take(32) }
+                    listItemsEdited = true
+                    listItemsText = capped
+                    viewModel.setNoteListItems(capped.lines().map { it.trim() }.filter { it.isNotEmpty() })
                 }
             },
             modifier = Modifier.fillMaxWidth(),

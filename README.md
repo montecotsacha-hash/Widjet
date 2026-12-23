@@ -24,7 +24,7 @@
 
 ## 🆕 Quoi de neuf dans la v2.2.0 ? Notes et listes personnalisables 📝
 
-- ✅ **Vos listes, vos articles** : les cinq widgets de liste (À faire, Liste de courses, Tâches, Liste et Bandeau de tâches) affichent désormais **vos propres articles** — jusqu'à 6, un par ligne — avec un titre commun personnalisable. Sans titre, chacun garde le sien.
+- ✅ **Vos listes, vos articles** : les cinq widgets de liste (À faire, Liste de courses, Tâches, Liste et Bandeau de tâches) affichent désormais **vos propres articles** — jusqu'à 6, un par ligne, dont 4 sur la Liste 4×1 — avec un titre commun personnalisable. Sans titre, chacun garde le sien.
 - 🖊️ **Cases à cocher conservées** : touchez un article dans le widget pour le cocher ou le décocher ; le compteur « x sur y terminée(s) » suit vos articles.
 - 🌍 **Exemples par défaut bilingues** : si vous laissez la liste vide, chaque widget retrouve ses exemples traduits (français / anglais) ; les notes par défaut suivent aussi la langue de l'application.
 - 🪞 **Configuration avec deux aperçus en direct** : la note et la liste s'affichent côte à côte dans l'écran « Notes et listes », avec titre, articles et aperçu mis à jour à chaque frappe.
@@ -79,7 +79,7 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 <table align="center">
   <tr>
     <td align="center"><img src="docs/screenshots/notes-listes.jpg" width="215" alt="Configuration des notes et listes personnalisables"><br><sub><b>📝 Notes et listes</b><br>Aperçu de la liste et articles personnalisés</sub></td>
-    <td align="center"><img src="docs/screenshots/widgets-listes.jpg" width="215" alt="Widgets de liste personnalisés sur l'accueil"><br><sub><b>✅ Listes à cocher</b><br>« Mes courses » en 4×2, 2×2 et bandeau 4×1</sub></td>
+    <td align="center"><img src="docs/screenshots/widgets-listes.jpg" width="215" alt="Widgets de liste personnalisés sur l'accueil"><br><sub><b>✅ Listes à cocher</b><br>« Mes courses » en 4×2, 2×2 et Liste 4×1</sub></td>
   </tr>
 </table>
 
