@@ -83,7 +83,7 @@ fun SampleBadge(
     contentColor: Color = Color.White,
     backgroundColor: Color = Color.White.copy(alpha = 0.2f),
 ) {
-    Surface(color = backgroundColor, shape = RoundedCornerShape(50), modifier = modifier) {
+    Surface(color = backgroundColor, shape = RoundedCornerShape(2.dp), modifier = modifier) {
         Text(
             text = text,
             color = contentColor,
@@ -106,23 +106,19 @@ fun WeatherWidgetPreview(
         modifier = modifier
             .fillMaxWidth()
             .height(228.dp)
-            .clip(RoundedCornerShape(32.dp))
-            .background(
-                Brush.linearGradient(
-                    listOf(Color(0xFF1D1B3A), Color(0xFF2A2350), Color(0xFF7A2E1A)),
-                )
-            ),
+            .clip(RoundedCornerShape(14.dp))
+            .background(Color(0xFF101012)),
     ) {
         Canvas(Modifier.matchParentSize()) {
             drawCircle(
-                color = Color.White.copy(alpha = 0.08f),
-                radius = size.width * 0.42f,
-                center = Offset(size.width * 0.95f, size.height * 0.05f),
+                color = Color(0xFF2B3BFF),
+                radius = size.width * 0.34f,
+                center = Offset(size.width * 0.90f, size.height * 0.22f),
             )
             drawCircle(
-                color = Color.White.copy(alpha = 0.06f),
-                radius = size.width * 0.30f,
-                center = Offset(size.width * 0.05f, size.height * 1.05f),
+                color = Color(0xFFC8F53C),
+                radius = size.width * 0.035f,
+                center = Offset(size.width * 0.68f, size.height * 0.10f),
             )
         }
         Column(Modifier.fillMaxSize().padding(18.dp)) {
@@ -190,7 +186,7 @@ fun WeatherWidgetPreview(
                         maxLines = 1,
                     )
                     Text(
-                        text = "Ressenti ${formatTemperature(weather.feelsLikeC, unit)} · Humidité ${weather.humidity} %",
+                        text = "Ressenti ${formatTemperature(weather.feelsLikeC, unit)}",
                         color = Color.White.copy(alpha = 0.78f),
                         style = MaterialTheme.typography.bodySmall,
                         maxLines = 1,
@@ -208,7 +204,7 @@ fun WeatherWidgetPreview(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp))
+                        .clip(RoundedCornerShape(6.dp))
                         .background(Color.White.copy(alpha = 0.14f))
                         .padding(horizontal = 8.dp, vertical = 8.dp),
                 ) {
@@ -250,7 +246,7 @@ fun CalendarWidgetPreview(
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(32.dp),
+        shape = RoundedCornerShape(14.dp),
         color = colors.surfaceContainerLow,
         border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.45f)),
     ) {
@@ -258,8 +254,8 @@ fun CalendarWidgetPreview(
             Column(
                 modifier = Modifier
                     .width(62.dp)
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(Brush.linearGradient(listOf(colors.primary, colors.tertiary)))
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(colors.primary)
                     .padding(vertical = 10.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
@@ -386,7 +382,7 @@ fun MusicWidgetPreview(
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(32.dp),
+        shape = RoundedCornerShape(14.dp),
         color = colors.surfaceContainerLow,
         border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.45f)),
     ) {
@@ -395,12 +391,8 @@ fun MusicWidgetPreview(
                 Box(
                     modifier = Modifier
                         .size(88.dp)
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(
-                            Brush.linearGradient(
-                                listOf(Color(0xFFFF6B35), Color(0xFF17B8A6), Color(0xFF1D1B3A))
-                            )
-                        ),
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(colors.secondary),
                     contentAlignment = Alignment.Center,
                 ) {
                     val artwork = nowPlaying.artwork
@@ -409,7 +401,7 @@ fun MusicWidgetPreview(
                             bitmap = artwork.asImageBitmap(),
                             contentDescription = "Pochette de ${nowPlaying.title}",
                             contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(22.dp)),
+                            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(8.dp)),
                         )
                     } else {
                         Icon(
@@ -510,7 +502,7 @@ fun MusicWidgetPreview(
                     Spacer(Modifier.height(6.dp))
                     LinearProgressIndicator(
                         progress = { ratio },
-                        modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(50)),
+                        modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)),
                         color = colors.primary,
                         trackColor = colors.surfaceVariant,
                     )
@@ -530,7 +522,7 @@ fun ShortcutsWidgetPreview(
     val colors = MaterialTheme.colorScheme
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(32.dp),
+        shape = RoundedCornerShape(14.dp),
         color = colors.surfaceContainerLow,
         border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.45f)),
     ) {
@@ -561,7 +553,7 @@ fun ShortcutsWidgetPreview(
                     Column(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(18.dp))
+                            .clip(RoundedCornerShape(6.dp))
                             .then(
                                 if (onSlotClick != null) {
                                     Modifier.clickable { onSlotClick(index) }
@@ -575,7 +567,7 @@ fun ShortcutsWidgetPreview(
                         Box(
                             modifier = Modifier
                                 .size(52.dp)
-                                .clip(RoundedCornerShape(18.dp))
+                                .clip(RoundedCornerShape(6.dp))
                                 .background(colors.primaryContainer),
                             contentAlignment = Alignment.Center,
                         ) {

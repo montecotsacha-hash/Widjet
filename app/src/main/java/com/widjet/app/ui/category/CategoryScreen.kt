@@ -13,8 +13,10 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -29,15 +31,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.Widgets
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.rounded.NorthEast
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -47,7 +45,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -64,31 +61,36 @@ import com.widjet.app.core.model.UserSettings
 import com.widjet.app.core.model.WidgetCategory
 import com.widjet.app.core.model.WidgetType
 import com.widjet.app.data.calendar.CalendarEvent
-import com.widjet.app.data.calendar.CalendarRepository
 import com.widjet.app.data.media.NowPlaying
 import com.widjet.app.data.shortcuts.InstalledApp
 import com.widjet.app.data.system.SystemSnapshot
 import com.widjet.app.data.weather.WeatherSnapshot
 import com.widjet.app.ui.MainViewModel
 import com.widjet.app.ui.components.BatteryWidgetPreview
-import com.widjet.app.ui.components.BrandMark
 import com.widjet.app.ui.components.CalendarWidgetPreview
 import com.widjet.app.ui.components.DemoNowPlaying
 import com.widjet.app.ui.components.DiceWidgetPreview
+import com.widjet.app.ui.components.Eyebrow
+import com.widjet.app.ui.components.GeneratedWidgetPreview
+import com.widjet.app.ui.components.Hairline
 import com.widjet.app.ui.components.HydrationWidgetPreview
 import com.widjet.app.ui.components.MonthWidgetPreview
 import com.widjet.app.ui.components.MusicWidgetPreview
 import com.widjet.app.ui.components.NoteWidgetPreview
 import com.widjet.app.ui.components.PhotoWidgetPreview
+import com.widjet.app.ui.components.PreviewPayload
 import com.widjet.app.ui.components.QuoteWidgetPreview
 import com.widjet.app.ui.components.Reveal
 import com.widjet.app.ui.components.SearchWidgetPreview
 import com.widjet.app.ui.components.ShortcutsWidgetPreview
 import com.widjet.app.ui.components.SystemWidgetPreview
-import com.widjet.app.ui.components.TilePattern
 import com.widjet.app.ui.components.WeatherWidgetPreview
+import com.widjet.app.ui.components.Wordmark
+import com.widjet.app.ui.components.rememberPreviewPayload
+import com.widjet.app.ui.theme.Barlow
+import com.widjet.app.ui.theme.InstrumentSerif
+import com.widjet.app.ui.theme.WidjetMono
 import com.widjet.app.ui.theme.WidjetShapes
-import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.util.Locale
 
@@ -105,53 +107,58 @@ fun CategoryScreen(viewModel: MainViewModel, settings: UserSettings, category: W
 
     val hydrationToday = remember(settings.hydration) {
         val today = LocalDate.now().toString()
-        if (settings.hydration.date == today) settings.hydration else settings.hydration.copy(count = 0, date = today)
+        if (settings.hydration.date == today) settings.hydration else HydrationConfig(date = today)
     }
     val sampleWeather = remember(settings.weather.city.id) { WeatherSnapshot.sample(settings.weather.city) }
     val shownWeather = weather?.takeIf { it.city.id == settings.weather.city.id } ?: sampleWeather
     val isSampleWeather = weather?.city?.id != settings.weather.city.id
 
-    val sampleEvents = remember { CalendarRepository.sampleEvents() }
-    val realCalendar = hasCalendarPermission
-    val sourceEvents = (if (realCalendar) calendarEvents else sampleEvents)
-        .filter { settings.calendar.showAllDay || !it.allDay }
-    val isSampleCalendar = !realCalendar
+    val sourceEvents = calendarEvents
+    val isSampleCalendar = !hasCalendarPermission
     val calendarTitle = settings.calendar.title.ifBlank { "Mon agenda" }
 
+    val payload = rememberPreviewPayload(
+        settings = settings,
+        weather = weather,
+        events = calendarEvents,
+        hasCalendarPermission = hasCalendarPermission,
+        nowPlaying = nowPlaying,
+        system = system,
+        hydrationToday = hydrationToday,
+    )
     val generated = remember(category) { GeneratedWidgetCatalog.forCategory(category) }
     val context = LocalContext.current
     val listState = remember(category) { LazyListState() }
-    val scope = rememberCoroutineScope()
-    val collapsed by remember {
+    val collapsed by remember(category) {
         derivedStateOf {
-            listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 150
+            listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 170
         }
     }
 
     Box(modifier = Modifier.fillMaxSize().background(colors.background)) {
-        TilePattern(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth()
-                .height(300.dp),
-        )
-
         LazyColumn(
             state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 56.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            modifier = Modifier.fillMaxSize().statusBarsPadding(),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 112.dp),
         ) {
             item(key = "header") {
                 CategoryHeader(category = category, onBack = viewModel::goBack)
+            }
+            item(key = "essentials-label") {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Eyebrow("Les essentiels", color = colors.onSurface)
+                    Eyebrow("${category.widgets.size.toString().padStart(2, '0')} / configurable")
+                }
             }
             itemsIndexed(
                 items = category.widgets,
                 key = { _, type -> type.key },
             ) { index, type ->
-                Reveal(index = index) {
+                Reveal(index = index.coerceAtMost(4)) {
                     WidgetCard(
                         type = type,
                         index = index + 1,
@@ -166,6 +173,7 @@ fun CategoryScreen(viewModel: MainViewModel, settings: UserSettings, category: W
                         system = system,
                         hydration = hydrationToday,
                         onConfigure = { viewModel.openConfig(type) },
+                        modifier = Modifier.padding(bottom = 14.dp),
                     )
                 }
             }
@@ -177,8 +185,9 @@ fun CategoryScreen(viewModel: MainViewModel, settings: UserSettings, category: W
                 key = { _, spec -> spec.key },
             ) { index, spec ->
                 Reveal(index = index.coerceAtMost(5)) {
-                    GeneratedWidgetRow(
+                    VariantRow(
                         spec = spec,
+                        payload = payload,
                         onAdd = { addGeneratedWidget(context, spec) },
                     )
                 }
@@ -187,12 +196,9 @@ fun CategoryScreen(viewModel: MainViewModel, settings: UserSettings, category: W
 
         AnimatedVisibility(
             visible = collapsed,
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .statusBarsPadding()
-                .padding(top = 8.dp),
-            enter = fadeIn(tween(200)) + slideInVertically(tween(240)) { -it / 2 },
-            exit = fadeOut(tween(160)) + slideOutVertically(tween(200)) { -it / 2 },
+            modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding(),
+            enter = fadeIn(tween(180)) + slideInVertically(tween(220)) { -it / 2 },
+            exit = fadeOut(tween(140)) + slideOutVertically(tween(180)) { -it / 2 },
         ) {
             CompactCategoryBar(title = category.title, onBack = viewModel::goBack)
         }
@@ -202,63 +208,44 @@ fun CategoryScreen(viewModel: MainViewModel, settings: UserSettings, category: W
 @Composable
 private fun CategoryHeader(category: WidgetCategory, onBack: () -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val total = GeneratedWidgetCatalog.totalCount(category)
+    val variants = GeneratedWidgetCatalog.forCategory(category).size
     Column(modifier = Modifier.fillMaxWidth().padding(top = 2.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Surface(
-                onClick = onBack,
-                shape = CircleShape,
-                color = colors.surfaceContainerHigh,
-                border = BorderStroke(1.dp, colors.outlineVariant),
+            Row(
+                modifier = Modifier.clickable(onClick = onBack).padding(vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(modifier = Modifier.size(42.dp), contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = "Retour",
-                        tint = colors.onSurface,
-                        modifier = Modifier.size(20.dp),
-                    )
-                }
-            }
-            Spacer(Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    BrandMark(modifier = Modifier.size(11.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        text = "WIDJET / ${category.number}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = colors.onSurfaceVariant,
-                    )
-                }
-                Text(
-                    text = GeneratedWidgetCatalog.totalCount(category).toString().padStart(2, '0') + " WIDGETS",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = colors.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 2.dp),
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                    contentDescription = "Retour",
+                    tint = colors.onSurface,
+                    modifier = Modifier.size(19.dp),
                 )
+                Spacer(Modifier.width(6.dp))
+                Eyebrow("Catalogue", color = colors.onSurface)
             }
+            Eyebrow("${category.number} / 05")
         }
         Spacer(Modifier.height(22.dp))
         Row(verticalAlignment = Alignment.Bottom) {
             Text(
                 text = category.number,
-                fontSize = 32.sp,
-                lineHeight = 34.sp,
-                fontWeight = FontWeight.Black,
-                letterSpacing = (-1).sp,
+                style = MaterialTheme.typography.labelMedium,
                 color = colors.primary,
-                modifier = Modifier.padding(bottom = 2.dp),
+                modifier = Modifier.padding(bottom = 9.dp),
             )
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(10.dp))
             Text(
-                text = category.title.uppercase(Locale.FRENCH),
-                fontSize = 34.sp,
-                lineHeight = 36.sp,
-                fontWeight = FontWeight.Black,
-                letterSpacing = (-1.1).sp,
+                text = category.title,
+                fontFamily = InstrumentSerif,
+                fontSize = 42.sp,
+                lineHeight = 43.sp,
+                letterSpacing = (-0.3).sp,
                 color = colors.onSurface,
             )
         }
@@ -268,49 +255,168 @@ private fun CategoryHeader(category: WidgetCategory, onBack: () -> Unit) {
             style = MaterialTheme.typography.bodyMedium,
             color = colors.onSurfaceVariant,
         )
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(8.dp))
+        val essentialsLabel = if (category.widgets.size > 1) "essentiels" else "essentiel"
         Text(
-            text = "${category.widgets.size} essentiel${if (category.widgets.size > 1) "s" else ""} + ${GeneratedWidgetCatalog.forCategory(category).size} variantes de tailles et de couleurs",
+            text = "$total widgets · $variants variantes + ${category.widgets.size} $essentialsLabel",
             style = MaterialTheme.typography.labelSmall,
-            color = colors.primary,
+            color = colors.onSurfaceVariant,
         )
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(18.dp))
+        Hairline(color = colors.onSurface)
     }
+}
+
+@Composable
+private fun VariantsHeader(count: Int) {
+    val colors = MaterialTheme.colorScheme
+    Column(modifier = Modifier.fillMaxWidth().padding(top = 14.dp)) {
+        Hairline(color = colors.onSurface)
+        Spacer(Modifier.height(22.dp))
+        Eyebrow("Variantes", color = colors.primary)
+        Spacer(Modifier.height(5.dp))
+        Text(
+            text = "$count variantes · 6 mises en page × 5 palettes",
+            style = MaterialTheme.typography.labelSmall,
+            color = colors.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = "Chaque aperçu est le widget réel, avec ses données. Touchez-en un pour l'épingler sur l'écran d'accueil.",
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(8.dp))
+    }
+}
+
+private fun addGeneratedWidget(context: Context, spec: GeneratedWidgetSpec) {
+    val requested = runCatching {
+        val component = ComponentName(context.packageName, spec.receiverClass)
+        AppWidgetManager.getInstance(context).requestPinAppWidget(component, null, null)
+    }.getOrDefault(false)
+    val message = if (requested) {
+        "Confirmez l'ajout de « ${spec.layout.label} » sur votre écran d'accueil."
+    } else {
+        "Votre lanceur ne propose pas l'ajout direct. Ajoutez « ${spec.label} » depuis le sélecteur de widgets."
+    }
+    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
 }
 
 @Composable
 private fun CompactCategoryBar(title: String, onBack: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    Surface(
-        onClick = onBack,
-        shape = RoundedCornerShape(50),
-        color = colors.surfaceContainerHigh,
-        shadowElevation = 10.dp,
-        border = BorderStroke(1.dp, colors.outlineVariant),
+    Column(
+        modifier = Modifier.fillMaxWidth().background(colors.background),
     ) {
         Row(
-            modifier = Modifier.padding(start = 10.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                 contentDescription = "Retour",
                 tint = colors.onSurface,
-                modifier = Modifier.size(17.dp),
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = title.uppercase(Locale.FRENCH),
-                style = MaterialTheme.typography.labelMedium,
-                color = colors.onSurface,
+                modifier = Modifier.size(19.dp).clickable(onClick = onBack),
             )
             Spacer(Modifier.width(10.dp))
-            Box(
-                modifier = Modifier
-                    .size(4.dp)
-                    .clip(CircleShape)
-                    .background(colors.primary),
+            Wordmark(markSize = 18, fontSize = 18)
+            Spacer(Modifier.weight(1f))
+            Eyebrow(title)
+        }
+        Hairline()
+    }
+}
+
+@Composable
+private fun VariantRow(
+    spec: GeneratedWidgetSpec,
+    payload: PreviewPayload,
+    onAdd: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val previewWidth = when {
+            spec.layout.cellsW <= 1 -> 108.dp
+            spec.layout.cellsW == 2 -> 152.dp
+            spec.layout.cellsW == 3 -> 190.dp
+            else -> maxWidth
+        }.coerceAtMost(maxWidth)
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onAdd)
+                .padding(vertical = 16.dp),
+        ) {
+            GeneratedWidgetPreview(
+                spec = spec,
+                data = payload,
+                width = previewWidth,
+                modifier = Modifier.border(1.dp, colors.outlineVariant, RoundedCornerShape(14.dp)),
             )
+            Spacer(Modifier.height(12.dp))
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = spec.layout.label,
+                        fontFamily = Barlow,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp,
+                        lineHeight = 21.sp,
+                        color = colors.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Spacer(Modifier.height(5.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier
+                                .size(11.dp)
+                                .clip(RoundedCornerShape(2.dp))
+                                .background(Color(spec.palette.bg))
+                                .border(1.dp, colors.outline, RoundedCornerShape(2.dp)),
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            text = "${spec.sizeLabel} · ${spec.palette.label}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = colors.primary,
+                            maxLines = 1,
+                        )
+                    }
+                }
+                Spacer(Modifier.width(10.dp))
+                Surface(
+                    onClick = onAdd,
+                    shape = RoundedCornerShape(4.dp),
+                    color = colors.primary,
+                    contentColor = colors.onPrimary,
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = "Ajouter",
+                            style = MaterialTheme.typography.labelLarge.copy(fontSize = 12.sp),
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Icon(
+                            imageVector = Icons.Rounded.NorthEast,
+                            contentDescription = null,
+                            modifier = Modifier.size(13.dp),
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(
+                text = spec.layout.description,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(14.dp))
+            Hairline()
         }
     }
 }
@@ -330,41 +436,36 @@ private fun WidgetCard(
     system: SystemSnapshot,
     hydration: HydrationConfig,
     onConfigure: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
     val shape = WidjetShapes.Card
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(shape)
             .background(colors.surfaceContainerLow)
             .border(1.dp, colors.outlineVariant, shape)
-            .padding(12.dp),
+            .padding(14.dp),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 4.dp, vertical = 2.dp),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = index.toString().padStart(2, '0'),
-                fontSize = 16.sp,
-                lineHeight = 18.sp,
-                fontWeight = FontWeight.Black,
-                letterSpacing = (-0.4).sp,
+                fontFamily = WidjetMono,
+                fontSize = 11.sp,
                 color = colors.primary,
             )
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(10.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = type.shortTitle.uppercase(Locale.FRENCH),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = colors.onSurfaceVariant,
-                )
+                Eyebrow(type.shortTitle)
                 Text(
                     text = type.title,
-                    style = MaterialTheme.typography.titleMedium,
+                    fontFamily = InstrumentSerif,
+                    fontSize = 25.sp,
+                    lineHeight = 28.sp,
                     color = colors.onSurface,
                 )
             }
@@ -406,181 +507,28 @@ private fun WidgetCard(
             text = type.description,
             style = MaterialTheme.typography.bodySmall,
             color = colors.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 4.dp),
         )
-        Spacer(Modifier.height(12.dp))
-        Button(
+        Spacer(Modifier.height(14.dp))
+        Surface(
             onClick = onConfigure,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp),
-            shape = RoundedCornerShape(18.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = colors.onSurface,
-                contentColor = colors.background,
-            ),
-            contentPadding = PaddingValues(horizontal = 16.dp),
+            shape = RoundedCornerShape(4.dp),
+            color = colors.primary,
+            contentColor = colors.onPrimary,
+            modifier = Modifier.fillMaxWidth().height(46.dp),
         ) {
-            Icon(
-                imageVector = Icons.Rounded.Tune,
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = "Configurer",
-                style = MaterialTheme.typography.titleSmall,
-                modifier = Modifier.weight(1f),
-            )
-            Icon(
-                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
-            )
-        }
-    }
-}
-
-private fun addGeneratedWidget(context: Context, spec: GeneratedWidgetSpec) {
-    val requested = runCatching {
-        val component = ComponentName(context.packageName, spec.receiverClass)
-        AppWidgetManager.getInstance(context).requestPinAppWidget(component, null, null)
-    }.getOrDefault(false)
-    val message = if (requested) {
-        "Confirmez l'ajout de « ${spec.layout.label} » sur votre écran d'accueil."
-    } else {
-        "Votre lanceur ne propose pas l'ajout direct. Ajoutez « ${spec.label} » depuis le sélecteur de widgets."
-    }
-    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-}
-
-@Composable
-private fun VariantsHeader(count: Int) {
-    val colors = MaterialTheme.colorScheme
-    Column(modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier
-                    .size(width = 18.dp, height = 3.dp)
-                    .clip(CircleShape)
-                    .background(colors.primary),
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = "VARIANTES",
-                style = MaterialTheme.typography.labelMedium,
-                color = colors.onSurface,
-                modifier = Modifier.weight(1f),
-            )
-            Text(
-                text = count.toString().padStart(2, '0'),
-                style = MaterialTheme.typography.labelSmall,
-                color = colors.primary,
-            )
-        }
-        Spacer(Modifier.height(4.dp))
-        Text(
-            text = "Mêmes données, autres tailles et couleurs. Touchez une variante pour l'ajouter à l'écran d'accueil.",
-            style = MaterialTheme.typography.bodySmall,
-            color = colors.onSurfaceVariant,
-        )
-    }
-}
-
-@Composable
-private fun GeneratedWidgetRow(spec: GeneratedWidgetSpec, onAdd: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    val bg = Color(spec.palette.bg)
-    val fg = Color(spec.palette.fg)
-    val accent = Color(spec.palette.accent)
-    Surface(
-        onClick = onAdd,
-        shape = RoundedCornerShape(20.dp),
-        color = colors.surfaceContainerLow,
-        border = BorderStroke(1.dp, colors.outlineVariant),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(54.dp)
-                    .clip(RoundedCornerShape(15.dp))
-                    .background(colors.surfaceContainerHighest),
-                contentAlignment = Alignment.Center,
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                val previewW = (spec.layout.cellsW * 9).coerceIn(16, 46).dp
-                val previewH = (spec.layout.cellsH * 9).coerceIn(16, 46).dp
-                Row(
-                    modifier = Modifier
-                        .size(width = previewW, height = previewH)
-                        .clip(RoundedCornerShape(5.dp))
-                        .background(bg)
-                        .padding(3.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(9.dp)
-                            .clip(RoundedCornerShape(3.dp))
-                            .background(accent),
-                    )
-                    Spacer(Modifier.width(3.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Box(
-                            modifier = Modifier
-                                .size(width = 10.dp, height = 3.dp)
-                                .clip(RoundedCornerShape(2.dp))
-                                .background(fg),
-                        )
-                        Box(
-                            modifier = Modifier
-                                .size(width = 7.dp, height = 3.dp)
-                                .clip(RoundedCornerShape(2.dp))
-                                .background(fg.copy(alpha = 0.55f)),
-                        )
-                    }
-                }
-            }
-            Spacer(Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = spec.layout.label,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = colors.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    text = "Configurer",
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                    modifier = Modifier.weight(1f),
                 )
-                Text(
-                    text = "${spec.sizeLabel} · ${spec.palette.label}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = colors.primary,
-                    modifier = Modifier.padding(top = 2.dp),
-                )
-                Text(
-                    text = spec.layout.description,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = 2.dp),
-                )
-            }
-            Spacer(Modifier.width(8.dp))
-            Box(
-                modifier = Modifier
-                    .size(34.dp)
-                    .clip(CircleShape)
-                    .background(colors.primaryContainer),
-                contentAlignment = Alignment.Center,
-            ) {
                 Icon(
-                    imageVector = Icons.Rounded.Widgets,
-                    contentDescription = "Ajouter ${spec.label}",
-                    tint = colors.onPrimaryContainer,
-                    modifier = Modifier.size(17.dp),
+                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
                 )
             }
         }

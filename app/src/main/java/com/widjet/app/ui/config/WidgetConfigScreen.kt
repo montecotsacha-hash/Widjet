@@ -455,7 +455,7 @@ private fun WeatherConfigSection(
                 val selected = settings.weather.city.id == city.id
                 Surface(
                     onClick = { viewModel.setWeatherCity(city) },
-                    shape = RoundedCornerShape(50),
+                    shape = RoundedCornerShape(4.dp),
                     color = if (selected) colors.primary else colors.surfaceContainerHigh,
                     border = BorderStroke(
                         1.dp,
@@ -595,7 +595,7 @@ private fun CalendarConfigSection(
                 color = colors.onSurface,
                 modifier = Modifier.weight(1f),
             )
-            Surface(shape = RoundedCornerShape(50), color = colors.primaryContainer) {
+            Surface(shape = RoundedCornerShape(4.dp), color = colors.primaryContainer) {
                 Text(
                     text = "${days.roundToInt()} jour${if (days.roundToInt() > 1) "s" else ""}",
                     style = MaterialTheme.typography.labelLarge,
@@ -766,7 +766,7 @@ private fun ShortcutsConfigSection(
         ModalBottomSheet(
             onDismissRequest = { pickerIndex = null },
             sheetState = sheetState,
-            shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+            shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp),
             containerColor = colors.surfaceContainerLow,
         ) {
             ShortcutPickerSheet(
@@ -1049,7 +1049,7 @@ private fun HydrationConfigSection(viewModel: MainViewModel, config: HydrationCo
                 color = colors.onSurface,
                 modifier = Modifier.weight(1f),
             )
-            Surface(shape = RoundedCornerShape(50), color = colors.primaryContainer) {
+            Surface(shape = RoundedCornerShape(4.dp), color = colors.primaryContainer) {
                 Text(
                     text = "${goal.roundToInt()}",
                     style = MaterialTheme.typography.labelLarge,

@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CalendarMonth
@@ -49,9 +48,11 @@ import com.widjet.app.core.model.UserSettings
 import com.widjet.app.data.update.UpdateUiState
 import com.widjet.app.ui.MainViewModel
 import com.widjet.app.ui.components.BrandMark
+import com.widjet.app.ui.components.Eyebrow
+import com.widjet.app.ui.components.Hairline
 import com.widjet.app.ui.components.Reveal
 import com.widjet.app.ui.components.TabTitle
-import com.widjet.app.ui.components.TilePattern
+import com.widjet.app.ui.theme.InstrumentSerif
 import com.widjet.app.ui.theme.WidjetShapes
 
 @Composable
@@ -60,25 +61,17 @@ fun SettingsScreen(viewModel: MainViewModel, settings: UserSettings) {
     val updateState by viewModel.updateState.collectAsState()
 
     Box(modifier = Modifier.fillMaxSize().background(colors.background)) {
-        TilePattern(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth()
-                .height(280.dp),
-        )
         LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 152.dp),
+            modifier = Modifier.fillMaxSize().statusBarsPadding(),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 112.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(key = "header") {
                 TabTitle(
-                    eyebrow = "WIDJET / PARAMÈTRES",
-                    title = "Paramètres",
-                    subtitle = "Des widgets qui ont du caractère.",
-                    modifier = Modifier.padding(bottom = 4.dp),
+                    eyebrow = "Widjet / Paramètres",
+                    title = "Réglages",
+                    subtitle = "Apparence, guide, autorisations et mises à jour.",
+                    modifier = Modifier.padding(bottom = 6.dp),
                 )
             }
             item(key = "appearance-label") {
@@ -100,10 +93,10 @@ fun SettingsScreen(viewModel: MainViewModel, settings: UserSettings) {
                         border = BorderStroke(1.dp, colors.outlineVariant),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                            GuideStep("01", "Choisissez une catégorie", "Météo, Agenda, Musique… puis le widget qui vous plaît.")
-                            GuideStep("02", "Configurez-le", "Ville, titre, photo, raccourcis : tout se règle dans Widjet.")
-                            GuideStep("03", "Ajoutez-le à l'accueil", "Touchez « Ajouter à l'écran d'accueil » et confirmez.")
+                        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            GuideStep("01", "Choisissez une catégorie", "Météo, agenda, musique, essentiels ou personnel.")
+                            GuideStep("02", "Choisissez votre widget", "Un essentiel à configurer, ou une variante à ajouter d'un toucher.")
+                            GuideStep("03", "Posez-le sur l'accueil", "Confirmez l'ajout : le widget affiche vos données réelles.")
                         }
                     }
                 }
@@ -137,9 +130,7 @@ fun SettingsScreen(viewModel: MainViewModel, settings: UserSettings) {
 private fun SectionLabel(number: String, title: String) {
     val colors = MaterialTheme.colorScheme
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 8.dp, start = 2.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = 10.dp, start = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -147,18 +138,10 @@ private fun SectionLabel(number: String, title: String) {
             style = MaterialTheme.typography.labelSmall,
             color = colors.primary,
         )
-        Spacer(Modifier.width(8.dp))
-        Box(
-            modifier = Modifier
-                .size(width = 14.dp, height = 3.dp)
-                .background(colors.onSurface),
-        )
-        Spacer(Modifier.width(8.dp))
-        Text(
-            text = title.uppercase(),
-            style = MaterialTheme.typography.labelMedium,
-            color = colors.onSurface,
-        )
+        Spacer(Modifier.width(10.dp))
+        Eyebrow(title, color = colors.onSurface)
+        Spacer(Modifier.width(10.dp))
+        Hairline(modifier = Modifier.weight(1f))
     }
 }
 
@@ -181,16 +164,16 @@ private fun AppearanceCard(themeMode: ThemeMode, onMode: (ThemeMode) -> Unit) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(6.dp))
                     .background(colors.surfaceContainerHigh)
-                    .padding(4.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    .padding(3.dp),
+                horizontalArrangement = Arrangement.spacedBy(3.dp),
             ) {
                 ThemeMode.entries.forEach { mode ->
                     val selected = themeMode == mode
                     Surface(
                         onClick = { onMode(mode) },
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(4.dp),
                         color = if (selected) colors.onSurface else Color.Transparent,
                         modifier = Modifier.weight(1f),
                     ) {
@@ -199,9 +182,12 @@ private fun AppearanceCard(themeMode: ThemeMode, onMode: (ThemeMode) -> Unit) {
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                text = mode.label.uppercase(),
+                                text = mode.label,
                                 color = if (selected) colors.surface else colors.onSurfaceVariant,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp, letterSpacing = 0.4.sp),
+                                style = MaterialTheme.typography.labelLarge.copy(
+                                    fontSize = 12.sp,
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                ),
                                 maxLines = 1,
                                 softWrap = false,
                             )
@@ -209,34 +195,35 @@ private fun AppearanceCard(themeMode: ThemeMode, onMode: (ThemeMode) -> Unit) {
                     }
                 }
             }
-            Spacer(Modifier.height(16.dp))
-            Column(modifier = Modifier.fillMaxWidth()) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        listOf(Color(0xFF1D1B3A), Color(0xFFF7F2E8), Color(0xFFFF6B35), Color(0xFF17B8A6)).forEach { swatch ->
-                            Box(
-                                modifier = Modifier
-                                    .size(22.dp)
-                                    .clip(CircleShape)
-                                    .background(swatch)
-                                    .border(1.dp, colors.outlineVariant, CircleShape),
-                            )
-                        }
-                    }
-                    Spacer(Modifier.width(12.dp))
-                    Text(
-                        text = "Identité Widjet",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = colors.onSurface,
+            Spacer(Modifier.height(18.dp))
+            Text(
+                text = "Cobalt, encre et citron",
+                style = MaterialTheme.typography.titleSmall,
+                color = colors.onSurface,
+            )
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(
+                    Color(0xFF2B3BFF),
+                    Color(0xFF101012),
+                    Color(0xFFC8F53C),
+                    Color(0xFFF5F5F2),
+                ).forEach { swatch ->
+                    Box(
+                        modifier = Modifier
+                            .size(30.dp)
+                            .clip(RoundedCornerShape(2.dp))
+                            .background(swatch)
+                            .border(1.dp, colors.outlineVariant, RoundedCornerShape(2.dp)),
                     )
                 }
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = "Encre, crème, mandarine et menthe : la même identité dans l'app et dans les widgets.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant,
-                )
             }
+            Spacer(Modifier.height(12.dp))
+            Text(
+                text = "Une grille nette, des titres serif et un cobalt électrique : la même identité dans l'application et dans les widgets.",
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+            )
         }
     }
 }
@@ -249,7 +236,7 @@ private fun GuideStep(number: String, title: String, text: String) {
             text = number,
             style = MaterialTheme.typography.labelMedium,
             color = colors.primary,
-            modifier = Modifier.width(26.dp).padding(top = 2.dp),
+            modifier = Modifier.width(28.dp).padding(top = 2.dp),
         )
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -286,14 +273,14 @@ private fun PermissionsCard() {
                 text = "Elles servent seulement aux widgets concernés.",
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
-                modifier = Modifier.padding(top = 2.dp, bottom = 12.dp),
+                modifier = Modifier.padding(top = 2.dp, bottom = 14.dp),
             )
-            PermissionRow(Icons.Rounded.CalendarMonth, "Calendrier", "Vos prochains rendez-vous pour l'Agenda.")
-            Spacer(Modifier.height(10.dp))
+            PermissionRow(Icons.Rounded.CalendarMonth, "Calendrier", "Vos prochains rendez-vous pour l'agenda.")
+            Spacer(Modifier.height(12.dp))
             PermissionRow(Icons.Rounded.Notifications, "Notifications", "Piloter la musique depuis le widget Musique.")
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(12.dp))
             PermissionRow(Icons.Rounded.Language, "Internet", "La météo réelle et les pochettes.")
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(12.dp))
             PermissionRow(Icons.Rounded.InstallMobile, "Installer des applications inconnues", "Pour les mises à jour téléchargées depuis Widjet.")
         }
     }
@@ -305,8 +292,8 @@ private fun PermissionRow(icon: ImageVector, title: String, text: String) {
     Row(verticalAlignment = Alignment.Top) {
         Box(
             modifier = Modifier
-                .size(32.dp)
-                .clip(RoundedCornerShape(11.dp))
+                .size(30.dp)
+                .clip(RoundedCornerShape(4.dp))
                 .background(colors.surfaceContainerHigh),
             contentAlignment = Alignment.Center,
         ) {
@@ -314,7 +301,7 @@ private fun PermissionRow(icon: ImageVector, title: String, text: String) {
                 imageVector = icon,
                 contentDescription = null,
                 tint = colors.onSurface,
-                modifier = Modifier.size(17.dp),
+                modifier = Modifier.size(16.dp),
             )
         }
         Spacer(Modifier.width(10.dp))
@@ -360,8 +347,8 @@ private fun UpdatesCard(state: UpdateUiState, onCheck: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
-                        .size(36.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .size(34.dp)
+                        .clip(RoundedCornerShape(4.dp))
                         .background(colors.primaryContainer),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -369,7 +356,7 @@ private fun UpdatesCard(state: UpdateUiState, onCheck: () -> Unit) {
                         imageVector = Icons.Rounded.SystemUpdate,
                         contentDescription = null,
                         tint = colors.onPrimaryContainer,
-                        modifier = Modifier.size(19.dp),
+                        modifier = Modifier.size(18.dp),
                     )
                 }
                 Spacer(Modifier.width(10.dp))
@@ -380,17 +367,12 @@ private fun UpdatesCard(state: UpdateUiState, onCheck: () -> Unit) {
                         color = colors.onSurfaceVariant,
                     )
                     Text(
-                        text = "WIDJET ${BuildConfig.VERSION_NAME}",
-                        style = MaterialTheme.typography.labelMedium,
+                        text = "Widjet ${BuildConfig.VERSION_NAME}",
+                        style = MaterialTheme.typography.titleSmall,
                         color = colors.onSurface,
                     )
                 }
-                Box(
-                    modifier = Modifier
-                        .size(7.dp)
-                        .clip(CircleShape)
-                        .background(colors.primary),
-                )
+                Eyebrow("GitHub")
             }
             Text(
                 text = status,
@@ -398,27 +380,27 @@ private fun UpdatesCard(state: UpdateUiState, onCheck: () -> Unit) {
                 color = colors.onSurfaceVariant,
                 modifier = Modifier.padding(top = 10.dp),
             )
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(14.dp))
             Button(
                 onClick = onCheck,
                 enabled = !busy,
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(4.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = colors.primary,
                     contentColor = colors.onPrimary,
                 ),
-                modifier = Modifier.fillMaxWidth().height(48.dp),
+                modifier = Modifier.fillMaxWidth().height(46.dp),
                 contentPadding = PaddingValues(horizontal = 12.dp),
             ) {
                 Icon(
                     imageVector = Icons.Rounded.SystemUpdate,
                     contentDescription = null,
-                    modifier = Modifier.size(17.dp),
+                    modifier = Modifier.size(16.dp),
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
                     text = "Vérifier les mises à jour",
-                    style = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.labelLarge,
                     maxLines = 1,
                     softWrap = false,
                 )
@@ -435,47 +417,36 @@ private fun AboutCard() {
         color = colors.inverseSurface,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Box(modifier = Modifier.fillMaxWidth()) {
-            TilePattern(
-                modifier = Modifier.matchParentSize(),
-                color = colors.inverseOnSurface.copy(alpha = 0.08f),
-                step = 24.dp,
-                tile = 6.dp,
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(22.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            BrandMark(
+                modifier = Modifier.size(34.dp),
+                background = Color(0xFFC8F53C),
+                letter = Color(0xFF101012),
             )
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(22.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    BrandMark(
-                        modifier = Modifier.size(20.dp),
-                        tint = colors.inverseOnSurface,
-                        accent = colors.primary,
-                        secondaryColor = colors.secondary,
-                    )
-                    Spacer(Modifier.width(10.dp))
-                    Text(
-                        text = "WIDJET",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Black,
-                        letterSpacing = 4.sp,
-                        color = colors.inverseOnSurface,
-                    )
-                }
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    text = "VERSION ${BuildConfig.VERSION_NAME}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = colors.inverseOnSurface.copy(alpha = 0.62f),
-                )
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    text = "Votre écran, en mieux.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.inverseOnSurface.copy(alpha = 0.82f),
-                    textAlign = TextAlign.Center,
-                )
-            }
+            Spacer(Modifier.height(12.dp))
+            Text(
+                text = "Widjet",
+                fontFamily = InstrumentSerif,
+                fontSize = 34.sp,
+                lineHeight = 36.sp,
+                color = colors.inverseOnSurface,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "VERSION ${BuildConfig.VERSION_NAME}",
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.inverseOnSurface.copy(alpha = 0.62f),
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "Des widgets faits pour rester.",
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.inverseOnSurface.copy(alpha = 0.82f),
+                textAlign = TextAlign.Center,
+            )
         }
     }
 }

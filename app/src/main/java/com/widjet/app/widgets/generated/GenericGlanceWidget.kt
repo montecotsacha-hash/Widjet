@@ -182,7 +182,7 @@ private fun baseModifier(spec: GeneratedWidgetSpec, c: GenColors, open: Action):
     val tiny = spec.layout.cellsW <= 1
     return GlanceModifier
         .fillMaxSize()
-        .cornerRadius(if (tiny) 20.dp else 26.dp)
+        .cornerRadius(if (tiny) 14.dp else 18.dp)
         .background(c.bg)
         .clickable(open)
         .padding(if (tiny) 8.dp else 12.dp)
@@ -324,7 +324,7 @@ private fun WeatherGenerated(context: Context, spec: GeneratedWidgetSpec, data: 
             Row(
                 modifier = GlanceModifier
                     .fillMaxWidth()
-                    .cornerRadius(12.dp)
+                    .cornerRadius(8.dp)
                     .background(c.soft)
                     .padding(horizontal = 6.dp, vertical = 5.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -388,7 +388,7 @@ private fun AgendaGenerated(context: Context, spec: GeneratedWidgetSpec, data: G
             Column(
                 modifier = GlanceModifier
                     .width(54.dp)
-                    .cornerRadius(16.dp)
+                    .cornerRadius(10.dp)
                     .background(c.accent)
                     .padding(vertical = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -468,7 +468,7 @@ private fun AgendaGenerated(context: Context, spec: GeneratedWidgetSpec, data: G
                                         Box(
                                             modifier = GlanceModifier
                                                 .size(17.dp)
-                                                .cornerRadius(9.dp)
+                                                .cornerRadius(5.dp)
                                                 .background(c.accent),
                                             contentAlignment = Alignment.Center,
                                         ) {
@@ -546,14 +546,24 @@ private fun MusicGenerated(context: Context, spec: GeneratedWidgetSpec, data: Ge
             verticalAlignment = Alignment.CenterVertically,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Image(
-                provider = ImageProvider(R.drawable.ic_widget_music),
-                contentDescription = "Musique",
-                colorFilter = androidx.glance.ColorFilter.tint(c.accent),
-                modifier = GlanceModifier.size(26.dp),
+            MusicPlayButton(
+                iconRes = if (playing) R.drawable.ic_widget_pause else R.drawable.ic_widget_play,
+                label = if (playing) "Mettre en pause" else "Lire",
+                action = "toggle",
+                c = c,
+                size = 32,
+                padding = 8,
             )
             Spacer(GlanceModifier.height(4.dp))
-            GText(if (playing) "EN LECTURE" else "MUSIQUE", c.muted, 7, FontWeight.Bold)
+            GText(
+                now?.title ?: "Aucune lecture",
+                c.fg,
+                8,
+                FontWeight.Bold,
+                maxLines = 1,
+                modifier = GlanceModifier.fillMaxWidth(),
+                align = TextAlign.Center,
+            )
         }
         "music_compact" -> Row(
             modifier = baseModifier(spec, c, open),
@@ -571,7 +581,7 @@ private fun MusicGenerated(context: Context, spec: GeneratedWidgetSpec, data: Ge
                 GText(artist, c.muted, 9, FontWeight.Medium)
             }
             if (playing) {
-                Box(modifier = GlanceModifier.size(6.dp).cornerRadius(3.dp).background(c.accent)) {}
+                Box(modifier = GlanceModifier.size(6.dp).cornerRadius(2.dp).background(c.accent)) {}
             }
         }
         "music_controls" -> Row(
@@ -581,7 +591,7 @@ private fun MusicGenerated(context: Context, spec: GeneratedWidgetSpec, data: Ge
             Box(
                 modifier = GlanceModifier
                     .size(58.dp)
-                    .cornerRadius(16.dp)
+                    .cornerRadius(10.dp)
                     .background(imageProvider = ImageProvider(R.drawable.widget_bg_album)),
                 contentAlignment = Alignment.Center,
             ) {
@@ -591,7 +601,7 @@ private fun MusicGenerated(context: Context, spec: GeneratedWidgetSpec, data: Ge
                         provider = ImageProvider(artwork),
                         contentDescription = "Pochette de $title",
                         contentScale = ContentScale.Crop,
-                        modifier = GlanceModifier.size(58.dp).cornerRadius(16.dp),
+                        modifier = GlanceModifier.size(58.dp).cornerRadius(10.dp),
                     )
                 } else {
                     Image(
@@ -643,7 +653,7 @@ private fun MusicGenerated(context: Context, spec: GeneratedWidgetSpec, data: Ge
             Box(
                 modifier = GlanceModifier
                     .size(34.dp)
-                    .cornerRadius(10.dp)
+                    .cornerRadius(6.dp)
                     .background(c.soft),
                 contentAlignment = Alignment.Center,
             ) {
@@ -723,7 +733,7 @@ private fun GenStatBar(label: String, value: String, fraction: Float, c: GenColo
         Spacer(GlanceModifier.height(2.dp))
         LinearProgressIndicator(
             progress = fraction.coerceIn(0.04f, 0.96f),
-            modifier = GlanceModifier.fillMaxWidth().height(5.dp).cornerRadius(2.5.dp),
+            modifier = GlanceModifier.fillMaxWidth().height(5.dp).cornerRadius(2.dp),
             color = c.accent,
             backgroundColor = c.muted,
         )
@@ -739,7 +749,7 @@ private fun GenGauge(label: String, value: String, fraction: Float, c: GenColors
         Spacer(GlanceModifier.height(4.dp))
         LinearProgressIndicator(
             progress = fraction.coerceIn(0.04f, 0.96f),
-            modifier = GlanceModifier.fillMaxWidth().height(6.dp).cornerRadius(3.dp),
+            modifier = GlanceModifier.fillMaxWidth().height(6.dp).cornerRadius(2.dp),
             color = c.accent,
             backgroundColor = c.muted,
         )
@@ -760,6 +770,14 @@ private fun EssentialsGenerated(context: Context, spec: GeneratedWidgetSpec, dat
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             GText("${battery.level}%", c.fg, 22, FontWeight.Bold)
+            Spacer(GlanceModifier.height(4.dp))
+            LinearProgressIndicator(
+                progress = (battery.level / 100f).coerceIn(0.04f, 0.96f),
+                modifier = GlanceModifier.width(36.dp).height(4.dp).cornerRadius(2.dp),
+                color = c.accent,
+                backgroundColor = c.muted,
+            )
+            Spacer(GlanceModifier.height(4.dp))
             GText("BATTERIE", c.muted, 7, FontWeight.Bold)
         }
         "essentials_charge" -> Column(
@@ -776,7 +794,7 @@ private fun EssentialsGenerated(context: Context, spec: GeneratedWidgetSpec, dat
             Spacer(GlanceModifier.height(6.dp))
             LinearProgressIndicator(
                 progress = (battery.level / 100f).coerceIn(0.04f, 0.96f),
-                modifier = GlanceModifier.fillMaxWidth().height(8.dp).cornerRadius(4.dp),
+                modifier = GlanceModifier.fillMaxWidth().height(8.dp).cornerRadius(2.dp),
                 color = c.accent,
                 backgroundColor = c.muted,
             )
@@ -822,7 +840,7 @@ private fun EssentialsGenerated(context: Context, spec: GeneratedWidgetSpec, dat
                     Box(
                         modifier = GlanceModifier
                             .size(32.dp)
-                            .cornerRadius(10.dp)
+                            .cornerRadius(6.dp)
                             .background(c.soft),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -886,6 +904,14 @@ private fun PersonalGenerated(context: Context, spec: GeneratedWidgetSpec, data:
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             GText("$count/$goal", c.fg, 20, FontWeight.Bold)
+            Spacer(GlanceModifier.height(4.dp))
+            LinearProgressIndicator(
+                progress = (count.toFloat() / goal.toFloat()).coerceIn(0.04f, 0.96f),
+                modifier = GlanceModifier.width(36.dp).height(4.dp).cornerRadius(2.dp),
+                color = c.accent,
+                backgroundColor = c.muted,
+            )
+            Spacer(GlanceModifier.height(4.dp))
             GText("VERRES", c.muted, 7, FontWeight.Bold)
         }
         "personal_hydration" -> Column(
@@ -902,7 +928,7 @@ private fun PersonalGenerated(context: Context, spec: GeneratedWidgetSpec, data:
             Spacer(GlanceModifier.height(6.dp))
             LinearProgressIndicator(
                 progress = (count.toFloat() / goal.toFloat()).coerceIn(0.04f, 0.96f),
-                modifier = GlanceModifier.fillMaxWidth().height(8.dp).cornerRadius(4.dp),
+                modifier = GlanceModifier.fillMaxWidth().height(8.dp).cornerRadius(2.dp),
                 color = c.accent,
                 backgroundColor = c.muted,
             )
@@ -933,7 +959,7 @@ private fun PersonalGenerated(context: Context, spec: GeneratedWidgetSpec, data:
             Box(
                 modifier = GlanceModifier
                     .size(44.dp)
-                    .cornerRadius(14.dp)
+                    .cornerRadius(8.dp)
                     .background(c.accent),
                 contentAlignment = Alignment.Center,
             ) {

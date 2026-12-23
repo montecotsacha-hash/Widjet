@@ -1,29 +1,20 @@
 package com.widjet.app.ui.components
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -31,76 +22,99 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.util.Locale
-import kotlin.math.min
+import com.widjet.app.ui.theme.Barlow
+import com.widjet.app.ui.theme.WidjetCobalt
 
 data class NavItem(val label: String, val icon: ImageVector)
 
 /**
- * Marque Widjet : quatre tuiles posées en carré, dont une mandarine et une menthe.
- * Le coin bas-gauche de la marque rappelle la tuile signature des cartes.
+ * Marque Widjet : un carré cobalt et un W géométrique tracé au trait, comme une lettre de presse.
  */
 @Composable
 fun BrandMark(
     modifier: Modifier = Modifier,
-    tint: Color = MaterialTheme.colorScheme.onSurface,
-    accent: Color = MaterialTheme.colorScheme.primary,
-    secondaryColor: Color = MaterialTheme.colorScheme.secondary,
+    background: Color = WidjetCobalt,
+    letter: Color = Color.White,
 ) {
     Canvas(modifier) {
-        val tile = size.minDimension * 0.44f
-        val gap = size.minDimension * 0.12f
-        val radius = CornerRadius(tile * 0.28f, tile * 0.28f)
-        val second = tile + gap
-        // Tuile haute-gauche : encre
-        drawRoundRect(tint, Offset(0f, 0f), Size(tile, tile), radius)
-        // Tuile haute-droite : mandarine
-        drawRoundRect(accent, Offset(second, 0f), Size(tile, tile), radius)
-        // Tuile basse-gauche : menthe
-        drawRoundRect(secondaryColor, Offset(0f, second), Size(tile, tile), radius)
-        // Tuile basse-droite : encre atténuée
-        drawRoundRect(tint.copy(alpha = 0.38f), Offset(second, second), Size(tile, tile), radius)
-    }
-}
-
-/** Trame de tuiles : petits carrés arrondis en quinconce, motif de fond Widjet. */
-@Composable
-fun TilePattern(
-    modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.055f),
-    step: Dp = 22.dp,
-    tile: Dp = 5.dp,
-) {
-    Canvas(modifier) {
-        val spacing = step.toPx()
-        val side = tile.toPx()
-        val radius = CornerRadius(side * 0.32f, side * 0.32f)
-        var row = 0
-        var y = spacing * 0.25f
-        while (y < size.height) {
-            var x = if (row % 2 == 0) spacing * 0.25f else spacing * 0.75f
-            while (x < size.width) {
-                drawRoundRect(color, Offset(x, y), Size(side, side), radius)
-                x += spacing
-            }
-            y += spacing
-            row++
+        drawRect(color = background)
+        val w = size.width
+        val h = size.height
+        val path = Path().apply {
+            moveTo(w * 0.20f, h * 0.34f)
+            lineTo(w * 0.33f, h * 0.68f)
+            lineTo(w * 0.50f, h * 0.44f)
+            lineTo(w * 0.67f, h * 0.68f)
+            lineTo(w * 0.80f, h * 0.34f)
         }
+        drawPath(
+            path = path,
+            color = letter,
+            style = Stroke(
+                width = w * 0.105f,
+                cap = StrokeCap.Square,
+                join = StrokeJoin.Miter,
+            ),
+        )
     }
 }
 
-/** En-tête d'onglet : petit index, titre lourd, sous-titre. */
+/** Signature Widjet : la marque suivie du nom, en grotesque serré. */
+@Composable
+fun Wordmark(
+    modifier: Modifier = Modifier,
+    color: Color = MaterialTheme.colorScheme.onSurface,
+    markSize: Int = 22,
+    fontSize: Int = 21,
+) {
+    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
+        BrandMark(modifier = Modifier.size(markSize.dp))
+        Spacer(Modifier.width(9.dp))
+        Text(
+            text = "Widjet",
+            fontFamily = Barlow,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = fontSize.sp,
+            letterSpacing = (-0.4).sp,
+            color = color,
+        )
+    }
+}
+
+@Composable
+fun Hairline(
+    modifier: Modifier = Modifier,
+    color: Color = MaterialTheme.colorScheme.outlineVariant,
+) {
+    Box(modifier = modifier.fillMaxWidth().height(1.dp).background(color))
+}
+
+@Composable
+fun Eyebrow(
+    text: String,
+    modifier: Modifier = Modifier,
+    color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+) {
+    Text(
+        text = text.uppercase(Locale.FRENCH),
+        style = MaterialTheme.typography.labelSmall,
+        color = color,
+        modifier = modifier,
+        maxLines = 1,
+    )
+}
+
+/** En-tête d'onglet : repère mono, grand titre serif, sous-titre. */
 @Composable
 fun TabTitle(
     eyebrow: String,
@@ -111,32 +125,24 @@ fun TabTitle(
     val colors = MaterialTheme.colorScheme
     Column(modifier = modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            BrandMark(
-                modifier = Modifier.size(14.dp),
-                tint = colors.onSurface,
-                accent = colors.primary,
-                secondaryColor = colors.secondary,
+            Box(
+                modifier = Modifier
+                    .size(5.dp)
+                    .background(colors.primary),
             )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = eyebrow.uppercase(Locale.FRENCH),
-                style = MaterialTheme.typography.labelSmall,
-                color = colors.onSurfaceVariant,
-            )
+            Spacer(Modifier.width(7.dp))
+            Eyebrow(eyebrow)
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(12.dp))
         Text(
-            text = title.uppercase(Locale.FRENCH),
-            fontSize = 34.sp,
-            lineHeight = 36.sp,
-            fontWeight = FontWeight.Black,
-            letterSpacing = (-0.9).sp,
+            text = title,
+            style = MaterialTheme.typography.displayMedium,
             color = colors.onSurface,
             maxLines = 1,
             softWrap = false,
         )
         if (subtitle != null) {
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(6.dp))
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodyMedium,
@@ -146,7 +152,7 @@ fun TabTitle(
     }
 }
 
-/** Barre de navigation flottante : deux onglets, un indicateur qui glisse avec un ressort. */
+/** Barre de navigation posée au bas de l'écran : deux onglets numérotés, filet supérieur, trait cobalt actif. */
 @Composable
 fun WidjetNavBar(
     items: List<NavItem>,
@@ -156,91 +162,52 @@ fun WidjetNavBar(
 ) {
     val colors = MaterialTheme.colorScheme
     Surface(
-        modifier = modifier
-            .navigationBarsPadding()
-            .padding(horizontal = 22.dp)
-            .padding(bottom = 12.dp)
-            .fillMaxWidth(),
-        shape = RoundedCornerShape(34.dp),
-        color = colors.surfaceContainerHigh,
-        shadowElevation = 16.dp,
-        border = BorderStroke(1.dp, colors.outlineVariant),
+        modifier = modifier.fillMaxWidth(),
+        color = colors.background,
     ) {
-        BoxWithConstraints(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(6.dp),
-        ) {
-            val count = items.size.coerceAtLeast(1)
-            val itemWidth = maxWidth / count
-            val indicatorX by animateDpAsState(
-                targetValue = itemWidth * selectedIndex,
-                animationSpec = spring(dampingRatio = 0.72f, stiffness = 420f),
-                label = "navIndicator",
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(54.dp),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .offset(x = indicatorX)
-                        .width(itemWidth)
-                        .height(54.dp)
-                        .clip(RoundedCornerShape(29.dp))
-                        .background(colors.primary),
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    items.forEachIndexed { index, item ->
-                        val selected = index == selectedIndex
-                        val contentColor by animateColorAsState(
-                            targetValue = if (selected) colors.onPrimary else colors.onSurfaceVariant,
-                            animationSpec = tween(220),
-                            label = "navContent",
-                        )
-                        val iconScale by animateFloatAsState(
-                            targetValue = if (selected) 1f else 0.88f,
-                            animationSpec = spring(dampingRatio = 0.6f, stiffness = 500f),
-                            label = "navScale",
-                        )
-                        Row(
-                            modifier = Modifier
-                                .width(itemWidth)
-                                .height(54.dp)
-                                .clip(RoundedCornerShape(29.dp))
-                                .clickable { onSelect(index) }
-                                .padding(horizontal = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center,
-                        ) {
-                            Icon(
-                                imageVector = item.icon,
-                                contentDescription = item.label,
-                                tint = contentColor,
-                                modifier = Modifier
-                                    .size(18.dp)
-                                    .graphicsLayer {
-                                        scaleX = iconScale
-                                        scaleY = iconScale
-                                    },
-                            )
-                            Spacer(Modifier.width(6.dp))
+        Column(modifier = Modifier.fillMaxWidth().navigationBarsPadding()) {
+            Hairline()
+            Row(modifier = Modifier.fillMaxWidth().height(62.dp)) {
+                items.forEachIndexed { index, item ->
+                    val selected = index == selectedIndex
+                    val contentColor by animateColorAsState(
+                        targetValue = if (selected) colors.primary else colors.onSurfaceVariant,
+                        animationSpec = tween(180),
+                        label = "navContent",
+                    )
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(62.dp)
+                            .clickable { onSelect(index) }
+                            .padding(horizontal = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = item.label.uppercase(Locale.FRENCH),
-                                style = MaterialTheme.typography.labelMedium.copy(
-                                    fontSize = 10.sp,
-                                    letterSpacing = 0.7.sp,
-                                    fontWeight = FontWeight.ExtraBold,
+                                text = "0${index + 1}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = contentColor.copy(alpha = 0.72f),
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = item.label,
+                                style = MaterialTheme.typography.labelLarge.copy(
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                                    letterSpacing = 0.sp,
                                 ),
                                 color = contentColor,
                                 maxLines = 1,
-                                softWrap = false,
                             )
                         }
+                        Spacer(Modifier.height(6.dp))
+                        Box(
+                            modifier = Modifier
+                                .width(24.dp)
+                                .height(2.dp)
+                                .background(if (selected) colors.primary else Color.Transparent),
+                        )
                     }
                 }
             }

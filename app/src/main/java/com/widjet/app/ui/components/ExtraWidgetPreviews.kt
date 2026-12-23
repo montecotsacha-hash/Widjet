@@ -74,7 +74,7 @@ private fun ExtraSurface(
     content: @Composable () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(28.dp)
+    val shape = RoundedCornerShape(10.dp)
     if (onClick != null) {
         Surface(
             onClick = onClick,
@@ -101,7 +101,7 @@ private fun MiniBar(fraction: Float, modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .height(8.dp)
-            .clip(RoundedCornerShape(50)),
+            .clip(RoundedCornerShape(2.dp)),
         color = colors.primary,
         trackColor = colors.surfaceVariant,
     )
@@ -251,7 +251,7 @@ fun HydrationWidgetPreview(
                         modifier = Modifier
                             .weight(1f)
                             .height(10.dp)
-                            .clip(RoundedCornerShape(5.dp))
+                            .clip(RoundedCornerShape(2.dp))
                             .background(if (index < count) colors.primary else colors.surfaceVariant),
                     )
                 }
@@ -319,11 +319,11 @@ fun QuoteWidgetPreview(
     val colors = MaterialTheme.colorScheme
     val quote = remember(config.index) { QuoteCatalog.at(config.index) }
     Surface(
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(10.dp),
         color = colors.primaryContainer,
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(28.dp))
+            .clip(RoundedCornerShape(10.dp))
             .then(if (onNext != null) Modifier.clickable(onClick = onNext) else Modifier),
     ) {
         Column(Modifier.padding(14.dp)) {
@@ -337,7 +337,7 @@ fun QuoteWidgetPreview(
                     modifier = Modifier.weight(1f),
                 )
                 Surface(
-                    shape = RoundedCornerShape(50),
+                    shape = RoundedCornerShape(2.dp),
                     color = colors.onPrimaryContainer.copy(alpha = 0.12f),
                 ) {
                     Text(
@@ -379,7 +379,7 @@ fun NoteWidgetPreview(
 ) {
     val colors = MaterialTheme.colorScheme
     Surface(
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(10.dp),
         color = colors.primaryContainer,
         modifier = modifier.fillMaxWidth(),
     ) {
@@ -441,7 +441,7 @@ fun PhotoWidgetPreview(
                         if (bitmap == null) {
                             Brush.linearGradient(listOf(colors.surfaceVariant, colors.surfaceVariant))
                         } else {
-                            Brush.linearGradient(listOf(Color(0xFFFF6B35), Color(0xFF1D1B3A)))
+                            Brush.linearGradient(listOf(Color(0xFF2B3BFF), Color(0xFF101012)))
                         }
                     ),
                 contentAlignment = Alignment.Center,
@@ -639,11 +639,11 @@ fun DiceWidgetPreview(
 ) {
     val colors = MaterialTheme.colorScheme
     Surface(
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(10.dp),
         color = colors.primaryContainer,
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(28.dp))
+            .clip(RoundedCornerShape(10.dp))
             .then(if (onRoll != null) Modifier.clickable(onClick = onRoll) else Modifier),
     ) {
         BoxWithConstraints {
@@ -660,7 +660,7 @@ fun DiceWidgetPreview(
                 )
                 if (!compact) {
                 Surface(
-                    shape = RoundedCornerShape(50),
+                    shape = RoundedCornerShape(2.dp),
                     color = colors.surfaceVariant,
                 ) {
                     Text(

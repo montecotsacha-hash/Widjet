@@ -32,8 +32,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import com.widjet.app.core.model.UserSettings
@@ -167,27 +165,11 @@ private fun MainTabs(
             }
         }
 
-        // Voile discret sous la barre flottante pour garder le contenu lisible.
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .height(112.dp)
-                .background(
-                    Brush.verticalGradient(
-                        colorStops = arrayOf(
-                            0f to Color.Transparent,
-                            1f to MaterialTheme.colorScheme.background.copy(alpha = 0.86f),
-                        )
-                    )
-                ),
-        )
-
         AnimatedVisibility(
             visible = navShown,
             modifier = Modifier.align(Alignment.BottomCenter),
-            enter = slideInVertically(tween(420)) { it } + fadeIn(tween(300)),
-            exit = slideOutVertically(tween(250)) { it } + fadeOut(tween(200)),
+            enter = slideInVertically(tween(360)) { it } + fadeIn(tween(260)),
+            exit = slideOutVertically(tween(220)) { it } + fadeOut(tween(180)),
         ) {
             WidjetNavBar(
                 items = tabs.map { it.item },
