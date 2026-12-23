@@ -33,8 +33,8 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 - 🧩 **335 vrais widgets** : **60 horloges** (analogiques, numériques, réveils, montres, horloges mondiales) en RemoteViews avec TextClock et cadrans dessinés, et **275 widgets Glance** avec une mise en page propre à chacun (icônes d'applis, jauges, compteurs, listes, grilles, calculatrices, jeux, notes, photos, réglages, météo…).
 - 🎨 **20 styles de widgets indépendants** : Indigo, Corail, Menthe, Ambre, Rose, Ciel, Lilas, Ardoise, Citron, Nuit, Nacre, Océan, Prune, Sauge, Brique, Verre, Graphite, Crème, Aube et Émeraude — chaque widget porte son propre style, sa police, ses formes et ses couleurs, sans suivre le thème de l'application.
 - 🖼️ **335 aperçus uniques** : chaque widget a sa miniature WebP et sa fiche fournisseur dans le sélecteur Android.
-- 👆 **Épinglage direct** : touchez « Épingler » sur un widget pour l'ajouter à votre écran d'accueil via la confirmation Android. Les widgets configurables (App, Calendrier, Musique, Notes, Photo, Google, Météo) ont aussi leur bouton « Configurer ».
-- 🔄 **Mises à jour automatiques conservées** : l'application installée reçoit Kadrel v2.0.0 sans quitter l'app, avec la même signature.
+- 👆 **Épinglage direct** : touchez « Épingler » sur un widget pour l'ajouter à votre écran d'accueil via la confirmation Android. Les widgets configurables (App, App personnalisée, Calendrier, Musique, Notes, Photo, Google, Météo) ont aussi leur bouton « Configurer ».
+- 🔄 **Mises à jour automatiques conservées** : l'application installée reçoit Kadrel v2.0.0 directement depuis l'application, avec la même signature ; à la réouverture, Kadrel confirme « Mise à jour installée ».
 
 ## 📸 Aperçu de l'application
 
@@ -124,7 +124,7 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 - 🔎 **Détection** : au démarrage et au retour dans l'application, Kadrel lit la dernière release GitHub et compare les versions.
 - 🪟 **Proposition** : si une version plus récente existe, une fenêtre Material You affiche les nouveautés avec « Mettre à jour » ou « Plus tard ».
 - ⬇️ **Téléchargement** : l'APK se télécharge dans l'application avec une barre de progression.
-- 📲 **Installation** : Android affiche sa confirmation par-dessus Kadrel, puis la mise à jour s'installe sans quitter l'application.
+- 📲 **Installation** : Android affiche sa confirmation par-dessus Kadrel, puis installe la mise à jour ; Kadrel se rouvre avec le message « Mise à jour installée ».
 - 🛡️ **Sécurité** : l'APK doit être signé par la même clé que l'application installée.
 
 ## 🔐 Autorisations

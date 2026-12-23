@@ -142,6 +142,7 @@ import com.widjet.app.ui.components.ShortcutSlotIcon
 import com.widjet.app.ui.components.ShortcutsWidgetPreview
 import com.widjet.app.ui.components.SystemWidgetPreview
 import com.widjet.app.ui.components.WeatherWidgetPreview
+import com.widjet.app.ui.i18n.LocalStrings
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import java.io.File
@@ -156,6 +157,7 @@ fun WidgetConfigScreen(
 ) {
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
+    val strings = LocalStrings.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
@@ -197,7 +199,7 @@ fun WidgetConfigScreen(
                 title = {
                     Column {
                         Text(
-                            text = "CONFIGURATION KADREL",
+                            text = strings.cfgConfiguring,
                             style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.1.sp),
                             color = colors.primary,
                         )
@@ -210,7 +212,7 @@ fun WidgetConfigScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = viewModel::goBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Retour", tint = colors.onSurface)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = strings.back, tint = colors.onSurface)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -232,9 +234,9 @@ fun WidgetConfigScreen(
                                         .requestPinAppWidget(provider, null, null)
                                 }.getOrDefault(false)
                                 val message = if (requested) {
-                                    "Confirmez l'ajout de « ${type.shortTitle} » sur votre écran d'accueil."
+                                    strings.cfgPinConfirm(type.shortTitle)
                                 } else {
-                                    "Votre lanceur ne propose pas l'ajout direct. Ajoutez « ${type.title} » depuis le sélecteur de widgets."
+                                    strings.cfgPinFallback(type.title)
                                 }
                                 scope.launch { snackbarHostState.showSnackbar(message) }
                             },
@@ -245,7 +247,7 @@ fun WidgetConfigScreen(
                             Icon(Icons.Rounded.Widgets, contentDescription = null, modifier = Modifier.size(20.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(
-                                text = "Ajouter à l'écran d'accueil",
+                                text = strings.cfgAddToHome,
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             )
                         }
@@ -263,7 +265,7 @@ fun WidgetConfigScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
-                text = "Aperçu en direct",
+                text = strings.cfgLivePreview,
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
@@ -345,6 +347,7 @@ private fun WeatherConfigSection(
     cityResults: List<com.widjet.app.core.model.City>,
     searchingCities: Boolean,
 ) {
+    val strings = LocalStrings.current
     val colors = MaterialTheme.colorScheme
     val focusManager = LocalFocusManager.current
     var query by rememberSaveable { mutableStateOf("") }
@@ -367,8 +370,8 @@ private fun WeatherConfigSection(
     }
 
     SurfaceCard(
-        title = "Ville",
-        subtitle = "Choisissez une ville populaire ou recherchez n'importe quelle ville du monde.",
+        title = strings.cfgCity,
+        subtitle = strings.cfgCityDesc,
     ) {
         OutlinedTextField(
             value = query,
@@ -377,7 +380,7 @@ private fun WeatherConfigSection(
                 if (query.trim().length >= 2) viewModel.searchCities(query) else viewModel.clearCitySearch()
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Rechercher une ville") },
+            placeholder = { Text(strings.cfgSearchCity) },
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
             trailingIcon = {
                 when {
@@ -386,7 +389,7 @@ private fun WeatherConfigSection(
                         query = ""
                         viewModel.clearCitySearch()
                     }) {
-                        Icon(Icons.Rounded.Close, contentDescription = "Effacer la recherche")
+                        Icon(Icons.Rounded.Close, contentDescription = strings.cfgClearSearch)
                     }
                 }
             },
@@ -442,7 +445,7 @@ private fun WeatherConfigSection(
                             if (settings.weather.city.id == city.id) {
                                 Icon(
                                     imageVector = Icons.Rounded.Check,
-                                    contentDescription = "Ville sélectionnée",
+                                    contentDescription = strings.cfgCitySelected,
                                     tint = colors.primary,
                                     modifier = Modifier.size(18.dp),
                                 )
@@ -491,8 +494,8 @@ private fun WeatherConfigSection(
     }
 
     SurfaceCard(
-        title = "Unité de température",
-        subtitle = "La conversion est instantanée dans l'aperçu et le widget.",
+        title = strings.cfgTempUnit,
+        subtitle = strings.cfgTempUnitDesc,
     ) {
         Row(
             modifier = Modifier
@@ -524,7 +527,7 @@ private fun WeatherConfigSection(
     if (isSample) {
         InfoNote(
             icon = Icons.Rounded.Info,
-            text = "Les données réelles s'affichent dès que la météo Open-Meteo est jointe. En attendant, l'aperçu utilise des valeurs de démonstration.",
+            text = strings.cfgSampleWeather,
         )
     }
 }
@@ -542,6 +545,7 @@ private fun CalendarConfigSection(
 ) {
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
+    val strings = LocalStrings.current
     val config = settings.calendar
     var title by rememberSaveable(config.title) { mutableStateOf(config.title) }
     var days by rememberSaveable(config.daysAhead) { mutableFloatStateOf(config.daysAhead.toFloat()) }
@@ -556,7 +560,7 @@ private fun CalendarConfigSection(
     PreviewFrame {
         CalendarWidgetPreview(
             events = shownEvents,
-            title = title.ifBlank { "Mon agenda" },
+            title = title.ifBlank { strings.cfgAgendaDefault },
             isSample = !useReal,
         )
     }
@@ -564,16 +568,16 @@ private fun CalendarConfigSection(
     AccessCard(
         granted = hasPermission,
         icon = Icons.Rounded.CalendarMonth,
-        grantedTitle = "Calendrier connecté",
-        grantedText = "Le widget affiche vos vrais événements. Vous pouvez modifier cette autorisation dans les réglages Android.",
-        missingTitle = "Affichez vos vrais rendez-vous",
-        missingText = "Autorisez l'accès au calendrier. Sans autorisation, l'aperçu utilise des événements d'exemple et le widget affiche « Journée libre ».",
-        actionLabel = "Autoriser le calendrier",
+        grantedTitle = strings.cfgCalConnected,
+        grantedText = strings.cfgCalConnectedText,
+        missingTitle = strings.cfgCalMissingTitle,
+        missingText = strings.cfgCalMissingText,
+        actionLabel = strings.cfgCalAllow,
         onAction = { permissionLauncher.launch(Manifest.permission.READ_CALENDAR) },
         onOpenSettings = { openAppSettings(context) },
     )
 
-    SurfaceCard(title = "Titre du widget", subtitle = "Affiché en tête de l'agenda.") {
+    SurfaceCard(title = strings.cfgWidgetTitle, subtitle = strings.cfgCalTitleDesc) {
         OutlinedTextField(
             value = title,
             onValueChange = { value ->
@@ -582,26 +586,26 @@ private fun CalendarConfigSection(
                 viewModel.setCalendarTitle(limited)
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Mon agenda") },
+            placeholder = { Text(strings.cfgAgendaDefault) },
             singleLine = true,
             shape = RoundedCornerShape(18.dp),
         )
     }
 
     SurfaceCard(
-        title = "Fenêtre de l'agenda",
-        subtitle = "Nombre de jours pris en compte pour les prochains événements.",
+        title = strings.cfgCalWindow,
+        subtitle = strings.cfgCalWindowDesc,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "Jours à venir",
+                text = strings.cfgDaysAhead,
                 style = MaterialTheme.typography.titleSmall,
                 color = colors.onSurface,
                 modifier = Modifier.weight(1f),
             )
             Surface(shape = RoundedCornerShape(4.dp), color = colors.primaryContainer) {
                 Text(
-                    text = "${days.roundToInt()} jour${if (days.roundToInt() > 1) "s" else ""}",
+                    text = strings.cfgDays(days.roundToInt()),
                     style = MaterialTheme.typography.labelLarge,
                     color = colors.onPrimaryContainer,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -616,14 +620,14 @@ private fun CalendarConfigSection(
             steps = 12,
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("1 jour", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-            Text("14 jours", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            Text(strings.cfgOneDay, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            Text(strings.cfg14Days, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         }
     }
 
     SwitchRow(
-        title = "Événements toute la journée",
-        subtitle = "Les afficher dans l'aperçu et dans le widget.",
+        title = strings.cfgAllDay,
+        subtitle = strings.cfgAllDayDesc,
         checked = config.showAllDay,
         onCheckedChange = viewModel::setCalendarShowAllDay,
     )
@@ -641,6 +645,7 @@ private fun MusicConfigSection(
     hasAccess: Boolean,
 ) {
     val context = LocalContext.current
+    val strings = LocalStrings.current
     val config = settings.music
     var title by rememberSaveable(config.title) { mutableStateOf(config.title) }
     val displayed = nowPlaying ?: DemoNowPlaying
@@ -650,7 +655,7 @@ private fun MusicConfigSection(
         MusicWidgetPreview(
             nowPlaying = displayed,
             showAlbumArt = config.showAlbumArt,
-            title = title.ifBlank { "À l'écoute" },
+            title = title.ifBlank { strings.cfgMusicDefault },
             isSample = isSample,
             onAction = viewModel::mediaAction,
         )
@@ -659,16 +664,16 @@ private fun MusicConfigSection(
     AccessCard(
         granted = hasAccess,
         icon = Icons.Rounded.Notifications,
-        grantedTitle = "Contrôle des médias actif",
-        grantedText = "Le widget peut lire et piloter votre lecteur de musique actif.",
-        missingTitle = "Pilotez votre musique depuis le widget",
-        missingText = "Activez l'accès aux notifications pour Widjet. Il sert uniquement à détecter le lecteur actif et à lui envoyer lecture, pause, suivant et précédent.",
-        actionLabel = "Activer l'accès",
+        grantedTitle = strings.cfgMediaActive,
+        grantedText = strings.cfgMediaActiveText,
+        missingTitle = strings.cfgMediaMissingTitle,
+        missingText = strings.cfgMediaMissingText,
+        actionLabel = strings.cfgMediaAllow,
         onAction = { openNotificationAccessSettings(context) },
         onOpenSettings = { openAppSettings(context) },
     )
 
-    SurfaceCard(title = "Titre du widget", subtitle = "Petite étiquette affichée au-dessus du morceau.") {
+    SurfaceCard(title = strings.cfgWidgetTitle, subtitle = strings.cfgMusicTitleDesc) {
         OutlinedTextField(
             value = title,
             onValueChange = { value ->
@@ -677,22 +682,22 @@ private fun MusicConfigSection(
                 viewModel.setMusicTitle(limited)
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("À l'écoute") },
+            placeholder = { Text(strings.cfgMusicDefault) },
             singleLine = true,
             shape = RoundedCornerShape(18.dp),
         )
     }
 
     SwitchRow(
-        title = "Afficher la pochette",
-        subtitle = "L'illustration du morceau en cours, avec des coins très arrondis.",
+        title = strings.cfgShowArt,
+        subtitle = strings.cfgShowArtDesc,
         checked = config.showAlbumArt,
         onCheckedChange = viewModel::setMusicShowAlbumArt,
     )
 
     InfoNote(
         icon = Icons.Rounded.Info,
-        text = "Sans lecteur actif, l'aperçu affiche une démo. Le widget réel indique « Aucune lecture » et ouvre Widjet au toucher. La pochette provient du lecteur en cours.",
+        text = strings.cfgMusicNote,
     )
 }
 
@@ -709,19 +714,20 @@ private fun ShortcutsConfigSection(
 ) {
     val config = settings.shortcuts
     val colors = MaterialTheme.colorScheme
+    val strings = LocalStrings.current
     var title by rememberSaveable(config.title) { mutableStateOf(config.title) }
     var pickerIndex by remember { mutableStateOf<Int?>(null) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     PreviewFrame {
         ShortcutsWidgetPreview(
-            config = config.copy(title = title.ifBlank { "Accès rapides" }),
+            config = config.copy(title = title.ifBlank { strings.cfgShortcutsDefault }),
             apps = apps,
             onSlotClick = { index -> pickerIndex = index },
         )
     }
 
-    SurfaceCard(title = "Titre du widget", subtitle = "Affiché en haut du bloc de raccourcis.") {
+    SurfaceCard(title = strings.cfgWidgetTitle, subtitle = strings.cfgShortcutsTitleDesc) {
         OutlinedTextField(
             value = title,
             onValueChange = { value ->
@@ -730,15 +736,15 @@ private fun ShortcutsConfigSection(
                 viewModel.setShortcutsTitle(limited)
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Accès rapides") },
+            placeholder = { Text(strings.cfgShortcutsDefault) },
             singleLine = true,
             shape = RoundedCornerShape(18.dp),
         )
     }
 
     SurfaceCard(
-        title = "Vos raccourcis",
-        subtitle = "Touchez une tuile pour choisir une action rapide ou une application installée sur votre téléphone.",
+        title = strings.cfgYourShortcuts,
+        subtitle = strings.cfgYourShortcutsDesc,
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             listOf(listOf(0, 1), listOf(2, 3)).forEach { row ->
@@ -763,7 +769,7 @@ private fun ShortcutsConfigSection(
 
     InfoNote(
         icon = Icons.Rounded.Info,
-        text = "Chaque tuile ouvre l'action ou l'application choisie. Si une application est désinstallée, le raccourci ouvre Widjet à la place.",
+        text = strings.cfgShortcutsNote,
     )
 
     if (pickerIndex != null) {
@@ -808,6 +814,7 @@ private fun ShortcutEditTile(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
+    val strings = LocalStrings.current
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(22.dp),
@@ -829,14 +836,14 @@ private fun ShortcutEditTile(
                 Spacer(Modifier.weight(1f))
                 Icon(
                     imageVector = Icons.Rounded.Edit,
-                    contentDescription = "Modifier le raccourci ${index + 1}",
+                    contentDescription = strings.cfgEditShortcut(index + 1),
                     tint = colors.onSurfaceVariant,
                     modifier = Modifier.size(18.dp),
                 )
             }
             Spacer(Modifier.height(10.dp))
             Text(
-                text = "RACCOURCI ${index + 1}",
+                text = strings.cfgShortcut(index + 1),
                 style = MaterialTheme.typography.labelSmall,
                 color = colors.onSurfaceVariant,
             )
@@ -860,6 +867,7 @@ private fun ShortcutPickerSheet(
     onApp: (InstalledApp) -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
+    val strings = LocalStrings.current
     LazyColumn(
         modifier = Modifier.fillMaxWidth().navigationBarsPadding(),
         contentPadding = PaddingValues(bottom = 24.dp),
@@ -872,19 +880,19 @@ private fun ShortcutPickerSheet(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Choisir un raccourci",
+                    text = strings.cfgPickShortcut,
                     style = MaterialTheme.typography.titleLarge,
                     color = colors.onSurface,
                     modifier = Modifier.weight(1f),
                 )
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Rounded.Close, contentDescription = "Fermer", tint = colors.onSurface)
+                    Icon(Icons.Rounded.Close, contentDescription = strings.close, tint = colors.onSurface)
                 }
             }
         }
         item {
             Text(
-                text = "ACTIONS RAPIDES",
+                text = strings.cfgQuickActions,
                 style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.sp),
                 color = colors.primary,
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 6.dp),
@@ -893,7 +901,7 @@ private fun ShortcutPickerSheet(
         items(QuickAction.all) { action ->
             PickerRow(
                 label = action.defaultLabel,
-                subtitle = "Action intégrée",
+                subtitle = strings.cfgBuiltInAction,
                 icon = {
                     Icon(
                         painter = painterResource(action.iconRes),
@@ -907,7 +915,7 @@ private fun ShortcutPickerSheet(
         }
         item {
             Text(
-                text = "APPLICATIONS INSTALLÉES",
+                text = strings.cfgInstalledApps,
                 style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.sp),
                 color = colors.primary,
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 6.dp),
@@ -922,7 +930,7 @@ private fun ShortcutPickerSheet(
                     CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                     Spacer(Modifier.width(10.dp))
                     Text(
-                        text = "Chargement des applications…",
+                        text = strings.cfgLoadingApps,
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.onSurfaceVariant,
                     )
@@ -1013,29 +1021,32 @@ private fun PickerRow(
 
 @Composable
 private fun BatteryConfigSection(system: SystemSnapshot) {
+    val strings = LocalStrings.current
     PreviewFrame {
         BatteryWidgetPreview(battery = system.battery)
     }
     InfoNote(
         icon = Icons.Rounded.Info,
-        text = "Le niveau de la batterie se met à jour à l'ouverture de l'application et à chaque actualisation du widget. Touchez le widget pour ouvrir Widjet.",
+        text = strings.cfgBatteryInfo,
     )
 }
 
 @Composable
 private fun SystemConfigSection(system: SystemSnapshot) {
+    val strings = LocalStrings.current
     PreviewFrame {
         SystemWidgetPreview(snapshot = system)
     }
     InfoNote(
         icon = Icons.Rounded.Info,
-        text = "Batterie, stockage et mémoire sont lus directement sur votre téléphone. Aucune autorisation n'est nécessaire.",
+        text = strings.cfgSystemInfo,
     )
 }
 
 @Composable
 private fun HydrationConfigSection(viewModel: MainViewModel, config: HydrationConfig) {
     val colors = MaterialTheme.colorScheme
+    val strings = LocalStrings.current
     var goal by rememberSaveable(config.goalGlasses) { mutableFloatStateOf(config.goalGlasses.toFloat()) }
 
     PreviewFrame {
@@ -1043,12 +1054,12 @@ private fun HydrationConfigSection(viewModel: MainViewModel, config: HydrationCo
     }
 
     SurfaceCard(
-        title = "Objectif quotidien",
-        subtitle = "Choisissez le nombre de verres à atteindre chaque jour.",
+        title = strings.cfgHydrationGoal,
+        subtitle = strings.cfgHydrationGoalDesc,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "Verres par jour",
+                text = strings.cfgGlassesPerDay,
                 style = MaterialTheme.typography.titleSmall,
                 color = colors.onSurface,
                 modifier = Modifier.weight(1f),
@@ -1070,42 +1081,44 @@ private fun HydrationConfigSection(viewModel: MainViewModel, config: HydrationCo
             steps = 11,
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("4 verres", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-            Text("16 verres", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            Text(strings.cfg4Glasses, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            Text(strings.cfg16Glasses, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         }
     }
 
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
         TextButton(onClick = viewModel::resetHydration) {
-            Text("Réinitialiser la journée")
+            Text(strings.cfgResetDay)
         }
     }
 
     InfoNote(
         icon = Icons.Rounded.Info,
-        text = "Touchez « + » ou « − » dans l'aperçu ou sur le widget. Le compteur repart à zéro chaque jour.",
+        text = strings.cfgHydrationInfo,
     )
 }
 
 @Composable
 private fun QuoteConfigSection(viewModel: MainViewModel, config: QuoteConfig) {
+    val strings = LocalStrings.current
     PreviewFrame {
         QuoteWidgetPreview(config = config, onNext = viewModel::nextQuote)
     }
     SwitchRow(
-        title = "Afficher l'auteur",
-        subtitle = "Le nom de l'auteur apparaît sous la citation.",
+        title = strings.cfgShowAuthor,
+        subtitle = strings.cfgShowAuthorDesc,
         checked = config.showAuthor,
         onCheckedChange = viewModel::setQuoteShowAuthor,
     )
     InfoNote(
         icon = Icons.Rounded.Info,
-        text = "Touchez « Autre » dans le widget ou l'aperçu pour découvrir une nouvelle citation.",
+        text = strings.cfgQuoteInfo,
     )
 }
 
 @Composable
 private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig) {
+    val strings = LocalStrings.current
     var title by rememberSaveable(config.title) { mutableStateOf(config.title) }
     var text by rememberSaveable(config.text) { mutableStateOf(config.text) }
 
@@ -1113,7 +1126,7 @@ private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig) {
         NoteWidgetPreview(config = config.copy(title = title, text = text))
     }
 
-    SurfaceCard(title = "Titre de la note", subtitle = "Affiché en haut du widget.") {
+    SurfaceCard(title = strings.cfgNoteTitle, subtitle = strings.cfgNoteTitleDesc) {
         OutlinedTextField(
             value = title,
             onValueChange = { value ->
@@ -1122,13 +1135,13 @@ private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig) {
                 viewModel.setNoteTitle(limited)
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Ma note") },
+            placeholder = { Text(strings.cfgMyNote) },
             singleLine = true,
             shape = RoundedCornerShape(18.dp),
         )
     }
 
-    SurfaceCard(title = "Texte de la note", subtitle = "Jusqu'à 220 caractères, sur plusieurs lignes.") {
+    SurfaceCard(title = strings.cfgNoteText, subtitle = strings.cfgNoteTextDesc) {
         OutlinedTextField(
             value = text,
             onValueChange = { value ->
@@ -1137,7 +1150,7 @@ private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig) {
                 viewModel.setNoteText(limited)
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Écrire une note…") },
+            placeholder = { Text(strings.cfgNotePlaceholder) },
             minLines = 3,
             maxLines = 5,
             shape = RoundedCornerShape(18.dp),
@@ -1146,13 +1159,14 @@ private fun NoteConfigSection(viewModel: MainViewModel, config: NoteConfig) {
 
     InfoNote(
         icon = Icons.Rounded.Info,
-        text = "Le widget affiche votre note. Touchez-le pour la modifier depuis Widjet.",
+        text = strings.cfgNoteInfo,
     )
 }
 
 @Composable
 private fun PhotoConfigSection(viewModel: MainViewModel, config: PhotoConfig) {
     val context = LocalContext.current
+    val strings = LocalStrings.current
     var caption by rememberSaveable(config.caption) { mutableStateOf(config.caption) }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -1188,7 +1202,7 @@ private fun PhotoConfigSection(viewModel: MainViewModel, config: PhotoConfig) {
         PhotoWidgetPreview(config = config.copy(caption = caption))
     }
 
-    SurfaceCard(title = "Photo", subtitle = "Choisissez une image dans votre galerie. Elle reste sur votre téléphone.") {
+    SurfaceCard(title = strings.cfgPhoto, subtitle = strings.cfgPhotoDesc) {
         FilledTonalButton(
             onClick = {
                 runCatching {
@@ -1201,7 +1215,7 @@ private fun PhotoConfigSection(viewModel: MainViewModel, config: PhotoConfig) {
             Icon(Icons.Rounded.Photo, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Text(
-                text = if (config.uri.isBlank()) "Choisir une photo" else "Changer la photo",
+                text = if (config.uri.isBlank()) strings.cfgPickPhoto else strings.cfgChangePhoto,
                 style = MaterialTheme.typography.titleSmall,
             )
         }
@@ -1209,13 +1223,13 @@ private fun PhotoConfigSection(viewModel: MainViewModel, config: PhotoConfig) {
             Spacer(Modifier.height(4.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 TextButton(onClick = viewModel::clearPhoto) {
-                    Text("Retirer la photo")
+                    Text(strings.cfgRemovePhoto)
                 }
             }
         }
     }
 
-    SurfaceCard(title = "Légende", subtitle = "Petit texte affiché sous la photo. Laissez vide pour une photo plein cadre.") {
+    SurfaceCard(title = strings.cfgCaption, subtitle = strings.cfgCaptionDesc) {
         OutlinedTextField(
             value = caption,
             onValueChange = { value ->
@@ -1224,7 +1238,7 @@ private fun PhotoConfigSection(viewModel: MainViewModel, config: PhotoConfig) {
                 viewModel.setPhotoCaption(limited)
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Mon souvenir préféré") },
+            placeholder = { Text(strings.cfgCaptionPlaceholder) },
             singleLine = true,
             shape = RoundedCornerShape(18.dp),
         )
@@ -1232,20 +1246,21 @@ private fun PhotoConfigSection(viewModel: MainViewModel, config: PhotoConfig) {
 
     InfoNote(
         icon = Icons.Rounded.Info,
-        text = "L'image est lue depuis la galerie Android. Si elle n'est plus accessible, le widget affiche un cadre vide.",
+        text = strings.cfgPhotoInfo,
     )
 }
 
 @Composable
 private fun SearchConfigSection(viewModel: MainViewModel, config: SearchConfig) {
     val colors = MaterialTheme.colorScheme
+    val strings = LocalStrings.current
     var title by rememberSaveable(config.title) { mutableStateOf(config.title) }
 
     PreviewFrame {
         SearchWidgetPreview(config = config.copy(title = title))
     }
 
-    SurfaceCard(title = "Titre du widget", subtitle = "Affiché à gauche de la loupe.") {
+    SurfaceCard(title = strings.cfgWidgetTitle, subtitle = strings.cfgSearchTitleDesc) {
         OutlinedTextField(
             value = title,
             onValueChange = { value ->
@@ -1254,13 +1269,13 @@ private fun SearchConfigSection(viewModel: MainViewModel, config: SearchConfig) 
                 viewModel.setSearchTitle(limited)
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Rechercher") },
+            placeholder = { Text(strings.cfgSearchDefault) },
             singleLine = true,
             shape = RoundedCornerShape(18.dp),
         )
     }
 
-    SurfaceCard(title = "Moteur de recherche", subtitle = "Le widget ouvre ce service dans votre navigateur.") {
+    SurfaceCard(title = strings.cfgSearchEngine, subtitle = strings.cfgSearchEngineDesc) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             SearchEngine.entries.chunked(2).forEach { row ->
                 Row(
@@ -1307,35 +1322,37 @@ private fun SearchConfigSection(viewModel: MainViewModel, config: SearchConfig) 
 
     InfoNote(
         icon = Icons.Rounded.Info,
-        text = "Touchez le widget pour ouvrir ${config.engine.label} dans votre navigateur.",
+        text = strings.cfgSearchNote(config.engine.label),
     )
 }
 
 @Composable
 private fun MonthConfigSection(viewModel: MainViewModel, config: MonthConfig) {
+    val strings = LocalStrings.current
     PreviewFrame {
         MonthWidgetPreview(config = config)
     }
     SwitchRow(
-        title = "La semaine commence le lundi",
-        subtitle = "Désactivez pour commencer la semaine le dimanche.",
+        title = strings.cfgWeekMonday,
+        subtitle = strings.cfgWeekMondayDesc,
         checked = config.startMonday,
         onCheckedChange = viewModel::setMonthStartMonday,
     )
     InfoNote(
         icon = Icons.Rounded.Info,
-        text = "Le jour d'aujourd'hui est mis en avant avec la couleur principale. Le widget se met à jour chaque mois.",
+        text = strings.cfgMonthInfo,
     )
 }
 
 @Composable
 private fun DiceConfigSection(viewModel: MainViewModel, config: DiceConfig) {
+    val strings = LocalStrings.current
     PreviewFrame {
         DiceWidgetPreview(config = config, onRoll = viewModel::rollDice)
     }
     InfoNote(
         icon = Icons.Rounded.Info,
-        text = "Touchez le dé dans l'aperçu ou sur votre écran d'accueil pour le relancer. Chaque lancer donne un chiffre de 1 à 6.",
+        text = strings.cfgDiceInfo,
     )
 }
 
@@ -1457,6 +1474,7 @@ private fun AccessCard(
     onOpenSettings: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
+    val strings = LocalStrings.current
     val container = if (granted) colors.primaryContainer.copy(alpha = 0.65f) else colors.surfaceContainerLow
     val content = if (granted) colors.onPrimaryContainer else colors.onSurface
     val supporting = if (granted) colors.onPrimaryContainer.copy(alpha = 0.82f) else colors.onSurfaceVariant
@@ -1513,7 +1531,7 @@ private fun AccessCard(
                     }
                     Spacer(Modifier.width(6.dp))
                     TextButton(onClick = onOpenSettings) {
-                        Text("Réglages", style = MaterialTheme.typography.labelLarge)
+                        Text(strings.cfgSettings, style = MaterialTheme.typography.labelLarge)
                     }
                 }
             }
