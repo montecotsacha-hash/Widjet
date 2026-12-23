@@ -3,6 +3,7 @@ package com.widjet.app.ui.i18n
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.widjet.app.core.model.AppLanguage
+import com.widjet.app.core.model.WidgetType
 
 val LocalAppLanguage = staticCompositionLocalOf { AppLanguage.FR }
 val LocalStrings = staticCompositionLocalOf { AppStrings(AppLanguage.FR) }
@@ -39,6 +40,7 @@ class AppStrings(val language: AppLanguage) {
     val categoryHint = t("Touchez un widget pour l'épingler à votre écran d'accueil.", "Tap a widget to pin it to your home screen.")
     val pinUnsupported = t("Ouvrez le sélecteur de widgets de votre écran d'accueil pour ajouter ce widget.", "Open your home screen widget picker to add this widget.")
     val configure = t("Configurer", "Configure")
+    val pin = t("Épingler", "Pin")
     val clockLive = t("Heure en direct", "Live time")
     val resultsTitle = t("Résultats", "Results")
 
@@ -108,6 +110,17 @@ class AppStrings(val language: AppLanguage) {
 
     // Configuration d'un widget
     val cfgConfiguring = t("CONFIGURATION KADREL", "KADREL SETUP")
+    fun cfgTitle(type: WidgetType) = when (type) {
+        WidgetType.WORLD_CLOCK -> t("Horloge mondiale", "World Clock")
+        WidgetType.WEATHER -> t("Météo", "Weather")
+        WidgetType.CALENDAR -> t("Calendrier", "Calendar")
+        WidgetType.MUSIC -> t("Musique", "Music")
+        WidgetType.SHORTCUTS -> t("Raccourcis", "Shortcuts")
+        WidgetType.NOTE -> t("Note", "Note")
+        WidgetType.PHOTO -> t("Photo", "Photo")
+        WidgetType.SEARCH -> t("Recherche", "Search")
+        else -> type.shortTitle
+    }
     fun cfgPinConfirm(name: String) = t("Confirmez l'ajout de « $name » sur votre écran d'accueil.", "Confirm adding “$name” to your home screen.")
     fun cfgPinFallback(name: String) = t("Votre lanceur ne propose pas l'ajout direct. Ajoutez « $name » depuis le sélecteur de widgets.", "Your launcher cannot pin directly. Add “$name” from the widget picker.")
     val cfgAddToHome = t("Ajouter à l'écran d'accueil", "Add to home screen")

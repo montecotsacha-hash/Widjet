@@ -14,13 +14,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.widjet.app.R
 import com.widjet.app.core.model.AppLanguage
 import com.widjet.app.core.model.ThemeMode
 import com.widjet.app.core.model.ThemeSettings
@@ -36,24 +33,6 @@ object WidjetShapes {
     val Pill = RoundedCornerShape(50)
     val Tile = RoundedCornerShape(20.dp)
 }
-
-val InstrumentSerif = FontFamily(
-    Font(R.font.instrumentserif_regular, FontWeight.Normal, FontStyle.Normal),
-    Font(R.font.instrumentserif_italic, FontWeight.Normal, FontStyle.Italic),
-)
-
-val Barlow = FontFamily(
-    Font(R.font.barlow_regular, FontWeight.Normal),
-    Font(R.font.barlow_medium, FontWeight.Medium),
-    Font(R.font.barlow_semibold, FontWeight.SemiBold),
-    Font(R.font.barlow_bold, FontWeight.Bold),
-    Font(R.font.barlow_extrabold, FontWeight.ExtraBold),
-)
-
-val WidjetMono = FontFamily(
-    Font(R.font.ibmplexmono_regular, FontWeight.Normal),
-    Font(R.font.ibmplexmono_medium, FontWeight.Medium),
-)
 
 /** Typographie Material 3 : Roboto (police système) avec des graisses marquées. */
 private val KadrelTypography = Typography(

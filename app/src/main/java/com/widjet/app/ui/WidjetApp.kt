@@ -49,7 +49,7 @@ fun WidjetApp(viewModel: MainViewModel) {
             Screen.Home -> HomeScreen(viewModel = viewModel, settings = settings)
             Screen.Settings -> SettingsScreen(viewModel = viewModel, settings = settings)
             is Screen.Category -> CategoryScreen(viewModel = viewModel, categoryKey = current.key)
-            is Screen.Config -> WidgetConfigScreen(viewModel = viewModel, settings = settings, type = current.type)
+            is Screen.Config -> WidgetConfigScreen(viewModel = viewModel, settings = settings, type = current.type, widgetKey = current.widgetKey)
         }
 
         if (showTabs) {

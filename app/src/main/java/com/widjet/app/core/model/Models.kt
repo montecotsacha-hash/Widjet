@@ -224,7 +224,7 @@ data class WorldClockCity(
     fun country(fr: Boolean) = if (fr) countryFr else countryEn
 }
 
-/** Villes proposées pour les widgets Horloge mondiale (60 villes, 21 fuseaux). */
+/** Villes proposées pour les widgets Horloge mondiale (60 villes, 54 fuseaux). */
 object WorldClockCatalog {
     val defaults: List<String> = listOf("paris", "new_york", "tokyo")
 

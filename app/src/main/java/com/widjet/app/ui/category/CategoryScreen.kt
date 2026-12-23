@@ -98,7 +98,7 @@ fun CategoryScreen(viewModel: MainViewModel, categoryKey: String) {
                     fr = fr,
                     liveLabel = if (widget.engine == "clock") strings.clockLive else null,
                     onPin = { requestPin(context, widget, strings.pinUnsupported) },
-                    onConfig = widget.configType?.let { type -> { viewModel.openConfig(type) } },
+                    onConfig = widget.configType?.let { type -> { viewModel.openConfig(type, widget.key) } },
                     configLabel = strings.configure,
                 )
             }
@@ -116,9 +116,10 @@ private fun WidgetRow(
     configLabel: String,
 ) {
     val colors = MaterialTheme.colorScheme
+    val strings = LocalStrings.current
     val style = KadrelCatalog.styleByKey[widget.styleKey]
     val meta = listOfNotNull(style?.name(fr), "${widget.cellsW} × ${widget.cellsH}", liveLabel).joinToString(" · ")
-    val pinLabel = if (fr) "Épingler" else "Pin"
+    val pinLabel = strings.pin
     val ratio = widget.cellsW.toFloat() / widget.cellsH.toFloat()
     Surface(
         onClick = onPin,

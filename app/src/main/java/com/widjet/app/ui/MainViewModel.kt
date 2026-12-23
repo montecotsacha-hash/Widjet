@@ -55,7 +55,7 @@ sealed interface Screen {
     data object Home : Screen
     data object Settings : Screen
     data class Category(val key: String) : Screen
-    data class Config(val type: WidgetType) : Screen
+    data class Config(val type: WidgetType, val widgetKey: String? = null) : Screen
 }
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -155,8 +155,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // Navigation
-    fun openConfig(type: WidgetType) {
-        _screen.value = Screen.Config(type)
+    fun openConfig(type: WidgetType, widgetKey: String? = null) {
+        _screen.value = Screen.Config(type, widgetKey)
     }
 
     fun openConfigByKey(key: String?) {
