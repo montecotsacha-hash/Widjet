@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:id="@+id/clock_root" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="start">
+        <TextView android:id="@+id/clock_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PROCHAINE ALARME" android:textSize="10sp" android:textColor="#CCFFFFFF" android:fontFamily="monospace" android:gravity="start" android:letterSpacing="0.14" />
+        <TextView android:id="@+id/clock_alarm" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Aucune alarme" android:textSize="19sp" android:textColor="#FFFFFFFF" android:textStyle="bold" android:gravity="start" android:layout_marginTop="2dp" />
+    </LinearLayout>
+    <TextClock android:id="@+id/clock_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:textSize="32sp" android:textColor="#FFFFFFFF" android:textStyle="bold" android:layout_marginStart="8dp" />
+</LinearLayout>

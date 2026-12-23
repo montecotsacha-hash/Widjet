@@ -19,7 +19,7 @@ object UpdateChecker {
                 readTimeout = 15_000
                 instanceFollowRedirects = true
                 setRequestProperty("Accept", "application/vnd.github+json")
-                setRequestProperty("User-Agent", "Widjet-Android/${BuildConfig.VERSION_NAME}")
+                setRequestProperty("User-Agent", "Kadrel-Android/${BuildConfig.VERSION_NAME}")
             }
             try {
                 val code = connection.responseCode
@@ -48,7 +48,7 @@ object UpdateChecker {
                 if (!name.endsWith(".apk", ignoreCase = true)) continue
                 apkUrl = asset.optString("browser_download_url")
                 apkSize = asset.optLong("size")
-                if (name.startsWith("Widjet", ignoreCase = true)) break
+                if (name.startsWith("Kadrel", ignoreCase = true)) break
             }
         }
         if (apkUrl.isBlank()) error("Aucun APK n'est joint à la dernière release.")

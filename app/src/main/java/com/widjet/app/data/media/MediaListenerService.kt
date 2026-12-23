@@ -3,8 +3,7 @@ package com.widjet.app.data.media
 import android.os.SystemClock
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
-import androidx.glance.appwidget.updateAll
-import com.widjet.app.widgets.music.MusicWidget
+import com.widjet.app.widgets.WidgetUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -36,7 +35,7 @@ class MediaListenerService : NotificationListenerService() {
         if (!force && now - lastWidgetUpdate < 1_200L) return
         lastWidgetUpdate = now
         scope.launch {
-            runCatching { MusicWidget().updateAll(applicationContext) }
+            runCatching { WidgetUpdater.updateCategory(applicationContext, "music") }
         }
     }
 

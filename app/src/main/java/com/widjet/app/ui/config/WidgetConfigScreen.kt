@@ -102,6 +102,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.widjet.app.R
 import com.widjet.app.core.model.CalendarConfig
+import com.widjet.app.core.model.KadrelCatalog
 import com.widjet.app.core.model.CityCatalog
 import com.widjet.app.core.model.DiceConfig
 import com.widjet.app.core.model.HydrationConfig
@@ -183,7 +184,10 @@ fun WidgetConfigScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    val provider = remember(type) { ComponentName(context.packageName, type.providerClassName) }
+    val provider = remember(type) {
+        val receiver = KadrelCatalog.allWidgets.firstOrNull { it.configType == type }?.fullReceiver ?: type.providerClassName
+        ComponentName(context.packageName, receiver)
+    }
 
     Scaffold(
         containerColor = colors.background,
@@ -193,7 +197,7 @@ fun WidgetConfigScreen(
                 title = {
                     Column {
                         Text(
-                            text = "CONFIGURATION",
+                            text = "CONFIGURATION KADREL",
                             style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.1.sp),
                             color = colors.primary,
                         )

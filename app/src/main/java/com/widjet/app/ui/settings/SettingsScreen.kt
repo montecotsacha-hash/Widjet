@@ -1,8 +1,14 @@
 package com.widjet.app.ui.settings
 
-import androidx.compose.foundation.BorderStroke
+import android.Manifest
+import android.content.Intent
+import android.os.Build
+import android.provider.Settings
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,433 +26,319 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CalendarMonth
-import androidx.compose.material.icons.rounded.InstallMobile
+import androidx.compose.material.icons.rounded.Contacts
+import androidx.compose.material.icons.rounded.DirectionsWalk
+import androidx.compose.material.icons.rounded.HourglassBottom
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.widjet.app.BuildConfig
+import com.widjet.app.core.model.AppLanguage
 import com.widjet.app.core.model.ThemeMode
 import com.widjet.app.core.model.UserSettings
 import com.widjet.app.data.update.UpdateUiState
 import com.widjet.app.ui.MainViewModel
 import com.widjet.app.ui.components.BrandMark
-import com.widjet.app.ui.components.Eyebrow
-import com.widjet.app.ui.components.Hairline
-import com.widjet.app.ui.components.Reveal
-import com.widjet.app.ui.components.TabTitle
-import com.widjet.app.ui.theme.InstrumentSerif
-import com.widjet.app.ui.theme.WidjetShapes
+import com.widjet.app.ui.i18n.LocalStrings
+import com.widjet.app.widgets.catalog.CatalogIntents
 
 @Composable
-fun SettingsScreen(viewModel: MainViewModel, settings: UserSettings) {
+private fun SettingsCard(title: String, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val updateState by viewModel.updateState.collectAsState()
-
-    Box(modifier = Modifier.fillMaxSize().background(colors.background)) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().statusBarsPadding(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 112.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item(key = "header") {
-                TabTitle(
-                    eyebrow = "Widjet / Paramètres",
-                    title = "Réglages",
-                    subtitle = "Apparence, guide, autorisations et mises à jour.",
-                    modifier = Modifier.padding(bottom = 6.dp),
-                )
-            }
-            item(key = "appearance-label") {
-                SectionLabel(number = "01", title = "Apparence")
-            }
-            item(key = "appearance") {
-                Reveal(index = 0) {
-                    AppearanceCard(themeMode = settings.theme.mode, onMode = viewModel::setThemeMode)
-                }
-            }
-            item(key = "guide-label") {
-                SectionLabel(number = "02", title = "Guide")
-            }
-            item(key = "steps") {
-                Reveal(index = 1) {
-                    Surface(
-                        shape = WidjetShapes.Card,
-                        color = colors.surfaceContainerLow,
-                        border = BorderStroke(1.dp, colors.outlineVariant),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            GuideStep("01", "Choisissez une catégorie", "Météo, agenda, musique, essentiels ou personnel.")
-                            GuideStep("02", "Choisissez votre widget", "Un essentiel à configurer, ou une variante à ajouter d'un toucher.")
-                            GuideStep("03", "Posez-le sur l'accueil", "Confirmez l'ajout : le widget affiche vos données réelles.")
-                        }
-                    }
-                }
-            }
-            item(key = "permissions") {
-                Reveal(index = 2) {
-                    PermissionsCard()
-                }
-            }
-            item(key = "updates-label") {
-                SectionLabel(number = "03", title = "Mises à jour")
-            }
-            item(key = "updates") {
-                Reveal(index = 3) {
-                    UpdatesCard(
-                        state = updateState,
-                        onCheck = { viewModel.checkForUpdates(manual = true) },
-                    )
-                }
-            }
-            item(key = "about") {
-                Reveal(index = 4) {
-                    AboutCard()
-                }
-            }
+    Column(modifier = modifier.fillMaxWidth()) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            color = colors.primary,
+            modifier = Modifier.padding(start = 8.dp, bottom = 8.dp),
+        )
+        Surface(shape = RoundedCornerShape(24.dp), color = colors.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.fillMaxWidth().padding(6.dp)) { content() }
         }
     }
 }
 
 @Composable
-private fun SectionLabel(number: String, title: String) {
-    val colors = MaterialTheme.colorScheme
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(top = 10.dp, start = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
+private fun IconBadge(icon: ImageVector, tint: androidx.compose.ui.graphics.Color, container: androidx.compose.ui.graphics.Color) {
+    Box(
+        modifier = Modifier.size(40.dp).clip(RoundedCornerShape(14.dp)).background(container),
+        contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = number,
-            style = MaterialTheme.typography.labelSmall,
-            color = colors.primary,
-        )
-        Spacer(Modifier.width(10.dp))
-        Eyebrow(title, color = colors.onSurface)
-        Spacer(Modifier.width(10.dp))
-        Hairline(modifier = Modifier.weight(1f))
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
     }
 }
 
 @Composable
-private fun AppearanceCard(themeMode: ThemeMode, onMode: (ThemeMode) -> Unit) {
+private fun PermissionRow(
+    icon: ImageVector,
+    title: String,
+    granted: Boolean,
+    strings: com.widjet.app.ui.i18n.AppStrings,
+    onOpen: () -> Unit,
+) {
     val colors = MaterialTheme.colorScheme
-    Surface(
-        shape = WidjetShapes.Card,
-        color = colors.surfaceContainerLow,
-        border = BorderStroke(1.dp, colors.outlineVariant),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(Modifier.padding(18.dp)) {
+    Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        IconBadge(icon, colors.onPrimaryContainer, colors.primaryContainer)
+        Spacer(Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             Text(
-                text = "Mode d'affichage",
-                style = MaterialTheme.typography.titleMedium,
-                color = colors.onSurface,
+                text = if (granted) strings.permGranted else strings.permMissing,
+                style = MaterialTheme.typography.bodySmall,
+                color = if (granted) colors.primary else colors.error,
+                fontWeight = FontWeight.Medium,
             )
-            Spacer(Modifier.height(12.dp))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(colors.surfaceContainerHigh)
-                    .padding(3.dp),
-                horizontalArrangement = Arrangement.spacedBy(3.dp),
-            ) {
-                ThemeMode.entries.forEach { mode ->
-                    val selected = themeMode == mode
-                    Surface(
-                        onClick = { onMode(mode) },
-                        shape = RoundedCornerShape(4.dp),
-                        color = if (selected) colors.onSurface else Color.Transparent,
-                        modifier = Modifier.weight(1f),
+        }
+        if (!granted) {
+            TextButton(onClick = onOpen) { Text(strings.open) }
+        }
+    }
+}
+
+@Composable
+fun SettingsScreen(viewModel: MainViewModel, settings: UserSettings) {
+    val strings = LocalStrings.current
+    val context = LocalContext.current
+    val colors = MaterialTheme.colorScheme
+
+    val hasCalendar by viewModel.hasCalendarPermission.collectAsState()
+    val hasContacts by viewModel.hasContactsPermission.collectAsState()
+    val hasUsage by viewModel.hasUsageAccess.collectAsState()
+    val hasMedia by viewModel.hasMediaAccess.collectAsState()
+    val hasActivity by viewModel.hasActivityPermission.collectAsState()
+    val updateState by viewModel.updateState.collectAsState()
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) viewModel.refreshAccessStates()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    val calendarLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        viewModel.onCalendarPermissionResult(granted)
+    }
+    val contactsLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { viewModel.refreshAccessStates() }
+    val activityLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { viewModel.refreshAccessStates() }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().statusBarsPadding(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 118.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        item(key = "title") {
+            Column(modifier = Modifier.padding(horizontal = 4.dp)) {
+                Text(strings.settingsTitle, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                Text(strings.settingsSubtitle, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+            }
+        }
+
+        // Langue
+        item(key = "language") {
+            SettingsCard(strings.sectionLanguage) {
+                Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    IconBadge(Icons.Rounded.Language, colors.onSecondaryContainer, colors.secondaryContainer)
+                    Spacer(Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(strings.languageLabel, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        Text(strings.languageDesc, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                    }
+                }
+                AppLanguage.values().forEach { language ->
+                    val selected = settings.language == language
+                    Row(
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
+                            .background(if (selected) colors.secondaryContainer else colors.surfaceContainerLow)
+                            .clickable { viewModel.setLanguage(language) }
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Box(
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 11.dp, horizontal = 2.dp),
-                            contentAlignment = Alignment.Center,
+                        RadioButton(selected = selected, onClick = { viewModel.setLanguage(language) })
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            text = if (language == AppLanguage.FR) strings.french else strings.english,
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                            color = if (selected) colors.onSecondaryContainer else colors.onSurface,
+                        )
+                    }
+                    Spacer(Modifier.height(4.dp))
+                }
+            }
+        }
+
+        // Apparence
+        item(key = "appearance") {
+            SettingsCard(strings.sectionAppearance) {
+                Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    IconBadge(Icons.Rounded.Palette, colors.onTertiaryContainer, colors.tertiaryContainer)
+                    Spacer(Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(strings.dynamicColor, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            text = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) strings.dynamicColorDesc else strings.dynamicUnsupported,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = settings.theme.useDynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
+                        onCheckedChange = { viewModel.setDynamicColor(it) },
+                        enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
+                    )
+                }
+                Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(strings.themeMode, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 4.dp))
+                    Spacer(Modifier.weight(1f))
+                }
+                Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(
+                        ThemeMode.SYSTEM to strings.modeSystem,
+                        ThemeMode.LIGHT to strings.modeLight,
+                        ThemeMode.DARK to strings.modeDark,
+                    ).forEach { (mode, label) ->
+                        val selected = settings.theme.mode == mode
+                        Surface(
+                            onClick = { viewModel.setThemeMode(mode) },
+                            shape = RoundedCornerShape(50),
+                            color = if (selected) colors.primaryContainer else colors.surfaceContainerHighest,
+                            modifier = Modifier.weight(1f),
                         ) {
                             Text(
-                                text = mode.label,
-                                color = if (selected) colors.surface else colors.onSurfaceVariant,
-                                style = MaterialTheme.typography.labelLarge.copy(
-                                    fontSize = 12.sp,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                ),
+                                text = label,
+                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 9.dp),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                                color = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant,
                                 maxLines = 1,
-                                softWrap = false,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                             )
                         }
                     }
                 }
             }
-            Spacer(Modifier.height(18.dp))
-            Text(
-                text = "Cobalt, encre et citron",
-                style = MaterialTheme.typography.titleSmall,
-                color = colors.onSurface,
-            )
-            Spacer(Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(
-                    Color(0xFF2B3BFF),
-                    Color(0xFF101012),
-                    Color(0xFFC8F53C),
-                    Color(0xFFF5F5F2),
-                ).forEach { swatch ->
-                    Box(
-                        modifier = Modifier
-                            .size(30.dp)
-                            .clip(RoundedCornerShape(2.dp))
-                            .background(swatch)
-                            .border(1.dp, colors.outlineVariant, RoundedCornerShape(2.dp)),
-                    )
-                }
-            }
-            Spacer(Modifier.height(12.dp))
-            Text(
-                text = "Une grille nette, des titres serif et un cobalt électrique : la même identité dans l'application et dans les widgets.",
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.onSurfaceVariant,
-            )
         }
-    }
-}
 
-@Composable
-private fun GuideStep(number: String, title: String, text: String) {
-    val colors = MaterialTheme.colorScheme
-    Row(verticalAlignment = Alignment.Top) {
-        Text(
-            text = number,
-            style = MaterialTheme.typography.labelMedium,
-            color = colors.primary,
-            modifier = Modifier.width(28.dp).padding(top = 2.dp),
-        )
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                color = colors.onSurface,
-            )
-            Text(
-                text = text,
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.onSurfaceVariant,
-                modifier = Modifier.padding(top = 2.dp),
-            )
-        }
-    }
-}
-
-@Composable
-private fun PermissionsCard() {
-    val colors = MaterialTheme.colorScheme
-    Surface(
-        shape = WidjetShapes.Card,
-        color = colors.surfaceContainerLow,
-        border = BorderStroke(1.dp, colors.outlineVariant),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(Modifier.padding(18.dp)) {
-            Text(
-                text = "Autorisations",
-                style = MaterialTheme.typography.titleMedium,
-                color = colors.onSurface,
-            )
-            Text(
-                text = "Elles servent seulement aux widgets concernés.",
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.onSurfaceVariant,
-                modifier = Modifier.padding(top = 2.dp, bottom = 14.dp),
-            )
-            PermissionRow(Icons.Rounded.CalendarMonth, "Calendrier", "Vos prochains rendez-vous pour l'agenda.")
-            Spacer(Modifier.height(12.dp))
-            PermissionRow(Icons.Rounded.Notifications, "Notifications", "Piloter la musique depuis le widget Musique.")
-            Spacer(Modifier.height(12.dp))
-            PermissionRow(Icons.Rounded.Language, "Internet", "La météo réelle et les pochettes.")
-            Spacer(Modifier.height(12.dp))
-            PermissionRow(Icons.Rounded.InstallMobile, "Installer des applications inconnues", "Pour les mises à jour téléchargées depuis Widjet.")
-        }
-    }
-}
-
-@Composable
-private fun PermissionRow(icon: ImageVector, title: String, text: String) {
-    val colors = MaterialTheme.colorScheme
-    Row(verticalAlignment = Alignment.Top) {
-        Box(
-            modifier = Modifier
-                .size(30.dp)
-                .clip(RoundedCornerShape(4.dp))
-                .background(colors.surfaceContainerHigh),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = colors.onSurface,
-                modifier = Modifier.size(16.dp),
-            )
-        }
-        Spacer(Modifier.width(10.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                color = colors.onSurface,
-            )
-            Text(
-                text = text,
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.onSurfaceVariant,
-                modifier = Modifier.padding(top = 1.dp),
-            )
-        }
-    }
-}
-
-@Composable
-private fun UpdatesCard(state: UpdateUiState, onCheck: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    val busy = state is UpdateUiState.Checking || state is UpdateUiState.Downloading || state is UpdateUiState.Installing
-    val status = when (state) {
-        is UpdateUiState.Checking -> "Recherche en cours…"
-        is UpdateUiState.UpToDate -> "Vous avez la dernière version."
-        is UpdateUiState.Available -> "La version ${state.info.versionName} est disponible sur GitHub."
-        is UpdateUiState.Downloading -> "Téléchargement de la version ${state.info.versionName}…"
-        is UpdateUiState.Installing -> "Installation en cours…"
-        is UpdateUiState.NeedsPermission -> "Autorisation d'installation à accorder."
-        is UpdateUiState.Failed -> state.message
-        is UpdateUiState.Error -> state.message
-        is UpdateUiState.Installed -> "La version ${state.versionName} est installée."
-        UpdateUiState.Idle -> "Widjet recherche les nouvelles versions sur GitHub au démarrage."
-    }
-    Surface(
-        shape = WidjetShapes.Card,
-        color = colors.surfaceContainerLow,
-        border = BorderStroke(1.dp, colors.outlineVariant),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(Modifier.padding(18.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .size(34.dp)
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(colors.primaryContainer),
-                    contentAlignment = Alignment.Center,
+        // Widgets
+        item(key = "widgets") {
+            SettingsCard(strings.sectionWidgets) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable {
+                        viewModel.resetCounters()
+                        Toast.makeText(context, strings.resetDone, Toast.LENGTH_SHORT).show()
+                    }.padding(horizontal = 10.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(
-                        imageVector = Icons.Rounded.SystemUpdate,
-                        contentDescription = null,
-                        tint = colors.onPrimaryContainer,
-                        modifier = Modifier.size(18.dp),
-                    )
+                    IconBadge(Icons.Rounded.RestartAlt, colors.onPrimaryContainer, colors.primaryContainer)
+                    Spacer(Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(strings.resetCounters, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        Text(strings.resetCountersDesc, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                    }
                 }
-                Spacer(Modifier.width(10.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "Version installée",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant,
-                    )
-                    Text(
-                        text = "Widjet ${BuildConfig.VERSION_NAME}",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = colors.onSurface,
-                    )
-                }
-                Eyebrow("GitHub")
-            }
-            Text(
-                text = status,
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.onSurfaceVariant,
-                modifier = Modifier.padding(top = 10.dp),
-            )
-            Spacer(Modifier.height(14.dp))
-            Button(
-                onClick = onCheck,
-                enabled = !busy,
-                shape = RoundedCornerShape(4.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = colors.primary,
-                    contentColor = colors.onPrimary,
-                ),
-                modifier = Modifier.fillMaxWidth().height(46.dp),
-                contentPadding = PaddingValues(horizontal = 12.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.SystemUpdate,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp),
-                )
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = "Vérifier les mises à jour",
-                    style = MaterialTheme.typography.labelLarge,
-                    maxLines = 1,
-                    softWrap = false,
-                )
             }
         }
-    }
-}
 
-@Composable
-private fun AboutCard() {
-    val colors = MaterialTheme.colorScheme
-    Surface(
-        shape = WidjetShapes.Card,
-        color = colors.inverseSurface,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(22.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            BrandMark(
-                modifier = Modifier.size(34.dp),
-                background = Color(0xFFC8F53C),
-                letter = Color(0xFF101012),
-            )
-            Spacer(Modifier.height(12.dp))
-            Text(
-                text = "Widjet",
-                fontFamily = InstrumentSerif,
-                fontSize = 34.sp,
-                lineHeight = 36.sp,
-                color = colors.inverseOnSurface,
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = "VERSION ${BuildConfig.VERSION_NAME}",
-                style = MaterialTheme.typography.labelSmall,
-                color = colors.inverseOnSurface.copy(alpha = 0.62f),
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = "Des widgets faits pour rester.",
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.inverseOnSurface.copy(alpha = 0.82f),
-                textAlign = TextAlign.Center,
-            )
+        // Autorisations
+        item(key = "permissions") {
+            SettingsCard(strings.sectionPermissions) {
+                Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 2.dp)) {
+                    Text(strings.permissionsDesc, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                }
+                PermissionRow(Icons.Rounded.CalendarMonth, strings.permCalendar, hasCalendar, strings) { calendarLauncher.launch(Manifest.permission.READ_CALENDAR) }
+                PermissionRow(Icons.Rounded.Contacts, strings.permContacts, hasContacts, strings) { contactsLauncher.launch(Manifest.permission.READ_CONTACTS) }
+                PermissionRow(Icons.Rounded.DirectionsWalk, strings.permActivity, hasActivity, strings) {
+                    if (Build.VERSION.SDK_INT >= 29) activityLauncher.launch(Manifest.permission.ACTIVITY_RECOGNITION) else viewModel.refreshAccessStates()
+                }
+                PermissionRow(Icons.Rounded.HourglassBottom, strings.permUsage, hasUsage, strings) {
+                    runCatching { context.startActivity(CatalogIntents.usageAccess()) }
+                }
+                PermissionRow(Icons.Rounded.Notifications, strings.permNotifications, hasMedia, strings) {
+                    runCatching { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                }
+            }
+        }
+
+        // Mises à jour
+        item(key = "updates") {
+            SettingsCard(strings.sectionUpdates) {
+                Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    IconBadge(Icons.Rounded.SystemUpdate, colors.onSecondaryContainer, colors.secondaryContainer)
+                    Spacer(Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("${strings.versionLabel} ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        when (updateState) {
+                            is UpdateUiState.Checking -> Text(strings.checking, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                            is UpdateUiState.UpToDate -> Text(strings.upToDate, style = MaterialTheme.typography.bodySmall, color = colors.primary)
+                            is UpdateUiState.Error -> Text(strings.checkFailed, style = MaterialTheme.typography.bodySmall, color = colors.error)
+                            is UpdateUiState.Available -> Text(strings.updateAvailable, style = MaterialTheme.typography.bodySmall, color = colors.primary)
+                            else -> Text(strings.checkUpdates, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        }
+                    }
+                }
+                Box(modifier = Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, bottom = 8.dp), contentAlignment = Alignment.CenterEnd) {
+                    Button(
+                        onClick = { viewModel.checkForUpdates(manual = true) },
+                        shape = RoundedCornerShape(50),
+                        enabled = updateState !is UpdateUiState.Checking && updateState !is UpdateUiState.Downloading && updateState !is UpdateUiState.Installing,
+                    ) {
+                        Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(5.dp))
+                        Text(strings.checkShort, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+        }
+
+        // À propos
+        item(key = "about") {
+            SettingsCard(strings.sectionAbout) {
+                Row(modifier = Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    BrandMark(modifier = Modifier.size(56.dp))
+                    Spacer(Modifier.width(14.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Kadrel", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        Text(strings.aboutText, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            "${strings.versionLabel} ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = colors.primary,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                }
+            }
         }
     }
 }

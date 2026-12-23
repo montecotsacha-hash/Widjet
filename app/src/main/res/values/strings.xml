@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Widjet</string>
-    <string name="widget_weather_label">Widjet · Météo</string>
-    <string name="widget_calendar_label">Widjet · Agenda</string>
-    <string name="widget_music_label">Widjet · Musique</string>
-    <string name="widget_shortcuts_label">Widjet · Raccourcis</string>
+    <string name="app_name">Kadrel</string>
+    <string name="widget_weather_label">Kadrel · Météo</string>
+    <string name="widget_calendar_label">Kadrel · Agenda</string>
+    <string name="widget_music_label">Kadrel · Musique</string>
+    <string name="widget_shortcuts_label">Kadrel · Raccourcis</string>
     <string name="widget_weather_description">Météo animée avec prévisions horaires</string>
     <string name="widget_calendar_description">Agenda intelligent et navigable jour par jour</string>
     <string name="widget_music_description">Lecteur de musique avec pochette et commandes</string>
     <string name="widget_shortcuts_description">Quatre raccourcis personnalisables</string>
-    <string name="widget_battery_label">Widjet · Batterie</string>
-    <string name="widget_system_label">Widjet · Système</string>
-    <string name="widget_hydration_label">Widjet · Hydratation</string>
-    <string name="widget_quote_label">Widjet · Citation</string>
-    <string name="widget_note_label">Widjet · Note</string>
-    <string name="widget_photo_label">Widjet · Photo</string>
-    <string name="widget_search_label">Widjet · Recherche</string>
-    <string name="widget_month_label">Widjet · Mois</string>
-    <string name="widget_dice_label">Widjet · Dé</string>
+    <string name="widget_battery_label">Kadrel · Batterie</string>
+    <string name="widget_system_label">Kadrel · Système</string>
+    <string name="widget_hydration_label">Kadrel · Hydratation</string>
+    <string name="widget_quote_label">Kadrel · Citation</string>
+    <string name="widget_note_label">Kadrel · Note</string>
+    <string name="widget_photo_label">Kadrel · Photo</string>
+    <string name="widget_search_label">Kadrel · Recherche</string>
+    <string name="widget_month_label">Kadrel · Mois</string>
+    <string name="widget_dice_label">Kadrel · Dé</string>
     <string name="widget_battery_description">Niveau et état de charge de la batterie</string>
     <string name="widget_system_description">Batterie, stockage et mémoire libre</string>
     <string name="widget_hydration_description">Suivi des verres d\'eau du jour</string>
@@ -27,6 +27,6 @@
     <string name="widget_search_description">Recherche rapide sur le web</string>
     <string name="widget_month_description">Calendrier du mois en cours</string>
     <string name="widget_dice_description">Dé interactif de 1 à 6</string>
-    <string name="media_listener_label">Widjet · Contrôle des médias</string>
-    <string name="widget_generated_description">Widget Widjet personnalisable</string>
+    <string name="media_listener_label">Kadrel · Contrôle des médias</string>
+    <string name="widget_generated_description">Widget Kadrel personnalisable</string>
 </resources>

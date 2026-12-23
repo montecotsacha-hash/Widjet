@@ -1,11 +1,6 @@
 package com.widjet.app.ui.home
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,315 +17,325 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.AccessTime
+import androidx.compose.material.icons.rounded.Alarm
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.BatteryChargingFull
+import androidx.compose.material.icons.rounded.Calculate
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.ContactPage
+import androidx.compose.material.icons.rounded.DirectionsWalk
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.HourglassBottom
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.PhoneAndroid
+import androidx.compose.material.icons.rounded.Photo
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.SportsEsports
+import androidx.compose.material.icons.rounded.StickyNote2
+import androidx.compose.material.icons.rounded.Tag
+import androidx.compose.material.icons.rounded.TouchApp
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Watch
+import androidx.compose.material.icons.rounded.WbSunny
+import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.widjet.app.BuildConfig
-import com.widjet.app.core.model.GeneratedWidgetCatalog
-import com.widjet.app.core.model.GeneratedWidgetSpec
-import com.widjet.app.core.model.HydrationConfig
+import com.widjet.app.R
+import com.widjet.app.core.model.KadCategory
+import com.widjet.app.core.model.KadWidget
+import com.widjet.app.core.model.KadrelCatalog
 import com.widjet.app.core.model.UserSettings
-import com.widjet.app.core.model.WidgetCategory
 import com.widjet.app.ui.MainViewModel
-import com.widjet.app.ui.Screen
-import com.widjet.app.ui.components.Eyebrow
-import com.widjet.app.ui.components.GeneratedWidgetPreview
-import com.widjet.app.ui.components.Hairline
-import com.widjet.app.ui.components.Reveal
 import com.widjet.app.ui.components.Wordmark
-import com.widjet.app.ui.components.rememberPreviewPayload
-import com.widjet.app.ui.theme.InstrumentSerif
-import kotlinx.coroutines.launch
-import java.time.LocalDate
+import com.widjet.app.ui.i18n.LocalStrings
 
-private fun previewSpecFor(category: WidgetCategory): GeneratedWidgetSpec? = GeneratedWidgetCatalog.byKey(
-    when (category) {
-        WidgetCategory.WEATHER -> "gen_weather_11"
-        WidgetCategory.AGENDA -> "gen_agenda_27"
-        WidgetCategory.MUSIC -> "gen_music_22"
-        WidgetCategory.ESSENTIALS -> "gen_essentials_11"
-        WidgetCategory.PERSONAL -> "gen_personal_14"
-    }
-)
+fun categoryIcon(key: String): ImageVector = when (key) {
+    "Apps" -> Icons.Rounded.Apps
+    "Public" -> Icons.Rounded.Public
+    "Widgets" -> Icons.Rounded.Widgets
+    "BatteryChargingFull" -> Icons.Rounded.BatteryChargingFull
+    "Tag" -> Icons.Rounded.Tag
+    "Calculate" -> Icons.Rounded.Calculate
+    "CalendarMonth" -> Icons.Rounded.CalendarMonth
+    "Schedule" -> Icons.Rounded.Schedule
+    "AccessTime" -> Icons.Rounded.AccessTime
+    "Alarm" -> Icons.Rounded.Alarm
+    "TouchApp" -> Icons.Rounded.TouchApp
+    "Explore" -> Icons.Rounded.Explore
+    "ContactPage" -> Icons.Rounded.ContactPage
+    "Headphones" -> Icons.Rounded.Headphones
+    "Watch" -> Icons.Rounded.Watch
+    "Visibility" -> Icons.Rounded.Visibility
+    "Folder" -> Icons.Rounded.Folder
+    "SportsEsports" -> Icons.Rounded.SportsEsports
+    "AutoAwesome" -> Icons.Rounded.AutoAwesome
+    "MusicNote" -> Icons.Rounded.MusicNote
+    "StickyNote2" -> Icons.Rounded.StickyNote2
+    "PhoneAndroid" -> Icons.Rounded.PhoneAndroid
+    "DirectionsWalk" -> Icons.Rounded.DirectionsWalk
+    "Photo" -> Icons.Rounded.Photo
+    "Tune" -> Icons.Rounded.Tune
+    "VolumeUp" -> Icons.Rounded.VolumeUp
+    "Search" -> Icons.Rounded.Search
+    "HourglassBottom" -> Icons.Rounded.HourglassBottom
+    "WbSunny" -> Icons.Rounded.WbSunny
+    else -> Icons.Rounded.Widgets
+}
 
 @Composable
 fun HomeScreen(viewModel: MainViewModel, settings: UserSettings) {
-    val colors = MaterialTheme.colorScheme
-    val listState = rememberLazyListState()
-    val scope = rememberCoroutineScope()
-
-    val weather by viewModel.weather.collectAsState()
-    val calendarEvents by viewModel.calendarPreview.collectAsState()
-    val hasCalendarPermission by viewModel.hasCalendarPermission.collectAsState()
-    val nowPlaying by viewModel.nowPlaying.collectAsState()
-    val system by viewModel.systemStats.collectAsState()
-    val today = remember { LocalDate.now().toString() }
-    val hydrationToday = remember(settings.hydration) {
-        if (settings.hydration.date == today) settings.hydration else HydrationConfig(date = today)
-    }
-    val payload = rememberPreviewPayload(
-        settings = settings,
-        weather = weather,
-        events = calendarEvents,
-        hasCalendarPermission = hasCalendarPermission,
-        nowPlaying = nowPlaying,
-        system = system,
-        hydrationToday = hydrationToday,
-    )
-
-    val collapsed by remember {
-        derivedStateOf {
-            listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 190
+    val strings = LocalStrings.current
+    var query by remember { mutableStateOf("") }
+    val q = query.trim().lowercase()
+    val filteredCategories = remember(q, strings.fr) {
+        if (q.isBlank()) KadrelCatalog.categories
+        else KadrelCatalog.categories.filter { c ->
+            c.name(strings.fr).lowercase().contains(q) || c.desc(strings.fr).lowercase().contains(q) ||
+                c.widgets.any { it.label(strings.fr).lowercase().contains(q) }
         }
     }
-
-    val categories = WidgetCategory.entries
-    val totalWidgets = remember { GeneratedWidgetCatalog.all.size + WidgetTypeCount }
-
-    Box(modifier = Modifier.fillMaxSize().background(colors.background)) {
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxSize().statusBarsPadding(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 112.dp),
-        ) {
-            item(key = "header") {
-                HomeHeader(totalWidgets = totalWidgets)
-            }
-            item(key = "section") {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = 26.dp, bottom = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Eyebrow("Catégories", color = colors.onSurface)
-                    Eyebrow("05 / $totalWidgets")
-                }
-                Hairline(color = colors.onSurface)
-            }
-            itemsIndexed(items = categories, key = { _, category -> category.key }) { index, category ->
-                Reveal(index = index) {
-                    CategoryRow(
-                        index = index + 1,
-                        category = category,
-                        previewSpec = previewSpecFor(category),
-                        payload = payload,
-                        onClick = { viewModel.openCategory(category) },
-                    )
-                    Hairline()
-                }
-            }
-            item(key = "footer") {
-                Reveal(index = 6) {
-                    FooterLink(
-                        onClick = { viewModel.selectTab(Screen.Settings) },
-                        modifier = Modifier.padding(top = 24.dp),
-                    )
-                }
-            }
-        }
-
-        AnimatedVisibility(
-            visible = collapsed,
-            modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding(),
-            enter = fadeIn(tween(200)) + slideInVertically(tween(240)) { -it / 2 },
-            exit = fadeOut(tween(150)) + slideOutVertically(tween(200)) { -it / 2 },
-        ) {
-            CompactTopBar(onClick = { scope.launch { listState.animateScrollToItem(0) } })
-        }
+    val filteredWidgets = remember(q, strings.fr) {
+        if (q.isBlank()) emptyList()
+        else KadrelCatalog.allWidgets.filter { it.label(strings.fr).lowercase().contains(q) }.take(60)
     }
-}
 
-private const val WidgetTypeCount = 13
-
-@Composable
-private fun HomeHeader(totalWidgets: Int) {
-    val colors = MaterialTheme.colorScheme
-    Column(modifier = Modifier.fillMaxWidth().padding(top = 2.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Wordmark()
-            Eyebrow("V${BuildConfig.VERSION_NAME}")
-        }
-        Spacer(Modifier.height(34.dp))
-        Eyebrow("Catalogue · $totalWidgets widgets", color = colors.primary)
-        Spacer(Modifier.height(12.dp))
-        Text(
-            text = "Widgets",
-            style = MaterialTheme.typography.displayLarge,
-            color = colors.onSurface,
-        )
-        Text(
-            text = "faits pour rester.",
-            fontFamily = InstrumentSerif,
-            fontStyle = FontStyle.Italic,
-            fontSize = 42.sp,
-            lineHeight = 46.sp,
-            letterSpacing = (-0.3).sp,
-            color = colors.primary,
-        )
-        Spacer(Modifier.height(16.dp))
-        Text(
-            text = "Météo, agenda, musique, essentiels et personnel. Choisissez une catégorie, puis un widget.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.onSurfaceVariant,
-        )
-    }
-}
-
-@Composable
-private fun CategoryRow(
-    index: Int,
-    category: WidgetCategory,
-    previewSpec: GeneratedWidgetSpec?,
-    payload: com.widjet.app.ui.components.PreviewPayload,
-    onClick: () -> Unit,
-) {
-    val colors = MaterialTheme.colorScheme
-    val total = GeneratedWidgetCatalog.totalCount(category)
-    val variants = GeneratedWidgetCatalog.forCategory(category).size
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(vertical = 18.dp),
-        verticalAlignment = Alignment.Top,
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().statusBarsPadding(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 118.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(
-            text = index.toString().padStart(2, '0'),
-            style = MaterialTheme.typography.labelSmall,
-            color = colors.primary,
-            modifier = Modifier.width(24.dp).padding(top = 6.dp),
-        )
-        Column(modifier = Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.Top) {
-                Column(modifier = Modifier.weight(1f)) {
+        item(key = "top") {
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Wordmark()
+                Spacer(Modifier.weight(1f))
+                Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.secondaryContainer) {
                     Text(
-                        text = category.title,
-                        fontFamily = InstrumentSerif,
-                        fontSize = 30.sp,
-                        lineHeight = 32.sp,
-                        color = colors.onSurface,
+                        text = strings.hello,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
                     )
-                    Spacer(Modifier.height(5.dp))
+                }
+            }
+        }
+        item(key = "hero") {
+            val colors = MaterialTheme.colorScheme
+            Box(
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
+                    .background(Brush.linearGradient(listOf(colors.primaryContainer, colors.tertiaryContainer, colors.secondaryContainer)))
+                    .padding(18.dp),
+            ) {
+                Column {
+                    Surface(shape = RoundedCornerShape(50), color = colors.surface.copy(alpha = 0.7f)) {
+                        Text(
+                            text = strings.heroBadge,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = colors.onSurface,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                    Spacer(Modifier.height(12.dp))
                     Text(
-                        text = category.subtitle,
+                        text = strings.heroTitle,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.onPrimaryContainer,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = strings.heroSubtitle,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colors.onPrimaryContainer.copy(alpha = 0.82f),
+                    )
+                    Spacer(Modifier.height(14.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(R.drawable.preview_kad_002, R.drawable.preview_kad_182, R.drawable.preview_kad_331).forEach { res ->
+                            Box(
+                                modifier = Modifier.size(64.dp).clip(RoundedCornerShape(16.dp))
+                                    .background(colors.surface.copy(alpha = 0.6f)).padding(5.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Image(
+                                    painter = painterResource(res),
+                                    contentDescription = null,
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        item(key = "search") {
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                modifier = Modifier.fillMaxWidth().height(56.dp),
+                singleLine = true,
+                textStyle = MaterialTheme.typography.bodyMedium,
+                placeholder = { Text(strings.searchPlaceholder, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+                trailingIcon = {
+                    if (query.isNotEmpty()) {
+                        IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = null) }
+                    }
+                },
+                shape = RoundedCornerShape(28.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = Color.Transparent,
+                ),
+            )
+        }
+        if (q.isBlank()) {
+            item(key = "cat_header") {
+                Column(modifier = Modifier.padding(top = 6.dp)) {
+                    Text(strings.categoriesTitle, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Text(strings.categoriesSubtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            items(filteredCategories, key = { it.key }) { category ->
+                CategoryRow(category, strings.fr) { viewModel.openCategory(category.key) }
+            }
+        } else if (filteredWidgets.isEmpty()) {
+            item(key = "empty") {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 40.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(44.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(10.dp))
+                    Text(strings.noResultsTitle, style = MaterialTheme.typography.titleMedium)
+                    Text(strings.noResultsSubtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        } else {
+            item(key = "res_header") {
+                Text("${strings.resultsTitle} · ${filteredWidgets.size}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
+            }
+            items(filteredWidgets, key = { it.key }) { widget ->
+                SearchResultRow(widget, strings.fr) {
+                    viewModel.openCategory(widget.categoryKey)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CategoryRow(category: KadCategory, fr: Boolean, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(24.dp),
+        color = colors.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).background(colors.primaryContainer),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(categoryIcon(category.iconKey), contentDescription = null, tint = colors.onPrimaryContainer, modifier = Modifier.size(26.dp))
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = category.name(fr),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(2.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = category.desc(fr),
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
                     )
-                }
-                if (previewSpec != null) {
-                    Spacer(Modifier.width(12.dp))
-                    GeneratedWidgetPreview(
-                        spec = previewSpec,
-                        data = payload,
-                        width = 78.dp,
-                    )
+                    Spacer(Modifier.width(8.dp))
+                    Surface(shape = RoundedCornerShape(50), color = colors.secondaryContainer) {
+                        Text(
+                            text = "${category.count}",
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = colors.onSecondaryContainer,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                 }
             }
-            Spacer(Modifier.height(12.dp))
-            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = colors.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun SearchResultRow(widget: KadWidget, fr: Boolean, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Surface(onClick = onClick, shape = RoundedCornerShape(20.dp), color = colors.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+        Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            val ratio = widget.cellsW.toFloat() / widget.cellsH.toFloat()
+            val h = if (widget.cellsH == 1) 44.dp else 68.dp
+            val w = (h.value * ratio).coerceIn(40f, 128f).dp
+            Image(
+                painter = painterResource(widget.previewRes),
+                contentDescription = widget.label(fr),
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.size(width = w, height = h),
+            )
+            Spacer(Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(widget.label(fr), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
-                    text = "$total widgets",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = colors.onSurface,
-                )
-                Spacer(Modifier.width(8.dp))
-                Box(modifier = Modifier.size(3.dp).background(colors.outline))
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = "dont $variants variantes",
-                    style = MaterialTheme.typography.labelSmall,
+                    text = KadrelCatalog.category(widget.categoryKey)?.name(fr).orEmpty(),
+                    style = MaterialTheme.typography.bodySmall,
                     color = colors.onSurfaceVariant,
-                    modifier = Modifier.weight(1f),
-                    maxLines = 1,
-                )
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                    contentDescription = "Ouvrir ${category.title}",
-                    tint = colors.onSurface,
-                    modifier = Modifier.size(16.dp),
                 )
             }
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = colors.onSurfaceVariant)
         }
-    }
-}
-
-@Composable
-private fun FooterLink(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val colors = MaterialTheme.colorScheme
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = "Guide & mises à jour",
-                style = MaterialTheme.typography.titleMedium,
-                color = colors.onSurface,
-            )
-            Text(
-                text = "Tout se règle dans l'onglet Paramètres.",
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.onSurfaceVariant,
-                modifier = Modifier.padding(top = 2.dp),
-            )
-        }
-        Icon(
-            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-            contentDescription = null,
-            tint = colors.onSurface,
-            modifier = Modifier.size(18.dp),
-        )
-    }
-}
-
-@Composable
-private fun CompactTopBar(onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(colors.background)
-            .clickable(onClick = onClick),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Wordmark(markSize = 18, fontSize = 18)
-            Spacer(Modifier.weight(1f))
-            Eyebrow("Catalogue", color = colors.onSurfaceVariant)
-            Spacer(Modifier.width(8.dp))
-            Icon(
-                imageVector = Icons.Rounded.ArrowUpward,
-                contentDescription = "Remonter en haut",
-                tint = colors.onSurface,
-                modifier = Modifier.size(15.dp),
-            )
-        }
-        Hairline()
     }
 }

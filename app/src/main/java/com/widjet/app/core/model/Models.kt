@@ -127,6 +127,15 @@ enum class WidgetCategory(
     }
 }
 
+enum class AppLanguage(val key: String, val label: String, val nativeLabel: String) {
+    FR("fr", "Français", "Français"),
+    EN("en", "Anglais", "English");
+
+    companion object {
+        fun fromKey(key: String?): AppLanguage = entries.firstOrNull { it.key == key } ?: FR
+    }
+}
+
 enum class ThemeMode(val key: String, val label: String) {
     SYSTEM("system", "Système"),
     LIGHT("light", "Clair"),
@@ -312,6 +321,7 @@ data class DiceConfig(
 )
 
 data class UserSettings(
+    val language: AppLanguage = AppLanguage.FR,
     val theme: ThemeSettings = ThemeSettings(),
     val weather: WeatherConfig = WeatherConfig(),
     val calendar: CalendarConfig = CalendarConfig(),

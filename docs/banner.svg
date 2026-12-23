@@ -1,43 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
-  <rect width="1280" height="420" fill="#F5F5F2"/>
-  <rect x="72" y="58" width="58" height="58" rx="9" fill="#2B3BFF"/>
-  <path d="M84 74 L93 100 L101 82 L109 100 L118 74" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
-  <text x="146" y="100" font-family="Arial Black, Segoe UI, Arial, sans-serif" font-size="38" font-weight="900" letter-spacing="-1" fill="#101012">Widjet</text>
-  <text x="1208" y="92" text-anchor="end" font-family="Consolas, 'Courier New', monospace" font-size="13" letter-spacing="2" fill="#63635E">ÉDITION 1.5</text>
-  <line x1="72" y1="140" x2="1208" y2="140" stroke="#101012" stroke-width="1.5"/>
-
-  <text x="66" y="258" font-family="Georgia, 'Times New Roman', serif" font-size="104" fill="#101012">Widgets</text>
-  <text x="72" y="336" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="64" fill="#2B3BFF">faits pour rester.</text>
-
-  <line x1="72" y1="374" x2="1208" y2="374" stroke="#D5D5CF" stroke-width="1"/>
-  <text x="72" y="400" font-family="Consolas, 'Courier New', monospace" font-size="13" letter-spacing="2.2" fill="#63635E">163 WIDGETS · 5 CATÉGORIES · APERÇUS RÉELS</text>
-
-  <!-- Météo · Carré Carbone -->
-  <rect x="866" y="58" width="172" height="172" rx="20" fill="#121214"/>
-  <text x="886" y="86" font-family="Consolas, 'Courier New', monospace" font-size="11" letter-spacing="1.5" fill="#9C9CA3">PARIS</text>
-  <circle cx="996" cy="92" r="14" fill="#FFCE54"/>
-  <ellipse cx="1004" cy="108" rx="20" ry="12" fill="#F5F5EF"/>
-  <ellipse cx="986" cy="114" rx="16" ry="10" fill="#F5F5EF"/>
-  <rect x="974" y="110" width="44" height="14" rx="7" fill="#F5F5EF"/>
-  <text x="884" y="160" font-family="Arial Black, Segoe UI, Arial, sans-serif" font-size="50" font-weight="900" fill="#F5F5EF">8°</text>
-  <text x="886" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#C8F53C">Nuageux</text>
-  <text x="886" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#9C9CA3">Max 11° · Min 6°</text>
-
-  <!-- Musique · Carré Cobalt -->
-  <rect x="1054" y="84" width="152" height="152" rx="20" fill="#2B3BFF"/>
-  <circle cx="1130" cy="136" r="25" fill="#C8F53C"/>
-  <polygon points="1123,124 1123,148 1142,136" fill="#101012"/>
-  <text x="1130" y="184" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Aube dorée</text>
-  <text x="1130" y="202" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#C5CBFF">Lumen · Démo</text>
-  <text x="1130" y="222" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="9" letter-spacing="1.2" fill="#C8F53C">EN PAUSE</text>
-
-  <!-- Agenda · Aujourd'hui Prune -->
-  <rect x="902" y="250" width="304" height="96" rx="16" fill="#3A1E4D"/>
-  <rect x="918" y="264" width="56" height="68" rx="10" fill="#FFA07C"/>
-  <text x="946" y="280" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#2C101C">MER.</text>
-  <text x="946" y="312" text-anchor="middle" font-family="Arial Black, Segoe UI, Arial, sans-serif" font-size="24" font-weight="900" fill="#2C101C">23</text>
-  <text x="990" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFA07C">Aujourd'hui</text>
-  <text x="990" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FAF2FF">Revue de produit</text>
-  <text x="990" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFA07C">09:00</text>
-  <text x="990" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FAF2FF">Déjeuner d'équipe</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Kadrel — 335 widgets, 29 catégories">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#312E81"/>
+      <stop offset="0.5" stop-color="#4338CA"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A5B4FC" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#F0ABFC" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4338CA"/>
+      <stop offset="0.55" stop-color="#5B4BE0"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" rx="40" fill="url(#bg)"/>
+  <circle cx="1010" cy="70" r="260" fill="url(#glow)"/>
+  <circle cx="180" cy="400" r="200" fill="#22D3EE" opacity="0.10"/>
+  <!-- Marque Kadrel -->
+  <g transform="translate(84 96)">
+    <rect width="228" height="228" rx="64" fill="url(#mark)" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="4"/>
+    <rect x="46" y="46" width="58" height="58" rx="18" fill="#FFFFFF"/>
+    <circle cx="158" cy="75" r="29" fill="#C7D2FE"/>
+    <rect x="46" y="132" width="58" height="34" rx="17" fill="#99F6E4"/>
+    <rect x="129" y="129" width="52" height="52" rx="16" fill="#FDE68A"/>
+  </g>
+  <text x="366" y="196" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="112" font-weight="800" fill="#FFFFFF" letter-spacing="-2">Kadrel</text>
+  <text x="370" y="252" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="500" fill="#E0E7FF">335 widgets · 29 catégories · Material You</text>
+  <g font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="600">
+    <rect x="370" y="290" width="196" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.14"/>
+    <text x="468" y="320" text-anchor="middle" fill="#FFFFFF">🎨 20 styles</text>
+    <rect x="580" y="290" width="212" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.14"/>
+    <text x="686" y="320" text-anchor="middle" fill="#FFFFFF">🕒 Horloges en direct</text>
+    <rect x="806" y="290" width="236" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.14"/>
+    <text x="924" y="320" text-anchor="middle" fill="#FFFFFF">🌍 Français · English</text>
+  </g>
+  <text x="1076" y="388" text-anchor="end" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C7D2FE">De App à Météo, tout votre écran d'accueil.</text>
 </svg>

@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.widjet.app.core.model.AppLanguage
 import com.widjet.app.core.model.CalendarConfig
 import com.widjet.app.core.model.City
 import com.widjet.app.core.model.DiceConfig
@@ -50,6 +51,10 @@ class WidgetPreferences(private val context: Context) {
         .distinctUntilChanged()
 
     suspend fun currentSettings(): UserSettings = dataStore.data.first().toUserSettings()
+
+    suspend fun updateLanguage(language: AppLanguage) {
+        dataStore.edit { it[KeyLanguage] = language.key }
+    }
 
     suspend fun updateTheme(block: (ThemeSettings) -> ThemeSettings) {
         dataStore.edit { prefs -> prefs.writeTheme(block(prefs.toTheme())) }
@@ -280,6 +285,7 @@ class WidgetPreferences(private val context: Context) {
     }
 
     private fun Preferences.toUserSettings(): UserSettings = UserSettings(
+        language = AppLanguage.fromKey(this[KeyLanguage]),
         theme = toTheme(),
         weather = WeatherConfig(city = toCity(), unit = TemperatureUnit.fromKey(this[KeyWeatherUnit])),
         calendar = toCalendar(),
@@ -294,7 +300,65 @@ class WidgetPreferences(private val context: Context) {
         dice = toDice(),
     )
 
+    // ---- État interactif des widgets Kadrel ----
+
+    suspend fun counter(key: String): Int = dataStore.data.first()[intPreferencesKey("counter_$key")] ?: 0
+    suspend fun allCounters(): Map<String, Int> = dataStore.data.first().asMap()
+        .filterKeys { it.name.startsWith("counter_kad_") }
+        .mapNotNull { (k, v) -> (v as? Int)?.let { k.name.removePrefix("counter_") to it } }
+        .toMap()
+
+    suspend fun changeCounter(key: String, delta: Int, reset: Boolean = false): Int {
+        var result = 0
+        dataStore.edit { prefs ->
+            val k = intPreferencesKey("counter_$key")
+            val value = if (reset) 0 else ((prefs[k] ?: 0) + delta).coerceIn(0, 99999)
+            prefs[k] = value
+            result = value
+        }
+        return result
+    }
+
+    suspend fun resetAllCounters() {
+        dataStore.edit { prefs ->
+            val keys = prefs.asMap().keys.filter { it.name.startsWith("counter_kad_") }
+            keys.forEach { prefs.remove(it) }
+        }
+    }
+
+    suspend fun intState(name: String, default: Int = 0): Int =
+        dataStore.data.first()[intPreferencesKey("state_$name")] ?: default
+
+    suspend fun setIntState(name: String, value: Int) {
+        dataStore.edit { it[intPreferencesKey("state_$name")] = value }
+    }
+
+    suspend fun stringState(name: String, default: String = ""): String =
+        dataStore.data.first()[stringPreferencesKey("state_$name")] ?: default
+
+    suspend fun setStringState(name: String, value: String) {
+        dataStore.edit { it[stringPreferencesKey("state_$name")] = value }
+    }
+
+    suspend fun allIntStates(prefix: String): Map<String, Int> = dataStore.data.first().asMap()
+        .filterKeys { it.name.startsWith("state_$prefix") }
+        .mapNotNull { (k, v) -> (v as? Int)?.let { k.name.removePrefix("state_$prefix") to it } }
+        .toMap()
+
+    suspend fun allStringStates(prefix: String): Map<String, String> = dataStore.data.first().asMap()
+        .filterKeys { it.name.startsWith("state_$prefix") }
+        .mapNotNull { (k, v) -> (v as? String)?.let { k.name.removePrefix("state_$prefix") to it } }
+        .toMap()
+
+    suspend fun boolFlag(name: String, default: Boolean = false): Boolean =
+        dataStore.data.first()[booleanPreferencesKey("flag_$name")] ?: default
+
+    suspend fun setBoolFlag(name: String, value: Boolean) {
+        dataStore.edit { it[booleanPreferencesKey("flag_$name")] = value }
+    }
+
     private companion object {
+        val KeyLanguage = stringPreferencesKey("app_language")
         val KeyDynamicColor = booleanPreferencesKey("theme_dynamic")
         val KeyPalette = stringPreferencesKey("theme_palette")
         val KeyThemeMode = stringPreferencesKey("theme_mode")

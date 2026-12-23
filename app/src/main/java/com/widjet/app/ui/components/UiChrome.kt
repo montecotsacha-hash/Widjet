@@ -1,158 +1,80 @@
 package com.widjet.app.ui.components
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import java.util.Locale
-import com.widjet.app.ui.theme.Barlow
-import com.widjet.app.ui.theme.WidjetCobalt
 
 data class NavItem(val label: String, val icon: ImageVector)
 
-/**
- * Marque Widjet : un carré cobalt et un W géométrique tracé au trait, comme une lettre de presse.
- */
+/** Marque Kadrel : quatre formes arrondies sur un conteneur Material You. */
 @Composable
 fun BrandMark(
     modifier: Modifier = Modifier,
-    background: Color = WidjetCobalt,
-    letter: Color = Color.White,
+    background: Color = MaterialTheme.colorScheme.primary,
 ) {
     Canvas(modifier) {
-        drawRect(color = background)
         val w = size.width
         val h = size.height
-        val path = Path().apply {
-            moveTo(w * 0.20f, h * 0.34f)
-            lineTo(w * 0.33f, h * 0.68f)
-            lineTo(w * 0.50f, h * 0.44f)
-            lineTo(w * 0.67f, h * 0.68f)
-            lineTo(w * 0.80f, h * 0.34f)
-        }
-        drawPath(
-            path = path,
-            color = letter,
-            style = Stroke(
-                width = w * 0.105f,
-                cap = StrokeCap.Square,
-                join = StrokeJoin.Miter,
-            ),
-        )
+        drawRoundRect(color = background, cornerRadius = CornerRadius(w * 0.28f, w * 0.28f))
+        val pad = w * 0.20f
+        val gap = w * 0.07f
+        val cell = (w - pad * 2 - gap) / 2f
+        // carré arrondi blanc (haut gauche)
+        drawRoundRect(color = Color.White, topLeft = Offset(pad, pad), size = Size(cell, cell), cornerRadius = CornerRadius(cell * 0.32f, cell * 0.32f))
+        // cercle lavande (haut droite)
+        drawCircle(color = Color(0xFFC7D2FE), radius = cell * 0.5f, center = Offset(pad + cell + gap + cell * 0.5f, pad + cell * 0.5f))
+        // pilule menthe (bas gauche)
+        drawRoundRect(color = Color(0xFF99F6E4), topLeft = Offset(pad, pad + cell + gap + cell * 0.16f), size = Size(cell, cell * 0.68f), cornerRadius = CornerRadius(cell * 0.34f, cell * 0.34f))
+        // carré arrondi ambre (bas droite)
+        drawRoundRect(color = Color(0xFFFDE68A), topLeft = Offset(pad + cell + gap, pad + cell + gap), size = Size(cell, cell), cornerRadius = CornerRadius(cell * 0.32f, cell * 0.32f))
     }
 }
 
-/** Signature Widjet : la marque suivie du nom, en grotesque serré. */
 @Composable
 fun Wordmark(
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.onSurface,
-    markSize: Int = 22,
-    fontSize: Int = 21,
+    markSize: Int = 30,
+    fontSize: Int = 23,
 ) {
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         BrandMark(modifier = Modifier.size(markSize.dp))
-        Spacer(Modifier.width(9.dp))
+        Spacer(Modifier.width(10.dp))
         Text(
-            text = "Widjet",
-            fontFamily = Barlow,
-            fontWeight = FontWeight.ExtraBold,
+            text = "Kadrel",
+            fontWeight = FontWeight.Bold,
             fontSize = fontSize.sp,
-            letterSpacing = (-0.4).sp,
+            letterSpacing = (-0.3).sp,
             color = color,
         )
     }
 }
 
-@Composable
-fun Hairline(
-    modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.outlineVariant,
-) {
-    Box(modifier = modifier.fillMaxWidth().height(1.dp).background(color))
-}
-
-@Composable
-fun Eyebrow(
-    text: String,
-    modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
-) {
-    Text(
-        text = text.uppercase(Locale.FRENCH),
-        style = MaterialTheme.typography.labelSmall,
-        color = color,
-        modifier = modifier,
-        maxLines = 1,
-    )
-}
-
-/** En-tête d'onglet : repère mono, grand titre serif, sous-titre. */
-@Composable
-fun TabTitle(
-    eyebrow: String,
-    title: String,
-    subtitle: String? = null,
-    modifier: Modifier = Modifier,
-) {
-    val colors = MaterialTheme.colorScheme
-    Column(modifier = modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier
-                    .size(5.dp)
-                    .background(colors.primary),
-            )
-            Spacer(Modifier.width(7.dp))
-            Eyebrow(eyebrow)
-        }
-        Spacer(Modifier.height(12.dp))
-        Text(
-            text = title,
-            style = MaterialTheme.typography.displayMedium,
-            color = colors.onSurface,
-            maxLines = 1,
-            softWrap = false,
-        )
-        if (subtitle != null) {
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = colors.onSurfaceVariant,
-            )
-        }
-    }
-}
-
-/** Barre de navigation posée au bas de l'écran : deux onglets numérotés, filet supérieur, trait cobalt actif. */
+/** Barre de navigation Material You : indicateur en pilule et icônes pleines. */
 @Composable
 fun WidjetNavBar(
     items: List<NavItem>,
@@ -160,57 +82,39 @@ fun WidjetNavBar(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = MaterialTheme.colorScheme
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = colors.background,
+    NavigationBar(
+        modifier = modifier.fillMaxWidth().navigationBarsPadding(),
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        tonalElevation = 0.dp,
     ) {
-        Column(modifier = Modifier.fillMaxWidth().navigationBarsPadding()) {
-            Hairline()
-            Row(modifier = Modifier.fillMaxWidth().height(62.dp)) {
-                items.forEachIndexed { index, item ->
-                    val selected = index == selectedIndex
-                    val contentColor by animateColorAsState(
-                        targetValue = if (selected) colors.primary else colors.onSurfaceVariant,
-                        animationSpec = tween(180),
-                        label = "navContent",
-                    )
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(62.dp)
-                            .clickable { onSelect(index) }
-                            .padding(horizontal = 8.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = "0${index + 1}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = contentColor.copy(alpha = 0.72f),
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Text(
-                                text = item.label,
-                                style = MaterialTheme.typography.labelLarge.copy(
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
-                                    letterSpacing = 0.sp,
-                                ),
-                                color = contentColor,
-                                maxLines = 1,
-                            )
-                        }
-                        Spacer(Modifier.height(6.dp))
-                        Box(
-                            modifier = Modifier
-                                .width(24.dp)
-                                .height(2.dp)
-                                .background(if (selected) colors.primary else Color.Transparent),
-                        )
-                    }
-                }
-            }
+        val colors = MaterialTheme.colorScheme
+        items.forEachIndexed { index, item ->
+            val selected = index == selectedIndex
+            NavigationBarItem(
+                selected = selected,
+                onClick = { onSelect(index) },
+                icon = { Icon(item.icon, contentDescription = item.label) },
+                label = { Text(item.label, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal) },
+                alwaysShowLabel = true,
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = colors.onSecondaryContainer,
+                    selectedTextColor = colors.onSurface,
+                    indicatorColor = colors.secondaryContainer,
+                    unselectedIconColor = colors.onSurfaceVariant,
+                    unselectedTextColor = colors.onSurfaceVariant,
+                ),
+            )
         }
     }
+}
+
+@Composable
+fun SectionHeader(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = modifier,
+    )
 }

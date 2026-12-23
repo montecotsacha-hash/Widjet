@@ -5,7 +5,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
-/** Identité Widjet : encre, papier gris, cobalt électrique et citron. */
+/** Anciennes couleurs Widjet conservées pour les aperçus de configuration ; l'application utilise Material You. */
 val WidjetInk = Color(0xFF101012)
 val WidjetPaper = Color(0xFFF5F5F2)
 val WidjetCobalt = Color(0xFF2B3BFF)

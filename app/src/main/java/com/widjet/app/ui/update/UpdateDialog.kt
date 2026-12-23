@@ -32,64 +32,54 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.widjet.app.BuildConfig
 import com.widjet.app.data.update.UpdateUiState
 import com.widjet.app.ui.MainViewModel
+import com.widjet.app.ui.i18n.LocalStrings
 
 /** Boîtes de dialogue du système de mise à jour : proposition, téléchargement, autorisation, installation. */
 @Composable
 fun UpdateDialogHost(viewModel: MainViewModel) {
     val state by viewModel.updateState.collectAsState()
     val context = LocalContext.current
+    val strings = LocalStrings.current
 
     when (val current = state) {
         is UpdateUiState.Available -> AlertDialog(
             onDismissRequest = { viewModel.dismissUpdate() },
             icon = { DialogIcon(Icons.Rounded.SystemUpdate) },
-            title = { Text("Mise à jour disponible") },
+            title = { Text(strings.updateAvailable) },
             text = {
                 Column {
                     Text(
-                        text = "Widjet ${current.info.versionName} est disponible. Vous avez la version ${BuildConfig.VERSION_NAME}.",
+                        text = strings.updateAvailableBody(current.info.versionName, BuildConfig.VERSION_NAME),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     val notes = current.info.cleanNotes()
                     if (notes.isNotBlank()) {
                         Spacer(Modifier.height(10.dp))
-                        Text(
-                            text = notes,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        Text(text = notes, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             },
             confirmButton = {
-                Button(
-                    onClick = { viewModel.startUpdate() },
-                    shape = MaterialTheme.shapes.medium,
-                ) {
-                    Text("Mettre à jour")
-                }
+                Button(onClick = { viewModel.startUpdate() }, shape = MaterialTheme.shapes.large) { Text(strings.updateNow) }
             },
             dismissButton = {
-                TextButton(onClick = { viewModel.dismissUpdate() }) {
-                    Text("Plus tard")
-                }
+                TextButton(onClick = { viewModel.dismissUpdate() }) { Text(strings.later) }
             },
         )
 
         is UpdateUiState.Downloading -> AlertDialog(
             onDismissRequest = {},
             icon = { DialogIcon(Icons.Rounded.SystemUpdate) },
-            title = { Text("Téléchargement…") },
+            title = { Text(strings.downloading) },
             text = {
                 Column {
                     Text(
-                        text = "Widjet ${current.info.versionName} est en cours de téléchargement. Restez dans l'application.",
+                        text = strings.downloadingBody(current.info.versionName),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -100,28 +90,24 @@ fun UpdateDialogHost(viewModel: MainViewModel) {
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        text = if (current.progress != null) "${current.progress} %" else "Connexion à GitHub…",
+                        text = if (current.progress != null) "${current.progress} %" else strings.connecting,
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }
             },
             confirmButton = {},
-            dismissButton = {
-                TextButton(onClick = { viewModel.cancelUpdate() }) {
-                    Text("Annuler")
-                }
-            },
+            dismissButton = { TextButton(onClick = { viewModel.cancelUpdate() }) { Text(strings.cancel) } },
         )
 
         is UpdateUiState.Installing -> AlertDialog(
             onDismissRequest = {},
             icon = { DialogIcon(Icons.Rounded.SystemUpdate) },
-            title = { Text("Installation…") },
+            title = { Text(strings.installing) },
             text = {
                 Column {
                     Text(
-                        text = "Confirmez l'installation dans la fenêtre de votre téléphone. Widjet reste ouvert derrière.",
+                        text = strings.installingBody,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -136,10 +122,10 @@ fun UpdateDialogHost(viewModel: MainViewModel) {
         is UpdateUiState.NeedsPermission -> AlertDialog(
             onDismissRequest = { viewModel.dismissUpdate() },
             icon = { DialogIcon(Icons.Rounded.Lock) },
-            title = { Text("Autoriser l'installation") },
+            title = { Text(strings.allowInstall) },
             text = {
                 Text(
-                    text = "Android demande votre accord pour installer les mises à jour de Widjet. Touchez « Autoriser », activez l'option, puis revenez : la mise à jour reprend automatiquement.",
+                    text = strings.allowBody,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -153,80 +139,54 @@ fun UpdateDialogHost(viewModel: MainViewModel) {
                         ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         runCatching { context.startActivity(intent) }
                     },
-                    shape = MaterialTheme.shapes.medium,
-                ) {
-                    Text("Autoriser")
-                }
+                    shape = MaterialTheme.shapes.large,
+                ) { Text(strings.allow) }
             },
-            dismissButton = {
-                TextButton(onClick = { viewModel.dismissUpdate() }) {
-                    Text("Plus tard")
-                }
-            },
+            dismissButton = { TextButton(onClick = { viewModel.dismissUpdate() }) { Text(strings.later) } },
         )
 
         is UpdateUiState.Failed -> AlertDialog(
             onDismissRequest = { viewModel.dismissUpdate() },
             icon = { DialogIcon(Icons.Rounded.Info) },
-            title = { Text("Mise à jour impossible") },
+            title = { Text(strings.updateFailed) },
             text = {
                 Text(
-                    text = "${current.message}\n\nVérifiez votre connexion puis réessayez.",
+                    text = "${current.message}\n\n${strings.connectionHint}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             },
-            confirmButton = {
-                Button(onClick = { viewModel.startUpdate() }, shape = MaterialTheme.shapes.medium) {
-                    Text("Réessayer")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { viewModel.dismissUpdate() }) {
-                    Text("Fermer")
-                }
-            },
+            confirmButton = { Button(onClick = { viewModel.startUpdate() }, shape = MaterialTheme.shapes.large) { Text(strings.retry) } },
+            dismissButton = { TextButton(onClick = { viewModel.dismissUpdate() }) { Text(strings.close) } },
         )
 
         is UpdateUiState.Error -> AlertDialog(
             onDismissRequest = { viewModel.dismissUpdate() },
             icon = { DialogIcon(Icons.Rounded.Info) },
-            title = { Text("Vérification impossible") },
+            title = { Text(strings.checkFailed) },
             text = {
                 Text(
-                    text = "${current.message}\n\nVérifiez votre connexion Internet puis réessayez.",
+                    text = "${current.message}\n\n${strings.internetHint}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             },
-            confirmButton = {
-                Button(onClick = { viewModel.checkForUpdates(manual = true) }, shape = MaterialTheme.shapes.medium) {
-                    Text("Réessayer")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { viewModel.dismissUpdate() }) {
-                    Text("Fermer")
-                }
-            },
+            confirmButton = { Button(onClick = { viewModel.checkForUpdates(manual = true) }, shape = MaterialTheme.shapes.large) { Text(strings.retry) } },
+            dismissButton = { TextButton(onClick = { viewModel.dismissUpdate() }) { Text(strings.close) } },
         )
 
         is UpdateUiState.Installed -> AlertDialog(
             onDismissRequest = { viewModel.dismissUpdate() },
             icon = { DialogIcon(Icons.Rounded.CheckCircle) },
-            title = { Text("Mise à jour installée") },
+            title = { Text(strings.updated) },
             text = {
                 Text(
-                    text = "Widjet ${current.versionName} est maintenant installé. Vous pouvez profiter des nouveautés !",
+                    text = strings.updatedBody(current.versionName),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             },
-            confirmButton = {
-                Button(onClick = { viewModel.dismissUpdate() }, shape = MaterialTheme.shapes.medium) {
-                    Text("Super")
-                }
-            },
+            confirmButton = { Button(onClick = { viewModel.dismissUpdate() }, shape = MaterialTheme.shapes.large) { Text(strings.great) } },
         )
 
         else -> Unit
@@ -237,18 +197,9 @@ fun UpdateDialogHost(viewModel: MainViewModel) {
 private fun DialogIcon(icon: ImageVector) {
     val colors = MaterialTheme.colorScheme
     Box(
-        modifier = Modifier
-            .size(52.dp)
-            .clip(CircleShape)
-            .background(colors.primaryContainer)
-            .padding(12.dp),
+        modifier = Modifier.size(52.dp).clip(CircleShape).background(colors.primaryContainer).padding(12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = colors.onPrimaryContainer,
-            modifier = Modifier.size(28.dp),
-        )
+        Icon(imageVector = icon, contentDescription = null, tint = colors.onPrimaryContainer, modifier = Modifier.size(28.dp))
     }
 }

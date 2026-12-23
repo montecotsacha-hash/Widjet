@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:id="@+id/clock_root" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center" android:padding="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/clock_c1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PARIS" android:textSize="9sp" android:textColor="#CCFFFFFF" android:fontFamily="monospace" android:gravity="center" />
+            <TextView android:id="@+id/clock_w1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="14:32" android:textSize="20sp" android:textColor="#FFFFFFFF" android:textStyle="bold" android:fontFamily="monospace" android:gravity="center" android:layout_marginTop="2dp" />
+            <TextView android:id="@+id/clock_s1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Aujourd'hui" android:textSize="8sp" android:textColor="#CCFFFFFF" android:gravity="center" android:layout_marginTop="1dp" />
+        </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/clock_c2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PARIS" android:textSize="9sp" android:textColor="#CCFFFFFF" android:fontFamily="monospace" android:gravity="center" />
+            <TextView android:id="@+id/clock_w2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="14:32" android:textSize="20sp" android:textColor="#FFFFFFFF" android:textStyle="bold" android:fontFamily="monospace" android:gravity="center" android:layout_marginTop="2dp" />
+            <TextView android:id="@+id/clock_s2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Aujourd'hui" android:textSize="8sp" android:textColor="#CCFFFFFF" android:gravity="center" android:layout_marginTop="1dp" />
+        </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/clock_c3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PARIS" android:textSize="9sp" android:textColor="#CCFFFFFF" android:fontFamily="monospace" android:gravity="center" />
+            <TextView android:id="@+id/clock_w3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="14:32" android:textSize="20sp" android:textColor="#FFFFFFFF" android:textStyle="bold" android:fontFamily="monospace" android:gravity="center" android:layout_marginTop="2dp" />
+            <TextView android:id="@+id/clock_s3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Aujourd'hui" android:textSize="8sp" android:textColor="#CCFFFFFF" android:gravity="center" android:layout_marginTop="1dp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

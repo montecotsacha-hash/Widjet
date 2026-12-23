@@ -7,22 +7,21 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.widjet.app.BuildConfig
+import com.widjet.app.core.model.AppLanguage
 import com.widjet.app.core.model.City
+import com.widjet.app.core.model.KadrelCatalog
 import com.widjet.app.core.model.SearchEngine
 import com.widjet.app.core.model.ShortcutSlot
 import com.widjet.app.core.model.ShortcutsConfig
-import com.widjet.app.core.model.ThemeMode
-import com.widjet.app.core.model.ThemeSettings
 import com.widjet.app.core.model.TemperatureUnit
+import com.widjet.app.core.model.ThemeMode
 import com.widjet.app.core.model.UserSettings
-import com.widjet.app.core.model.WidgetCategory
 import com.widjet.app.core.model.WidgetType
 import com.widjet.app.data.calendar.CalendarEvent
 import com.widjet.app.data.calendar.CalendarRepository
 import com.widjet.app.data.media.MediaRepository
 import com.widjet.app.data.media.NowPlaying
 import com.widjet.app.data.preferences.WidgetPreferences
-import com.widjet.app.data.quotes.QuoteCatalog
 import com.widjet.app.data.shortcuts.InstalledApp
 import com.widjet.app.data.shortcuts.ShortcutsRepository
 import com.widjet.app.data.system.SystemSnapshot
@@ -34,6 +33,7 @@ import com.widjet.app.data.update.UpdateUiState
 import com.widjet.app.data.weather.WeatherRepository
 import com.widjet.app.data.weather.WeatherSnapshot
 import com.widjet.app.widgets.WidgetUpdater
+import com.widjet.app.widgets.catalog.CatalogLive
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -52,7 +52,7 @@ import kotlin.random.Random
 sealed interface Screen {
     data object Home : Screen
     data object Settings : Screen
-    data class Category(val category: WidgetCategory) : Screen
+    data class Category(val key: String) : Screen
     data class Config(val type: WidgetType) : Screen
 }
 
@@ -70,7 +70,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val weatherRefreshing: StateFlow<Boolean> = weatherRepository.isRefreshing
     val weatherError: StateFlow<String?> = weatherRepository.error
 
-    /** État de la batterie, du stockage et de la mémoire, rafraîchi tant que l'application vit. */
     val systemStats: StateFlow<SystemSnapshot> = flow {
         while (true) {
             emit(SystemStats.read(app))
@@ -99,7 +98,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _hasMediaAccess = MutableStateFlow(MediaRepository.hasAccess(app))
     val hasMediaAccess: StateFlow<Boolean> = _hasMediaAccess.asStateFlow()
 
-    /** Interrogation légère de la session média active, uniquement tant que le ViewModel vit. */
+    private val _hasUsageAccess = MutableStateFlow(CatalogLive.hasUsageAccess(app))
+    val hasUsageAccess: StateFlow<Boolean> = _hasUsageAccess.asStateFlow()
+
+    private val _hasContactsPermission = MutableStateFlow(
+        androidx.core.content.ContextCompat.checkSelfPermission(app, android.Manifest.permission.READ_CONTACTS) == android.content.pm.PackageManager.PERMISSION_GRANTED,
+    )
+    val hasContactsPermission: StateFlow<Boolean> = _hasContactsPermission.asStateFlow()
+
+    private val _hasActivityPermission = MutableStateFlow(
+        Build.VERSION.SDK_INT < 29 || androidx.core.content.ContextCompat.checkSelfPermission(app, android.Manifest.permission.ACTIVITY_RECOGNITION) == android.content.pm.PackageManager.PERMISSION_GRANTED,
+    )
+    val hasActivityPermission: StateFlow<Boolean> = _hasActivityPermission.asStateFlow()
+
     val nowPlaying: StateFlow<NowPlaying?> = flow {
         while (true) {
             emit(MediaRepository.readNowPlaying(app))
@@ -108,7 +119,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }.flowOn(Dispatchers.IO).stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     // Mises à jour
-
     private val _updateState = MutableStateFlow<UpdateUiState>(UpdateUiState.Idle)
     val updateState: StateFlow<UpdateUiState> = _updateState.asStateFlow()
     private var lastUpdateCheckMs = 0L
@@ -143,7 +153,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // Navigation
-
     fun openConfig(type: WidgetType) {
         _screen.value = Screen.Config(type)
     }
@@ -152,18 +161,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         WidgetType.fromKey(key)?.let { openConfig(it) }
     }
 
-    fun openCategory(category: WidgetCategory) {
-        _screen.value = Screen.Category(category)
+    fun openCategory(key: String) {
+        if (KadrelCatalog.category(key) != null) _screen.value = Screen.Category(key)
     }
 
     fun openCategoryByKey(key: String?) {
-        WidgetCategory.fromKey(key)?.let { openCategory(it) }
+        if (key != null) openCategory(key)
     }
 
     fun selectTab(target: Screen) {
-        if (target is Screen.Home || target is Screen.Settings) {
-            _screen.value = target
-        }
+        if (target is Screen.Home || target is Screen.Settings) _screen.value = target
     }
 
     fun goHome() {
@@ -172,29 +179,45 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun goBack() {
         _screen.value = when (val current = _screen.value) {
-            is Screen.Config -> Screen.Category(WidgetCategory.of(current.type))
+            is Screen.Config -> {
+                val cat = KadrelCatalog.categories.firstOrNull { c -> c.widgets.any { it.configType == current.type } }
+                if (cat != null) Screen.Category(cat.key) else Screen.Home
+            }
             is Screen.Category -> Screen.Home
             is Screen.Settings -> Screen.Home
             Screen.Home -> Screen.Home
         }
     }
 
-    // Apparence
+    // Apparence et langue
+    fun setLanguage(language: AppLanguage) {
+        viewModelScope.launch {
+            prefs.updateLanguage(language)
+            WidgetUpdater.updateAll(app)
+        }
+    }
 
     fun setThemeMode(mode: ThemeMode) {
+        viewModelScope.launch { prefs.updateTheme { it.copy(mode = mode) } }
+    }
+
+    fun setDynamicColor(enabled: Boolean) {
+        viewModelScope.launch { prefs.updateTheme { it.copy(useDynamicColor = enabled) } }
+    }
+
+    fun resetCounters() {
         viewModelScope.launch {
-            prefs.updateTheme { it.copy(mode = mode) }
+            prefs.resetAllCounters()
             WidgetUpdater.updateAll(app)
         }
     }
 
     // Météo
-
     fun setWeatherCity(city: City) {
         viewModelScope.launch {
             prefs.updateWeatherCity(city)
             _cityResults.value = emptyList()
-            WidgetUpdater.updateWeather(app)
+            WidgetUpdater.refreshWeather(app)
             weatherRepository.refresh(force = true)
         }
     }
@@ -228,18 +251,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // Agenda
-
     fun setCalendarTitle(title: String) {
         viewModelScope.launch {
             prefs.updateCalendar { it.copy(title = title.take(28)) }
-            WidgetUpdater.updateCalendar(app)
+            WidgetUpdater.updateCategory(app, "calendar")
         }
     }
 
     fun setCalendarDays(days: Int) {
         viewModelScope.launch {
             prefs.updateCalendar { it.copy(daysAhead = days.coerceIn(1, 14)) }
-            WidgetUpdater.updateCalendar(app)
+            WidgetUpdater.updateCategory(app, "calendar")
             reloadCalendarPreview()
         }
     }
@@ -247,7 +269,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun setCalendarShowAllDay(enabled: Boolean) {
         viewModelScope.launch {
             prefs.updateCalendar { it.copy(showAllDay = enabled) }
-            WidgetUpdater.updateCalendar(app)
+            WidgetUpdater.updateCategory(app, "calendar")
             reloadCalendarPreview()
         }
     }
@@ -255,34 +277,38 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun onCalendarPermissionResult(granted: Boolean) {
         _hasCalendarPermission.value = granted
         reloadCalendarPreview()
+        viewModelScope.launch { WidgetUpdater.updateCategory(app, "calendar") }
     }
 
     // Musique
-
     fun setMusicTitle(title: String) {
         viewModelScope.launch {
             prefs.updateMusic { it.copy(title = title.take(24)) }
-            WidgetUpdater.updateMusic(app)
+            WidgetUpdater.updateCategory(app, "music")
         }
     }
 
     fun setMusicShowAlbumArt(enabled: Boolean) {
         viewModelScope.launch {
             prefs.updateMusic { it.copy(showAlbumArt = enabled) }
-            WidgetUpdater.updateMusic(app)
+            WidgetUpdater.updateCategory(app, "music")
         }
     }
 
     fun mediaAction(action: String) {
-        viewModelScope.launch(Dispatchers.IO) { MediaRepository.control(app, action) }
+        viewModelScope.launch(Dispatchers.IO) {
+            MediaRepository.control(app, action)
+            WidgetUpdater.updateCategory(app, "music")
+        }
     }
 
     // Raccourcis
-
     fun setShortcutsTitle(title: String) {
         viewModelScope.launch {
             prefs.updateShortcuts { it.copy(title = title.take(28)) }
-            WidgetUpdater.updateShortcuts(app)
+            WidgetUpdater.updateCategory(app, "app")
+            WidgetUpdater.updateCategory(app, "folders")
+            WidgetUpdater.updateCategory(app, "custom_app")
         }
     }
 
@@ -294,12 +320,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 if (index in 0..3) slots[index] = slot
                 config.copy(slots = slots)
             }
-            WidgetUpdater.updateShortcuts(app)
+            WidgetUpdater.updateCategory(app, "app")
+            WidgetUpdater.updateCategory(app, "folders")
+            WidgetUpdater.updateCategory(app, "custom_app")
         }
     }
 
     // Widgets complémentaires
-
     private fun todayKey(): String = LocalDate.now().toString()
 
     fun setHydrationGoal(goal: Int) {
@@ -309,7 +336,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val base = if (config.date == today) config else config.copy(count = 0, date = today)
                 base.copy(goalGlasses = goal.coerceIn(4, 16), date = today)
             }
-            WidgetUpdater.updateHydration(app)
         }
     }
 
@@ -320,7 +346,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val base = if (config.date == today) config else config.copy(count = 0, date = today)
                 base.copy(count = (base.count + delta).coerceIn(0, 99), date = today)
             }
-            WidgetUpdater.updateHydration(app)
         }
     }
 
@@ -328,90 +353,81 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             val today = todayKey()
             prefs.updateHydration { it.copy(count = 0, date = today) }
-            WidgetUpdater.updateHydration(app)
         }
     }
 
     fun nextQuote() {
-        viewModelScope.launch {
-            prefs.updateQuote { it.copy(index = (it.index + 1) % QuoteCatalog.all.size) }
-            WidgetUpdater.updateQuote(app)
-        }
+        viewModelScope.launch { prefs.updateQuote { it.copy(index = (it.index + 1) % 10) } }
     }
 
     fun setQuoteShowAuthor(enabled: Boolean) {
-        viewModelScope.launch {
-            prefs.updateQuote { it.copy(showAuthor = enabled) }
-            WidgetUpdater.updateQuote(app)
-        }
+        viewModelScope.launch { prefs.updateQuote { it.copy(showAuthor = enabled) } }
     }
 
     fun setNoteTitle(title: String) {
         viewModelScope.launch {
             prefs.updateNote { it.copy(title = title.take(24)) }
-            WidgetUpdater.updateNote(app)
+            WidgetUpdater.updateCategory(app, "notes_lists")
         }
     }
 
     fun setNoteText(text: String) {
         viewModelScope.launch {
             prefs.updateNote { it.copy(text = text.take(220)) }
-            WidgetUpdater.updateNote(app)
+            WidgetUpdater.updateCategory(app, "notes_lists")
         }
     }
 
     fun setPhotoUri(uri: String) {
         viewModelScope.launch {
             prefs.updatePhoto { it.copy(uri = uri) }
-            WidgetUpdater.updatePhoto(app)
+            WidgetUpdater.updateCategory(app, "photo")
         }
     }
 
     fun clearPhoto() {
         viewModelScope.launch {
             prefs.updatePhoto { it.copy(uri = "") }
-            WidgetUpdater.updatePhoto(app)
+            WidgetUpdater.updateCategory(app, "photo")
         }
     }
 
     fun setPhotoCaption(caption: String) {
         viewModelScope.launch {
             prefs.updatePhoto { it.copy(caption = caption.take(40)) }
-            WidgetUpdater.updatePhoto(app)
+            WidgetUpdater.updateCategory(app, "photo")
         }
     }
 
     fun setSearchEngine(engine: SearchEngine) {
         viewModelScope.launch {
             prefs.updateSearch { it.copy(engine = engine) }
-            WidgetUpdater.updateSearch(app)
+            WidgetUpdater.updateCategory(app, "google_search")
         }
     }
 
     fun setSearchTitle(title: String) {
         viewModelScope.launch {
             prefs.updateSearch { it.copy(title = title.take(24)) }
-            WidgetUpdater.updateSearch(app)
+            WidgetUpdater.updateCategory(app, "google_search")
         }
     }
 
     fun setMonthStartMonday(enabled: Boolean) {
         viewModelScope.launch {
             prefs.updateMonth { it.copy(startMonday = enabled) }
-            WidgetUpdater.updateMonth(app)
+            WidgetUpdater.updateCategory(app, "calendar")
         }
     }
 
     fun rollDice() {
         viewModelScope.launch {
             prefs.updateDice { it.copy(value = Random.nextInt(1, 7)) }
-            WidgetUpdater.updateDice(app)
+            WidgetUpdater.updateCategory(app, "games")
         }
     }
 
     // Mises à jour
-
-    /** Interroge la dernière release GitHub. En automatique, au maximum une fois toutes les 30 minutes. */
     fun checkForUpdates(manual: Boolean = false) {
         val now = System.currentTimeMillis()
         val state = _updateState.value
@@ -448,7 +464,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    /** Télécharge l'APK de la release puis lance l'installation Android, sans quitter l'application. */
     fun startUpdate() {
         val state = _updateState.value
         val info = pendingUpdate
@@ -492,7 +507,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _updateState.value = UpdateUiState.Idle
     }
 
-    /** Appelé quand l'application revient au premier plan (démarrage, retour des réglages Android…). */
     fun onAppResume() {
         val state = _updateState.value
         if (state is UpdateUiState.NeedsPermission) {
@@ -506,11 +520,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // Autorisations et état système
-
     fun refreshAccessStates() {
         _hasMediaAccess.value = MediaRepository.hasAccess(app)
         val calendarGranted = calendarRepository.hasPermission()
         _hasCalendarPermission.value = calendarGranted
+        _hasUsageAccess.value = CatalogLive.hasUsageAccess(app)
+        _hasContactsPermission.value = androidx.core.content.ContextCompat.checkSelfPermission(app, android.Manifest.permission.READ_CONTACTS) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        _hasActivityPermission.value = Build.VERSION.SDK_INT < 29 || androidx.core.content.ContextCompat.checkSelfPermission(app, android.Manifest.permission.ACTIVITY_RECOGNITION) == android.content.pm.PackageManager.PERMISSION_GRANTED
         if (calendarGranted) reloadCalendarPreview()
     }
 

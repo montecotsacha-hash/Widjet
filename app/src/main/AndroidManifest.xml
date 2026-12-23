@@ -3,13 +3,30 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" xmlns:tools="http://schemas.android.com/tools" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false" />
 
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
         </intent>
     </queries>
 
@@ -36,1960 +53,3693 @@
         </activity>
 
         <receiver
-            android:name=".widgets.weather.WeatherWidgetReceiver"
+            android:name=".widgets.catalog.Kad001Receiver"
             android:exported="true"
-            android:label="@string/widget_weather_label">
+            android:label="@string/w_label_001">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/weather_widget_info" />
+                android:resource="@xml/widget_kad_001" />
         </receiver>
-
         <receiver
-            android:name=".widgets.calendar.CalendarWidgetReceiver"
+            android:name=".widgets.catalog.Kad002Receiver"
             android:exported="true"
-            android:label="@string/widget_calendar_label">
+            android:label="@string/w_label_002">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/calendar_widget_info" />
+                android:resource="@xml/widget_kad_002" />
         </receiver>
-
         <receiver
-            android:name=".widgets.music.MusicWidgetReceiver"
+            android:name=".widgets.catalog.Kad003Receiver"
             android:exported="true"
-            android:label="@string/widget_music_label">
+            android:label="@string/w_label_003">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/music_widget_info" />
+                android:resource="@xml/widget_kad_003" />
         </receiver>
-
         <receiver
-            android:name=".widgets.shortcuts.ShortcutsWidgetReceiver"
+            android:name=".widgets.catalog.Kad004Receiver"
             android:exported="true"
-            android:label="@string/widget_shortcuts_label">
+            android:label="@string/w_label_004">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/shortcuts_widget_info" />
+                android:resource="@xml/widget_kad_004" />
         </receiver>
-
         <receiver
-            android:name=".widgets.extra.BatteryWidgetReceiver"
+            android:name=".widgets.catalog.Kad005Receiver"
             android:exported="true"
-            android:label="@string/widget_battery_label">
+            android:label="@string/w_label_005">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/battery_widget_info" />
+                android:resource="@xml/widget_kad_005" />
         </receiver>
-
         <receiver
-            android:name=".widgets.extra.SystemWidgetReceiver"
+            android:name=".widgets.catalog.Kad006Receiver"
             android:exported="true"
-            android:label="@string/widget_system_label">
+            android:label="@string/w_label_006">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/system_widget_info" />
+                android:resource="@xml/widget_kad_006" />
         </receiver>
-
         <receiver
-            android:name=".widgets.extra.HydrationWidgetReceiver"
+            android:name=".widgets.catalog.Kad007Receiver"
             android:exported="true"
-            android:label="@string/widget_hydration_label">
+            android:label="@string/w_label_007">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/hydration_widget_info" />
+                android:resource="@xml/widget_kad_007" />
         </receiver>
-
         <receiver
-            android:name=".widgets.extra.QuoteWidgetReceiver"
+            android:name=".widgets.catalog.Kad008Receiver"
             android:exported="true"
-            android:label="@string/widget_quote_label">
+            android:label="@string/w_label_008">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/quote_widget_info" />
+                android:resource="@xml/widget_kad_008" />
         </receiver>
-
         <receiver
-            android:name=".widgets.extra.NoteWidgetReceiver"
+            android:name=".widgets.catalog.Kad009Receiver"
             android:exported="true"
-            android:label="@string/widget_note_label">
+            android:label="@string/w_label_009">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/note_widget_info" />
+                android:resource="@xml/widget_kad_009" />
         </receiver>
-
         <receiver
-            android:name=".widgets.extra.PhotoWidgetReceiver"
+            android:name=".widgets.catalog.Kad010Receiver"
             android:exported="true"
-            android:label="@string/widget_photo_label">
+            android:label="@string/w_label_010">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/photo_widget_info" />
+                android:resource="@xml/widget_kad_010" />
         </receiver>
-
         <receiver
-            android:name=".widgets.extra.SearchWidgetReceiver"
+            android:name=".widgets.catalog.Kad011Receiver"
             android:exported="true"
-            android:label="@string/widget_search_label">
+            android:label="@string/w_label_011">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/search_widget_info" />
+                android:resource="@xml/widget_kad_011" />
         </receiver>
-
         <receiver
-            android:name=".widgets.extra.MonthWidgetReceiver"
+            android:name=".widgets.catalog.Kad012Receiver"
             android:exported="true"
-            android:label="@string/widget_month_label">
+            android:label="@string/w_label_012">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/month_widget_info" />
+                android:resource="@xml/widget_kad_012" />
         </receiver>
-
         <receiver
-            android:name=".widgets.extra.DiceWidgetReceiver"
+            android:name=".widgets.catalog.Kad013Receiver"
             android:exported="true"
-            android:label="@string/widget_dice_label">
+            android:label="@string/w_label_013">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/dice_widget_info" />
+                android:resource="@xml/widget_kad_013" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather01Receiver"
+            android:name=".widgets.catalog.Kad014Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Pastille · Carbone">
+            android:label="@string/w_label_014">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_01" />
+                android:resource="@xml/widget_kad_014" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather02Receiver"
+            android:name=".widgets.catalog.Kad015Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Pastille · Papier">
+            android:label="@string/w_label_015">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_02" />
+                android:resource="@xml/widget_kad_015" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather03Receiver"
+            android:name=".widgets.catalog.Kad016Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Pastille · Cobalt">
+            android:label="@string/w_label_016">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_03" />
+                android:resource="@xml/widget_kad_016" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather04Receiver"
+            android:name=".widgets.catalog.Kad017Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Pastille · Encre">
+            android:label="@string/w_label_017">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_04" />
+                android:resource="@xml/widget_kad_017" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather05Receiver"
+            android:name=".widgets.catalog.Kad018Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Pastille · Nuit">
+            android:label="@string/w_label_018">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_05" />
+                android:resource="@xml/widget_kad_018" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather06Receiver"
+            android:name=".widgets.catalog.Kad019Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Bandeau · Carbone">
+            android:label="@string/w_label_019">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_06" />
+                android:resource="@xml/widget_kad_019" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather07Receiver"
+            android:name=".widgets.catalog.Kad020Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Bandeau · Papier">
+            android:label="@string/w_label_020">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_07" />
+                android:resource="@xml/widget_kad_020" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather08Receiver"
+            android:name=".widgets.catalog.Kad021Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Bandeau · Cobalt">
+            android:label="@string/w_label_021">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_08" />
+                android:resource="@xml/widget_kad_021" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather09Receiver"
+            android:name=".widgets.catalog.Kad022Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Bandeau · Encre">
+            android:label="@string/w_label_022">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_09" />
+                android:resource="@xml/widget_kad_022" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather10Receiver"
+            android:name=".widgets.catalog.Kad023Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Bandeau · Nuit">
+            android:label="@string/w_label_023">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_10" />
+                android:resource="@xml/widget_kad_023" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather11Receiver"
+            android:name=".widgets.catalog.Kad024Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Carré · Carbone">
+            android:label="@string/w_label_024">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_11" />
+                android:resource="@xml/widget_kad_024" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather12Receiver"
+            android:name=".widgets.catalog.Kad025Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Carré · Papier">
+            android:label="@string/w_label_025">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_12" />
+                android:resource="@xml/widget_kad_025" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather13Receiver"
+            android:name=".widgets.catalog.Kad026Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Carré · Cobalt">
+            android:label="@string/w_label_026">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_13" />
+                android:resource="@xml/widget_kad_026" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather14Receiver"
+            android:name=".widgets.catalog.Kad027Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Carré · Encre">
+            android:label="@string/w_label_027">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_14" />
+                android:resource="@xml/widget_kad_027" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather15Receiver"
+            android:name=".widgets.catalog.Kad028Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Carré · Nuit">
+            android:label="@string/w_label_028">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_15" />
+                android:resource="@xml/widget_kad_028" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather16Receiver"
+            android:name=".widgets.catalog.Kad029Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Heures · Carbone">
+            android:label="@string/w_label_029">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_16" />
+                android:resource="@xml/widget_kad_029" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather17Receiver"
+            android:name=".widgets.catalog.Kad030Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Heures · Papier">
+            android:label="@string/w_label_030">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_17" />
+                android:resource="@xml/widget_kad_030" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather18Receiver"
+            android:name=".widgets.catalog.Kad031Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Heures · Cobalt">
+            android:label="@string/w_label_031">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_18" />
+                android:resource="@xml/widget_kad_031" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather19Receiver"
+            android:name=".widgets.catalog.Kad032Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Heures · Encre">
+            android:label="@string/w_label_032">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_19" />
+                android:resource="@xml/widget_kad_032" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather20Receiver"
+            android:name=".widgets.catalog.Kad033Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Heures · Nuit">
+            android:label="@string/w_label_033">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_20" />
+                android:resource="@xml/widget_kad_033" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather21Receiver"
+            android:name=".widgets.catalog.Kad034Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Classique · Carbone">
+            android:label="@string/w_label_034">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_21" />
+                android:resource="@xml/widget_kad_034" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather22Receiver"
+            android:name=".widgets.catalog.Kad035Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Classique · Papier">
+            android:label="@string/w_label_035">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_22" />
+                android:resource="@xml/widget_kad_035" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather23Receiver"
+            android:name=".widgets.catalog.Kad036Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Classique · Cobalt">
+            android:label="@string/w_label_036">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_23" />
+                android:resource="@xml/widget_kad_036" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather24Receiver"
+            android:name=".widgets.catalog.Kad037Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Classique · Encre">
+            android:label="@string/w_label_037">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_24" />
+                android:resource="@xml/widget_kad_037" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather25Receiver"
+            android:name=".widgets.catalog.Kad038Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Classique · Nuit">
+            android:label="@string/w_label_038">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_25" />
+                android:resource="@xml/widget_kad_038" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather26Receiver"
+            android:name=".widgets.catalog.Kad039Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Panorama · Carbone">
+            android:label="@string/w_label_039">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_26" />
+                android:resource="@xml/widget_kad_039" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather27Receiver"
+            android:name=".widgets.catalog.Kad040Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Panorama · Papier">
+            android:label="@string/w_label_040">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_27" />
+                android:resource="@xml/widget_kad_040" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather28Receiver"
+            android:name=".widgets.catalog.Kad041Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Panorama · Cobalt">
+            android:label="@string/w_label_041">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_28" />
+                android:resource="@xml/widget_kad_041" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather29Receiver"
+            android:name=".widgets.catalog.Kad042Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Panorama · Encre">
+            android:label="@string/w_label_042">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_29" />
+                android:resource="@xml/widget_kad_042" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenWeather30Receiver"
+            android:name=".widgets.catalog.Kad043Receiver"
             android:exported="true"
-            android:label="Widjet · Météo · Panorama · Nuit">
+            android:label="@string/w_label_043">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_weather_30" />
+                android:resource="@xml/widget_kad_043" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda01Receiver"
+            android:name=".widgets.catalog.Kad044Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Jour · Papier">
+            android:label="@string/w_label_044">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_01" />
+                android:resource="@xml/widget_kad_044" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda02Receiver"
+            android:name=".widgets.catalog.Kad045Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Jour · Prune">
+            android:label="@string/w_label_045">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_02" />
+                android:resource="@xml/widget_kad_045" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda03Receiver"
+            android:name=".widgets.catalog.Kad046Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Jour · Sauge">
+            android:label="@string/w_label_046">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_03" />
+                android:resource="@xml/widget_kad_046" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda04Receiver"
+            android:name=".widgets.catalog.Kad047Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Jour · Sable">
+            android:label="@string/w_label_047">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_04" />
+                android:resource="@xml/widget_kad_047" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda05Receiver"
+            android:name=".widgets.catalog.Kad048Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Jour · Carbone">
+            android:label="@string/w_label_048">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_05" />
+                android:resource="@xml/widget_kad_048" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda06Receiver"
+            android:name=".widgets.catalog.Kad049Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Prochain · Papier">
+            android:label="@string/w_label_049">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_06" />
+                android:resource="@xml/widget_kad_049" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda07Receiver"
+            android:name=".widgets.catalog.Kad050Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Prochain · Prune">
+            android:label="@string/w_label_050">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_07" />
+                android:resource="@xml/widget_kad_050" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda08Receiver"
+            android:name=".widgets.catalog.Kad051Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Prochain · Sauge">
+            android:label="@string/w_label_051">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_08" />
+                android:resource="@xml/widget_kad_051" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda09Receiver"
+            android:name=".widgets.catalog.Kad052Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Prochain · Sable">
+            android:label="@string/w_label_052">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_09" />
+                android:resource="@xml/widget_kad_052" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda10Receiver"
+            android:name=".widgets.catalog.Kad053Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Prochain · Carbone">
+            android:label="@string/w_label_053">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_10" />
+                android:resource="@xml/widget_kad_053" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda11Receiver"
+            android:name=".widgets.catalog.Kad054Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Aujourd&#x27;hui · Papier">
+            android:label="@string/w_label_054">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_11" />
+                android:resource="@xml/widget_kad_054" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda12Receiver"
+            android:name=".widgets.catalog.Kad055Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Aujourd&#x27;hui · Prune">
+            android:label="@string/w_label_055">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_12" />
+                android:resource="@xml/widget_kad_055" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda13Receiver"
+            android:name=".widgets.catalog.Kad056Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Aujourd&#x27;hui · Sauge">
+            android:label="@string/w_label_056">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_13" />
+                android:resource="@xml/widget_kad_056" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda14Receiver"
+            android:name=".widgets.catalog.Kad057Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Aujourd&#x27;hui · Sable">
+            android:label="@string/w_label_057">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_14" />
+                android:resource="@xml/widget_kad_057" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda15Receiver"
+            android:name=".widgets.catalog.Kad058Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Aujourd&#x27;hui · Carbone">
+            android:label="@string/w_label_058">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_15" />
+                android:resource="@xml/widget_kad_058" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda16Receiver"
+            android:name=".widgets.catalog.Kad059Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Semaine · Papier">
+            android:label="@string/w_label_059">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_16" />
+                android:resource="@xml/widget_kad_059" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda17Receiver"
+            android:name=".widgets.catalog.Kad060Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Semaine · Prune">
+            android:label="@string/w_label_060">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_17" />
+                android:resource="@xml/widget_kad_060" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda18Receiver"
+            android:name=".widgets.catalog.Kad061Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Semaine · Sauge">
+            android:label="@string/w_label_061">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_18" />
+                android:resource="@xml/widget_kad_061" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda19Receiver"
+            android:name=".widgets.catalog.Kad062Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Semaine · Sable">
+            android:label="@string/w_label_062">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_19" />
+                android:resource="@xml/widget_kad_062" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda20Receiver"
+            android:name=".widgets.catalog.Kad063Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Semaine · Carbone">
+            android:label="@string/w_label_063">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_20" />
+                android:resource="@xml/widget_kad_063" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda21Receiver"
+            android:name=".widgets.catalog.Kad064Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Mois · Papier">
+            android:label="@string/w_label_064">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_21" />
+                android:resource="@xml/widget_kad_064" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda22Receiver"
+            android:name=".widgets.catalog.Kad065Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Mois · Prune">
+            android:label="@string/w_label_065">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_22" />
+                android:resource="@xml/widget_kad_065" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda23Receiver"
+            android:name=".widgets.catalog.Kad066Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Mois · Sauge">
+            android:label="@string/w_label_066">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_23" />
+                android:resource="@xml/widget_kad_066" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda24Receiver"
+            android:name=".widgets.catalog.Kad067Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Mois · Sable">
+            android:label="@string/w_label_067">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_24" />
+                android:resource="@xml/widget_kad_067" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda25Receiver"
+            android:name=".widgets.catalog.Kad068Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Mois · Carbone">
+            android:label="@string/w_label_068">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_25" />
+                android:resource="@xml/widget_kad_068" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda26Receiver"
+            android:name=".widgets.catalog.Kad069Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Agenda · Papier">
+            android:label="@string/w_label_069">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_26" />
+                android:resource="@xml/widget_kad_069" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda27Receiver"
+            android:name=".widgets.catalog.Kad070Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Agenda · Prune">
+            android:label="@string/w_label_070">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_27" />
+                android:resource="@xml/widget_kad_070" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda28Receiver"
+            android:name=".widgets.catalog.Kad071Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Agenda · Sauge">
+            android:label="@string/w_label_071">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_28" />
+                android:resource="@xml/widget_kad_071" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda29Receiver"
+            android:name=".widgets.catalog.Kad072Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Agenda · Sable">
+            android:label="@string/w_label_072">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_29" />
+                android:resource="@xml/widget_kad_072" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenAgenda30Receiver"
+            android:name=".widgets.catalog.Kad073Receiver"
             android:exported="true"
-            android:label="Widjet · Agenda · Agenda · Carbone">
+            android:label="@string/w_label_073">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_agenda_30" />
+                android:resource="@xml/widget_kad_073" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic01Receiver"
+            android:name=".widgets.catalog.Kad074Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Pastille · Nuit">
+            android:label="@string/w_label_074">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_01" />
+                android:resource="@xml/widget_kad_074" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic02Receiver"
+            android:name=".widgets.catalog.Kad075Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Pastille · Cobalt">
+            android:label="@string/w_label_075">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_02" />
+                android:resource="@xml/widget_kad_075" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic03Receiver"
+            android:name=".widgets.catalog.Kad076Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Pastille · Prune">
+            android:label="@string/w_label_076">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_03" />
+                android:resource="@xml/widget_kad_076" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic04Receiver"
+            android:name=".widgets.catalog.Kad077Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Pastille · Encre">
+            android:label="@string/w_label_077">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_04" />
+                android:resource="@xml/widget_kad_077" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic05Receiver"
+            android:name=".widgets.catalog.Kad078Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Pastille · Carbone">
+            android:label="@string/w_label_078">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_05" />
+                android:resource="@xml/widget_kad_078" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic06Receiver"
+            android:name=".widgets.catalog.Kad079Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Titre · Nuit">
+            android:label="@string/w_label_079">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_06" />
+                android:resource="@xml/widget_kad_079" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic07Receiver"
+            android:name=".widgets.catalog.Kad080Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Titre · Cobalt">
+            android:label="@string/w_label_080">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_07" />
+                android:resource="@xml/widget_kad_080" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic08Receiver"
+            android:name=".widgets.catalog.Kad081Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Titre · Prune">
+            android:label="@string/w_label_081">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_08" />
+                android:resource="@xml/widget_kad_081" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic09Receiver"
+            android:name=".widgets.catalog.Kad082Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Titre · Encre">
+            android:label="@string/w_label_082">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_09" />
+                android:resource="@xml/widget_kad_082" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic10Receiver"
+            android:name=".widgets.catalog.Kad083Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Titre · Carbone">
+            android:label="@string/w_label_083">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_10" />
+                android:resource="@xml/widget_kad_083" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic11Receiver"
+            android:name=".widgets.catalog.Kad084Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Commandes · Nuit">
+            android:label="@string/w_label_084">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_11" />
+                android:resource="@xml/widget_kad_084" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic12Receiver"
+            android:name=".widgets.catalog.Kad085Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Commandes · Cobalt">
+            android:label="@string/w_label_085">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_12" />
+                android:resource="@xml/widget_kad_085" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic13Receiver"
+            android:name=".widgets.catalog.Kad086Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Commandes · Prune">
+            android:label="@string/w_label_086">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_13" />
+                android:resource="@xml/widget_kad_086" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic14Receiver"
+            android:name=".widgets.catalog.Kad087Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Commandes · Encre">
+            android:label="@string/w_label_087">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_14" />
+                android:resource="@xml/widget_kad_087" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic15Receiver"
+            android:name=".widgets.catalog.Kad088Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Commandes · Carbone">
+            android:label="@string/w_label_088">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_15" />
+                android:resource="@xml/widget_kad_088" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic16Receiver"
+            android:name=".widgets.catalog.Kad089Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Bandeau · Nuit">
+            android:label="@string/w_label_089">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_16" />
+                android:resource="@xml/widget_kad_089" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic17Receiver"
+            android:name=".widgets.catalog.Kad090Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Bandeau · Cobalt">
+            android:label="@string/w_label_090">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_17" />
+                android:resource="@xml/widget_kad_090" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic18Receiver"
+            android:name=".widgets.catalog.Kad091Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Bandeau · Prune">
+            android:label="@string/w_label_091">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_18" />
+                android:resource="@xml/widget_kad_091" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic19Receiver"
+            android:name=".widgets.catalog.Kad092Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Bandeau · Encre">
+            android:label="@string/w_label_092">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_19" />
+                android:resource="@xml/widget_kad_092" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic20Receiver"
+            android:name=".widgets.catalog.Kad093Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Bandeau · Carbone">
+            android:label="@string/w_label_093">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_20" />
+                android:resource="@xml/widget_kad_093" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic21Receiver"
+            android:name=".widgets.catalog.Kad094Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Carré · Nuit">
+            android:label="@string/w_label_094">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_21" />
+                android:resource="@xml/widget_kad_094" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic22Receiver"
+            android:name=".widgets.catalog.Kad095Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Carré · Cobalt">
+            android:label="@string/w_label_095">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_22" />
+                android:resource="@xml/widget_kad_095" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic23Receiver"
+            android:name=".widgets.catalog.Kad096Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Carré · Prune">
+            android:label="@string/w_label_096">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_23" />
+                android:resource="@xml/widget_kad_096" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic24Receiver"
+            android:name=".widgets.catalog.Kad097Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Carré · Encre">
+            android:label="@string/w_label_097">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_24" />
+                android:resource="@xml/widget_kad_097" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic25Receiver"
+            android:name=".widgets.catalog.Kad098Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Carré · Carbone">
+            android:label="@string/w_label_098">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_25" />
+                android:resource="@xml/widget_kad_098" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic26Receiver"
+            android:name=".widgets.catalog.Kad099Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Étiquette · Nuit">
+            android:label="@string/w_label_099">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_26" />
+                android:resource="@xml/widget_kad_099" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic27Receiver"
+            android:name=".widgets.catalog.Kad100Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Étiquette · Cobalt">
+            android:label="@string/w_label_100">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_27" />
+                android:resource="@xml/widget_kad_100" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic28Receiver"
+            android:name=".widgets.catalog.Kad101Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Étiquette · Prune">
+            android:label="@string/w_label_101">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_28" />
+                android:resource="@xml/widget_kad_101" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic29Receiver"
+            android:name=".widgets.catalog.Kad102Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Étiquette · Encre">
+            android:label="@string/w_label_102">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_29" />
+                android:resource="@xml/widget_kad_102" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenMusic30Receiver"
+            android:name=".widgets.catalog.Kad103Receiver"
             android:exported="true"
-            android:label="Widjet · Musique · Étiquette · Carbone">
+            android:label="@string/w_label_103">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_music_30" />
+                android:resource="@xml/widget_kad_103" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials01Receiver"
+            android:name=".widgets.catalog.Kad104Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Batterie · Carbone">
+            android:label="@string/w_label_104">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_01" />
+                android:resource="@xml/widget_kad_104" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials02Receiver"
+            android:name=".widgets.catalog.Kad105Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Batterie · Papier">
+            android:label="@string/w_label_105">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_02" />
+                android:resource="@xml/widget_kad_105" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials03Receiver"
+            android:name=".widgets.catalog.Kad106Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Batterie · Sauge">
+            android:label="@string/w_label_106">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_03" />
+                android:resource="@xml/widget_kad_106" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials04Receiver"
+            android:name=".widgets.catalog.Kad107Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Batterie · Sable">
+            android:label="@string/w_label_107">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_04" />
+                android:resource="@xml/widget_kad_107" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials05Receiver"
+            android:name=".widgets.catalog.Kad108Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Batterie · Encre">
+            android:label="@string/w_label_108">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_05" />
+                android:resource="@xml/widget_kad_108" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials06Receiver"
+            android:name=".widgets.catalog.Kad109Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Charge · Carbone">
+            android:label="@string/w_label_109">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_06" />
+                android:resource="@xml/widget_kad_109" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials07Receiver"
+            android:name=".widgets.catalog.Kad110Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Charge · Papier">
+            android:label="@string/w_label_110">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_07" />
+                android:resource="@xml/widget_kad_110" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials08Receiver"
+            android:name=".widgets.catalog.Kad111Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Charge · Sauge">
+            android:label="@string/w_label_111">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_08" />
+                android:resource="@xml/widget_kad_111" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials09Receiver"
+            android:name=".widgets.catalog.Kad112Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Charge · Sable">
+            android:label="@string/w_label_112">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_09" />
+                android:resource="@xml/widget_kad_112" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials10Receiver"
+            android:name=".widgets.catalog.Kad113Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Charge · Encre">
+            android:label="@string/w_label_113">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_10" />
+                android:resource="@xml/widget_kad_113" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials11Receiver"
+            android:name=".widgets.catalog.Kad114Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Système · Carbone">
+            android:label="@string/w_label_114">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_11" />
+                android:resource="@xml/widget_kad_114" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials12Receiver"
+            android:name=".widgets.catalog.Kad115Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Système · Papier">
+            android:label="@string/w_label_115">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_12" />
+                android:resource="@xml/widget_kad_115" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials13Receiver"
+            android:name=".widgets.catalog.Kad116Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Système · Sauge">
+            android:label="@string/w_label_116">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_13" />
+                android:resource="@xml/widget_kad_116" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials14Receiver"
+            android:name=".widgets.catalog.Kad117Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Système · Sable">
+            android:label="@string/w_label_117">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_14" />
+                android:resource="@xml/widget_kad_117" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials15Receiver"
+            android:name=".widgets.catalog.Kad118Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Système · Encre">
+            android:label="@string/w_label_118">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_15" />
+                android:resource="@xml/widget_kad_118" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials16Receiver"
+            android:name=".widgets.catalog.Kad119Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Tableau de bord · Carbone">
+            android:label="@string/w_label_119">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_16" />
+                android:resource="@xml/widget_kad_119" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials17Receiver"
+            android:name=".widgets.catalog.Kad120Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Tableau de bord · Papier">
+            android:label="@string/w_label_120">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_17" />
+                android:resource="@xml/widget_kad_120" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials18Receiver"
+            android:name=".widgets.catalog.Kad121Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Tableau de bord · Sauge">
+            android:label="@string/w_label_121">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_18" />
+                android:resource="@xml/widget_kad_121" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials19Receiver"
+            android:name=".widgets.catalog.Kad122Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Tableau de bord · Sable">
+            android:label="@string/w_label_122">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_19" />
+                android:resource="@xml/widget_kad_122" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials20Receiver"
+            android:name=".widgets.catalog.Kad123Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Tableau de bord · Encre">
+            android:label="@string/w_label_123">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_20" />
+                android:resource="@xml/widget_kad_123" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials21Receiver"
+            android:name=".widgets.catalog.Kad124Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Raccourcis · Carbone">
+            android:label="@string/w_label_124">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_21" />
+                android:resource="@xml/widget_kad_124" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials22Receiver"
+            android:name=".widgets.catalog.Kad125Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Raccourcis · Papier">
+            android:label="@string/w_label_125">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_22" />
+                android:resource="@xml/widget_kad_125" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials23Receiver"
+            android:name=".widgets.catalog.Kad126Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Raccourcis · Sauge">
+            android:label="@string/w_label_126">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_23" />
+                android:resource="@xml/widget_kad_126" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials24Receiver"
+            android:name=".widgets.catalog.Kad127Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Raccourcis · Sable">
+            android:label="@string/w_label_127">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_24" />
+                android:resource="@xml/widget_kad_127" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials25Receiver"
+            android:name=".widgets.catalog.Kad128Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Raccourcis · Encre">
+            android:label="@string/w_label_128">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_25" />
+                android:resource="@xml/widget_kad_128" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials26Receiver"
+            android:name=".widgets.catalog.Kad129Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Recherche · Carbone">
+            android:label="@string/w_label_129">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_26" />
+                android:resource="@xml/widget_kad_129" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials27Receiver"
+            android:name=".widgets.catalog.Kad130Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Recherche · Papier">
+            android:label="@string/w_label_130">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_27" />
+                android:resource="@xml/widget_kad_130" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials28Receiver"
+            android:name=".widgets.catalog.Kad131Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Recherche · Sauge">
+            android:label="@string/w_label_131">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_28" />
+                android:resource="@xml/widget_kad_131" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials29Receiver"
+            android:name=".widgets.catalog.Kad132Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Recherche · Sable">
+            android:label="@string/w_label_132">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_29" />
+                android:resource="@xml/widget_kad_132" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenEssentials30Receiver"
+            android:name=".widgets.catalog.Kad133Receiver"
             android:exported="true"
-            android:label="Widjet · Essentiels · Recherche · Encre">
+            android:label="@string/w_label_133">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_essentials_30" />
+                android:resource="@xml/widget_kad_133" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal01Receiver"
+            android:name=".widgets.catalog.Kad134Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Eau · Papier">
+            android:label="@string/w_label_134">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_01" />
+                android:resource="@xml/widget_kad_134" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal02Receiver"
+            android:name=".widgets.catalog.Kad135Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Eau · Cobalt">
+            android:label="@string/w_label_135">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_02" />
+                android:resource="@xml/widget_kad_135" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal03Receiver"
+            android:name=".widgets.catalog.Kad136Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Eau · Sauge">
+            android:label="@string/w_label_136">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_03" />
+                android:resource="@xml/widget_kad_136" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal04Receiver"
+            android:name=".widgets.catalog.Kad137Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Eau · Prune">
+            android:label="@string/w_label_137">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_04" />
+                android:resource="@xml/widget_kad_137" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal05Receiver"
+            android:name=".widgets.catalog.Kad138Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Eau · Sable">
+            android:label="@string/w_label_138">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_05" />
+                android:resource="@xml/widget_kad_138" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal06Receiver"
+            android:name=".widgets.catalog.Kad139Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Hydratation · Papier">
+            android:label="@string/w_label_139">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_06" />
+                android:resource="@xml/widget_kad_139" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal07Receiver"
+            android:name=".widgets.catalog.Kad140Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Hydratation · Cobalt">
+            android:label="@string/w_label_140">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_07" />
+                android:resource="@xml/widget_kad_140" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal08Receiver"
+            android:name=".widgets.catalog.Kad141Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Hydratation · Sauge">
+            android:label="@string/w_label_141">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_08" />
+                android:resource="@xml/widget_kad_141" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal09Receiver"
+            android:name=".widgets.catalog.Kad142Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Hydratation · Prune">
+            android:label="@string/w_label_142">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_09" />
+                android:resource="@xml/widget_kad_142" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal10Receiver"
+            android:name=".widgets.catalog.Kad143Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Hydratation · Sable">
+            android:label="@string/w_label_143">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_10" />
+                android:resource="@xml/widget_kad_143" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal11Receiver"
+            android:name=".widgets.catalog.Kad144Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Citation · Papier">
+            android:label="@string/w_label_144">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_11" />
+                android:resource="@xml/widget_kad_144" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal12Receiver"
+            android:name=".widgets.catalog.Kad145Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Citation · Cobalt">
+            android:label="@string/w_label_145">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_12" />
+                android:resource="@xml/widget_kad_145" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal13Receiver"
+            android:name=".widgets.catalog.Kad146Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Citation · Sauge">
+            android:label="@string/w_label_146">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_13" />
+                android:resource="@xml/widget_kad_146" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal14Receiver"
+            android:name=".widgets.catalog.Kad147Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Citation · Prune">
+            android:label="@string/w_label_147">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_14" />
+                android:resource="@xml/widget_kad_147" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal15Receiver"
+            android:name=".widgets.catalog.Kad148Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Citation · Sable">
+            android:label="@string/w_label_148">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_15" />
+                android:resource="@xml/widget_kad_148" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal16Receiver"
+            android:name=".widgets.catalog.Kad149Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Pensée · Papier">
+            android:label="@string/w_label_149">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_16" />
+                android:resource="@xml/widget_kad_149" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal17Receiver"
+            android:name=".widgets.catalog.Kad150Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Pensée · Cobalt">
+            android:label="@string/w_label_150">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_17" />
+                android:resource="@xml/widget_kad_150" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal18Receiver"
+            android:name=".widgets.catalog.Kad151Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Pensée · Sauge">
+            android:label="@string/w_label_151">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_18" />
+                android:resource="@xml/widget_kad_151" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal19Receiver"
+            android:name=".widgets.catalog.Kad152Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Pensée · Prune">
+            android:label="@string/w_label_152">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_19" />
+                android:resource="@xml/widget_kad_152" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal20Receiver"
+            android:name=".widgets.catalog.Kad153Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Pensée · Sable">
+            android:label="@string/w_label_153">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_20" />
+                android:resource="@xml/widget_kad_153" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal21Receiver"
+            android:name=".widgets.catalog.Kad154Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Note · Papier">
+            android:label="@string/w_label_154">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_21" />
+                android:resource="@xml/widget_kad_154" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal22Receiver"
+            android:name=".widgets.catalog.Kad155Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Note · Cobalt">
+            android:label="@string/w_label_155">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_22" />
+                android:resource="@xml/widget_kad_155" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal23Receiver"
+            android:name=".widgets.catalog.Kad156Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Note · Sauge">
+            android:label="@string/w_label_156">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_23" />
+                android:resource="@xml/widget_kad_156" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal24Receiver"
+            android:name=".widgets.catalog.Kad157Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Note · Prune">
+            android:label="@string/w_label_157">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_24" />
+                android:resource="@xml/widget_kad_157" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal25Receiver"
+            android:name=".widgets.catalog.Kad158Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Note · Sable">
+            android:label="@string/w_label_158">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_25" />
+                android:resource="@xml/widget_kad_158" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal26Receiver"
+            android:name=".widgets.catalog.Kad159Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Dé · Papier">
+            android:label="@string/w_label_159">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_26" />
+                android:resource="@xml/widget_kad_159" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal27Receiver"
+            android:name=".widgets.catalog.Kad160Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Dé · Cobalt">
+            android:label="@string/w_label_160">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_27" />
+                android:resource="@xml/widget_kad_160" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal28Receiver"
+            android:name=".widgets.catalog.Kad161Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Dé · Sauge">
+            android:label="@string/w_label_161">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_28" />
+                android:resource="@xml/widget_kad_161" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal29Receiver"
+            android:name=".widgets.catalog.Kad162Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Dé · Prune">
+            android:label="@string/w_label_162">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_29" />
+                android:resource="@xml/widget_kad_162" />
         </receiver>
-
         <receiver
-            android:name=".widgets.generated.GenPersonal30Receiver"
+            android:name=".widgets.catalog.Kad163Receiver"
             android:exported="true"
-            android:label="Widjet · Personnel · Dé · Sable">
+            android:label="@string/w_label_163">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_gen_personal_30" />
+                android:resource="@xml/widget_kad_163" />
         </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad164Receiver"
+            android:exported="true"
+            android:label="@string/w_label_164">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_164" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad165Receiver"
+            android:exported="true"
+            android:label="@string/w_label_165">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_165" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad166Receiver"
+            android:exported="true"
+            android:label="@string/w_label_166">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_166" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad167Receiver"
+            android:exported="true"
+            android:label="@string/w_label_167">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_167" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad168Receiver"
+            android:exported="true"
+            android:label="@string/w_label_168">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_168" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad169Receiver"
+            android:exported="true"
+            android:label="@string/w_label_169">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_169" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad170Receiver"
+            android:exported="true"
+            android:label="@string/w_label_170">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_170" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad171Receiver"
+            android:exported="true"
+            android:label="@string/w_label_171">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_171" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad172Receiver"
+            android:exported="true"
+            android:label="@string/w_label_172">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_172" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad173Receiver"
+            android:exported="true"
+            android:label="@string/w_label_173">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_173" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad174Receiver"
+            android:exported="true"
+            android:label="@string/w_label_174">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_174" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad175Receiver"
+            android:exported="true"
+            android:label="@string/w_label_175">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_175" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad176Receiver"
+            android:exported="true"
+            android:label="@string/w_label_176">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_176" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad177Receiver"
+            android:exported="true"
+            android:label="@string/w_label_177">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_177" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad178Receiver"
+            android:exported="true"
+            android:label="@string/w_label_178">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_178" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad179Receiver"
+            android:exported="true"
+            android:label="@string/w_label_179">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_179" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad180Receiver"
+            android:exported="true"
+            android:label="@string/w_label_180">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_180" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad181Receiver"
+            android:exported="true"
+            android:label="@string/w_label_181">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_181" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad182Receiver"
+            android:exported="true"
+            android:label="@string/w_label_182">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_182" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad183Receiver"
+            android:exported="true"
+            android:label="@string/w_label_183">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_183" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad184Receiver"
+            android:exported="true"
+            android:label="@string/w_label_184">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_184" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad185Receiver"
+            android:exported="true"
+            android:label="@string/w_label_185">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_185" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad186Receiver"
+            android:exported="true"
+            android:label="@string/w_label_186">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_186" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad187Receiver"
+            android:exported="true"
+            android:label="@string/w_label_187">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_187" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad188Receiver"
+            android:exported="true"
+            android:label="@string/w_label_188">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_188" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad189Receiver"
+            android:exported="true"
+            android:label="@string/w_label_189">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_189" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad190Receiver"
+            android:exported="true"
+            android:label="@string/w_label_190">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_190" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad191Receiver"
+            android:exported="true"
+            android:label="@string/w_label_191">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_191" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad192Receiver"
+            android:exported="true"
+            android:label="@string/w_label_192">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_192" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad193Receiver"
+            android:exported="true"
+            android:label="@string/w_label_193">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_193" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad194Receiver"
+            android:exported="true"
+            android:label="@string/w_label_194">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_194" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad195Receiver"
+            android:exported="true"
+            android:label="@string/w_label_195">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_195" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad196Receiver"
+            android:exported="true"
+            android:label="@string/w_label_196">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_196" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad197Receiver"
+            android:exported="true"
+            android:label="@string/w_label_197">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_197" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad198Receiver"
+            android:exported="true"
+            android:label="@string/w_label_198">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_198" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad199Receiver"
+            android:exported="true"
+            android:label="@string/w_label_199">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_199" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad200Receiver"
+            android:exported="true"
+            android:label="@string/w_label_200">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_200" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad201Receiver"
+            android:exported="true"
+            android:label="@string/w_label_201">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_201" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad202Receiver"
+            android:exported="true"
+            android:label="@string/w_label_202">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_202" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad203Receiver"
+            android:exported="true"
+            android:label="@string/w_label_203">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_203" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad204Receiver"
+            android:exported="true"
+            android:label="@string/w_label_204">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_204" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad205Receiver"
+            android:exported="true"
+            android:label="@string/w_label_205">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_205" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad206Receiver"
+            android:exported="true"
+            android:label="@string/w_label_206">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_206" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad207Receiver"
+            android:exported="true"
+            android:label="@string/w_label_207">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_207" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad208Receiver"
+            android:exported="true"
+            android:label="@string/w_label_208">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_208" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad209Receiver"
+            android:exported="true"
+            android:label="@string/w_label_209">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_209" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad210Receiver"
+            android:exported="true"
+            android:label="@string/w_label_210">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_210" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad211Receiver"
+            android:exported="true"
+            android:label="@string/w_label_211">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_211" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad212Receiver"
+            android:exported="true"
+            android:label="@string/w_label_212">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_212" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad213Receiver"
+            android:exported="true"
+            android:label="@string/w_label_213">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_213" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad214Receiver"
+            android:exported="true"
+            android:label="@string/w_label_214">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_214" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad215Receiver"
+            android:exported="true"
+            android:label="@string/w_label_215">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_215" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad216Receiver"
+            android:exported="true"
+            android:label="@string/w_label_216">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_216" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad217Receiver"
+            android:exported="true"
+            android:label="@string/w_label_217">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_217" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad218Receiver"
+            android:exported="true"
+            android:label="@string/w_label_218">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_218" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad219Receiver"
+            android:exported="true"
+            android:label="@string/w_label_219">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_219" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad220Receiver"
+            android:exported="true"
+            android:label="@string/w_label_220">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_220" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad221Receiver"
+            android:exported="true"
+            android:label="@string/w_label_221">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_221" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad222Receiver"
+            android:exported="true"
+            android:label="@string/w_label_222">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_222" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad223Receiver"
+            android:exported="true"
+            android:label="@string/w_label_223">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_223" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad224Receiver"
+            android:exported="true"
+            android:label="@string/w_label_224">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_224" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad225Receiver"
+            android:exported="true"
+            android:label="@string/w_label_225">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_225" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad226Receiver"
+            android:exported="true"
+            android:label="@string/w_label_226">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_226" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad227Receiver"
+            android:exported="true"
+            android:label="@string/w_label_227">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_227" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad228Receiver"
+            android:exported="true"
+            android:label="@string/w_label_228">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_228" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad229Receiver"
+            android:exported="true"
+            android:label="@string/w_label_229">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_229" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad230Receiver"
+            android:exported="true"
+            android:label="@string/w_label_230">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_230" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad231Receiver"
+            android:exported="true"
+            android:label="@string/w_label_231">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_231" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad232Receiver"
+            android:exported="true"
+            android:label="@string/w_label_232">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_232" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad233Receiver"
+            android:exported="true"
+            android:label="@string/w_label_233">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_233" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad234Receiver"
+            android:exported="true"
+            android:label="@string/w_label_234">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_234" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad235Receiver"
+            android:exported="true"
+            android:label="@string/w_label_235">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_235" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad236Receiver"
+            android:exported="true"
+            android:label="@string/w_label_236">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_236" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad237Receiver"
+            android:exported="true"
+            android:label="@string/w_label_237">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_237" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad238Receiver"
+            android:exported="true"
+            android:label="@string/w_label_238">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_238" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad239Receiver"
+            android:exported="true"
+            android:label="@string/w_label_239">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_239" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad240Receiver"
+            android:exported="true"
+            android:label="@string/w_label_240">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_240" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad241Receiver"
+            android:exported="true"
+            android:label="@string/w_label_241">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_241" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad242Receiver"
+            android:exported="true"
+            android:label="@string/w_label_242">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_242" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad243Receiver"
+            android:exported="true"
+            android:label="@string/w_label_243">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_243" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad244Receiver"
+            android:exported="true"
+            android:label="@string/w_label_244">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_244" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad245Receiver"
+            android:exported="true"
+            android:label="@string/w_label_245">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_245" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad246Receiver"
+            android:exported="true"
+            android:label="@string/w_label_246">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_246" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad247Receiver"
+            android:exported="true"
+            android:label="@string/w_label_247">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_247" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad248Receiver"
+            android:exported="true"
+            android:label="@string/w_label_248">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_248" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad249Receiver"
+            android:exported="true"
+            android:label="@string/w_label_249">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_249" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad250Receiver"
+            android:exported="true"
+            android:label="@string/w_label_250">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_250" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad251Receiver"
+            android:exported="true"
+            android:label="@string/w_label_251">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_251" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad252Receiver"
+            android:exported="true"
+            android:label="@string/w_label_252">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_252" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad253Receiver"
+            android:exported="true"
+            android:label="@string/w_label_253">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_253" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad254Receiver"
+            android:exported="true"
+            android:label="@string/w_label_254">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_254" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad255Receiver"
+            android:exported="true"
+            android:label="@string/w_label_255">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_255" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad256Receiver"
+            android:exported="true"
+            android:label="@string/w_label_256">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_256" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad257Receiver"
+            android:exported="true"
+            android:label="@string/w_label_257">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_257" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad258Receiver"
+            android:exported="true"
+            android:label="@string/w_label_258">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_258" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad259Receiver"
+            android:exported="true"
+            android:label="@string/w_label_259">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_259" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad260Receiver"
+            android:exported="true"
+            android:label="@string/w_label_260">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_260" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad261Receiver"
+            android:exported="true"
+            android:label="@string/w_label_261">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_261" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad262Receiver"
+            android:exported="true"
+            android:label="@string/w_label_262">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_262" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad263Receiver"
+            android:exported="true"
+            android:label="@string/w_label_263">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_263" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad264Receiver"
+            android:exported="true"
+            android:label="@string/w_label_264">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_264" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad265Receiver"
+            android:exported="true"
+            android:label="@string/w_label_265">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_265" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad266Receiver"
+            android:exported="true"
+            android:label="@string/w_label_266">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_266" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad267Receiver"
+            android:exported="true"
+            android:label="@string/w_label_267">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_267" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad268Receiver"
+            android:exported="true"
+            android:label="@string/w_label_268">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_268" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad269Receiver"
+            android:exported="true"
+            android:label="@string/w_label_269">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_269" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad270Receiver"
+            android:exported="true"
+            android:label="@string/w_label_270">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_270" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad271Receiver"
+            android:exported="true"
+            android:label="@string/w_label_271">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_271" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad272Receiver"
+            android:exported="true"
+            android:label="@string/w_label_272">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_272" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad273Receiver"
+            android:exported="true"
+            android:label="@string/w_label_273">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_273" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad274Receiver"
+            android:exported="true"
+            android:label="@string/w_label_274">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_274" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad275Receiver"
+            android:exported="true"
+            android:label="@string/w_label_275">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_275" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad276Receiver"
+            android:exported="true"
+            android:label="@string/w_label_276">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_276" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad277Receiver"
+            android:exported="true"
+            android:label="@string/w_label_277">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_277" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad278Receiver"
+            android:exported="true"
+            android:label="@string/w_label_278">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_278" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad279Receiver"
+            android:exported="true"
+            android:label="@string/w_label_279">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_279" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad280Receiver"
+            android:exported="true"
+            android:label="@string/w_label_280">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_280" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad281Receiver"
+            android:exported="true"
+            android:label="@string/w_label_281">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_281" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad282Receiver"
+            android:exported="true"
+            android:label="@string/w_label_282">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_282" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad283Receiver"
+            android:exported="true"
+            android:label="@string/w_label_283">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_283" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad284Receiver"
+            android:exported="true"
+            android:label="@string/w_label_284">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_284" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad285Receiver"
+            android:exported="true"
+            android:label="@string/w_label_285">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_285" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad286Receiver"
+            android:exported="true"
+            android:label="@string/w_label_286">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_286" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad287Receiver"
+            android:exported="true"
+            android:label="@string/w_label_287">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_287" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad288Receiver"
+            android:exported="true"
+            android:label="@string/w_label_288">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_288" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad289Receiver"
+            android:exported="true"
+            android:label="@string/w_label_289">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_289" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad290Receiver"
+            android:exported="true"
+            android:label="@string/w_label_290">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_290" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad291Receiver"
+            android:exported="true"
+            android:label="@string/w_label_291">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_291" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad292Receiver"
+            android:exported="true"
+            android:label="@string/w_label_292">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_292" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad293Receiver"
+            android:exported="true"
+            android:label="@string/w_label_293">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_293" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad294Receiver"
+            android:exported="true"
+            android:label="@string/w_label_294">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_294" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad295Receiver"
+            android:exported="true"
+            android:label="@string/w_label_295">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_295" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad296Receiver"
+            android:exported="true"
+            android:label="@string/w_label_296">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_296" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad297Receiver"
+            android:exported="true"
+            android:label="@string/w_label_297">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_297" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad298Receiver"
+            android:exported="true"
+            android:label="@string/w_label_298">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_298" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad299Receiver"
+            android:exported="true"
+            android:label="@string/w_label_299">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_299" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad300Receiver"
+            android:exported="true"
+            android:label="@string/w_label_300">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_300" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad301Receiver"
+            android:exported="true"
+            android:label="@string/w_label_301">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_301" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad302Receiver"
+            android:exported="true"
+            android:label="@string/w_label_302">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_302" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad303Receiver"
+            android:exported="true"
+            android:label="@string/w_label_303">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_303" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad304Receiver"
+            android:exported="true"
+            android:label="@string/w_label_304">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_304" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad305Receiver"
+            android:exported="true"
+            android:label="@string/w_label_305">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_305" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad306Receiver"
+            android:exported="true"
+            android:label="@string/w_label_306">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_306" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad307Receiver"
+            android:exported="true"
+            android:label="@string/w_label_307">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_307" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad308Receiver"
+            android:exported="true"
+            android:label="@string/w_label_308">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_308" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad309Receiver"
+            android:exported="true"
+            android:label="@string/w_label_309">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_309" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad310Receiver"
+            android:exported="true"
+            android:label="@string/w_label_310">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_310" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad311Receiver"
+            android:exported="true"
+            android:label="@string/w_label_311">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_311" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad312Receiver"
+            android:exported="true"
+            android:label="@string/w_label_312">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_312" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad313Receiver"
+            android:exported="true"
+            android:label="@string/w_label_313">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_313" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad314Receiver"
+            android:exported="true"
+            android:label="@string/w_label_314">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_314" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad315Receiver"
+            android:exported="true"
+            android:label="@string/w_label_315">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_315" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad316Receiver"
+            android:exported="true"
+            android:label="@string/w_label_316">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_316" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad317Receiver"
+            android:exported="true"
+            android:label="@string/w_label_317">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_317" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad318Receiver"
+            android:exported="true"
+            android:label="@string/w_label_318">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_318" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad319Receiver"
+            android:exported="true"
+            android:label="@string/w_label_319">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_319" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad320Receiver"
+            android:exported="true"
+            android:label="@string/w_label_320">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_320" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad321Receiver"
+            android:exported="true"
+            android:label="@string/w_label_321">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_321" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad322Receiver"
+            android:exported="true"
+            android:label="@string/w_label_322">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_322" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad323Receiver"
+            android:exported="true"
+            android:label="@string/w_label_323">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_323" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad324Receiver"
+            android:exported="true"
+            android:label="@string/w_label_324">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_324" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad325Receiver"
+            android:exported="true"
+            android:label="@string/w_label_325">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_325" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad326Receiver"
+            android:exported="true"
+            android:label="@string/w_label_326">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_326" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad327Receiver"
+            android:exported="true"
+            android:label="@string/w_label_327">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_327" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad328Receiver"
+            android:exported="true"
+            android:label="@string/w_label_328">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_328" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad329Receiver"
+            android:exported="true"
+            android:label="@string/w_label_329">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_329" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad330Receiver"
+            android:exported="true"
+            android:label="@string/w_label_330">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_330" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad331Receiver"
+            android:exported="true"
+            android:label="@string/w_label_331">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_331" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad332Receiver"
+            android:exported="true"
+            android:label="@string/w_label_332">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_332" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad333Receiver"
+            android:exported="true"
+            android:label="@string/w_label_333">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_333" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad334Receiver"
+            android:exported="true"
+            android:label="@string/w_label_334">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_334" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.Kad335Receiver"
+            android:exported="true"
+            android:label="@string/w_label_335">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kad_335" />
+        </receiver>
+        <receiver
+            android:name=".widgets.catalog.ClockTickReceiver"
+            android:exported="false" />
 
         <receiver
             android:name=".data.update.UpdateInstallReceiver"

@@ -37,7 +37,7 @@ class MainActivity : ComponentActivity() {
                 controller.isAppearanceLightStatusBars = !dark
                 controller.isAppearanceLightNavigationBars = !dark
             }
-            WidjetTheme(theme = settings.theme) {
+            WidjetTheme(theme = settings.theme, language = settings.language) {
                 WidjetApp(viewModel)
             }
         }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:id="@+id/clock_root" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center" android:padding="6dp">
+    <TextView android:id="@+id/clock_w1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="14:32" android:textSize="17sp" android:textColor="#FFFFFFFF" android:textStyle="bold" android:fontFamily="monospace" android:gravity="center" />
+    <TextView android:id="@+id/clock_c1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Paris" android:textSize="9sp" android:textColor="#CCFFFFFF" android:gravity="center" android:layout_marginTop="1dp" />
+</LinearLayout>
