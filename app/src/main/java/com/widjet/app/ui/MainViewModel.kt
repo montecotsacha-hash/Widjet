@@ -417,6 +417,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun setPedometerGoal(steps: Int) {
+        val goal = steps.coerceIn(1000, 50000)
+        viewModelScope.launch {
+            prefs.updatePedometer { it.copy(goalSteps = goal) }
+            WidgetUpdater.updateCategory(app, "pedometer")
+        }
+    }
+
+    fun setCounterLabel(label: String) {
+        viewModelScope.launch {
+            prefs.updateCounter { it.copy(label = label.take(24)) }
+            WidgetUpdater.updateCategory(app, "event_counter")
+        }
+    }
+
     fun setPhotoUri(uri: String) {
         viewModelScope.launch {
             prefs.updatePhoto { it.copy(uri = uri) }

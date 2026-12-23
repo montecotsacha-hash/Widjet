@@ -16,20 +16,27 @@
 
 <p align="center">
   <a href="https://github.com/montecotsacha-hash/Widjet/releases/latest">
-    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v2.2.0-4338CA?style=for-the-badge" alt="Télécharger l'APK">
+    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v2.3.0-4338CA?style=for-the-badge" alt="Télécharger l'APK">
   </a>
 </p>
 
 ---
 
-## 🆕 Quoi de neuf dans la v2.2.0 ? Notes et listes personnalisables 📝
+## 🆕 Quoi de neuf dans la v2.3.0 ? Objectif de pas et compteur nommé 🎯
+
+- 👟 **Objectif de pas sur mesure** : les cinq widgets Podomètre (Objectif, Mini, Barre, Statistiques, Carte) suivent désormais **votre objectif** — de 1 000 à 50 000 pas, réglé par pas de 500 ou avec les raccourcis 4 000 / 8 000 / 12 000 / 20 000. La jauge, le pourcentage et le texte « x pas sur y » s'adaptent aussitôt.
+- 🏷️ **Compteur d'événements à votre nom** : donnez un nom aux dix widgets Compteur d'événements (« Cafés », « Séances de sport »…) ; sans nom, ils gardent « Événements ». Chaque widget conserve son propre total et ses boutons + / −.
+- 🪞 **Configuration avec aperçu en direct** : l'écran Podomètre montre une jauge d'exemple (5 432 pas) qui suit l'objectif choisi ; l'écran Compteur montre le nom saisi et un total d'exemple.
+- 🌍 **Toujours bilingue** : nouveaux écrans et libellés traduits français / anglais, y compris « x pas sur y » et « Objectif : y pas ».
+
+## 📝 La version précédente — v2.2.0 : Notes et listes personnalisables
 
 - ✅ **Vos listes, vos articles** : les cinq widgets de liste (À faire, Liste de courses, Tâches, Liste et Bandeau de tâches) affichent désormais **vos propres articles** — jusqu'à 6, un par ligne, dont 4 sur la Liste 4×1 — avec un titre commun personnalisable. Sans titre, chacun garde le sien.
 - 🖊️ **Cases à cocher conservées** : touchez un article dans le widget pour le cocher ou le décocher ; le compteur « x sur y terminée(s) » suit vos articles.
 - 🌍 **Exemples par défaut bilingues** : si vous laissez la liste vide, chaque widget retrouve ses exemples traduits (français / anglais) ; les notes par défaut suivent aussi la langue de l'application.
 - 🪞 **Configuration avec deux aperçus en direct** : la note et la liste s'affichent côte à côte dans l'écran « Notes et listes », avec titre, articles et aperçu mis à jour à chaque frappe.
 
-## 🌍 La version précédente — v2.1.0 : Horloge mondiale personnalisable
+## 🌍 v2.1.0 : Horloge mondiale personnalisable
 
 - 🏙️ **Horloge mondiale sur mesure** : choisissez **3 villes parmi 60** (Europe, Amériques, Afrique, Moyen-Orient, Asie, Océanie) avec recherche instantanée, accents ignorés, pays et décalage UTC. Si vous choisissez une ville déjà prise, les deux emplacements s'échangent.
 - 🕰️ **Les 5 widgets Horloge mondiale suivent vos villes** : liste, duo, bandeau, pastille et carte affichent l'heure réelle de chaque fuseau, avec « Aujourd'hui », « Demain » ou « Hier » calculé par rapport à votre journée et la date locale de la ville sur la carte.
@@ -47,7 +54,7 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 - 🧩 **335 vrais widgets** : **60 horloges** (analogiques, numériques, réveils, montres, horloges mondiales) en RemoteViews avec TextClock et cadrans dessinés, et **275 widgets Glance** avec une mise en page propre à chacun (icônes d'applis, jauges, compteurs, listes, grilles, calculatrices, jeux, notes, photos, réglages, météo…).
 - 🎨 **20 styles de widgets indépendants** : Indigo, Corail, Menthe, Ambre, Rose, Ciel, Lilas, Ardoise, Citron, Nuit, Nacre, Océan, Prune, Sauge, Brique, Verre, Graphite, Crème, Aube et Émeraude — chaque widget porte son propre style, sa police, ses formes et ses couleurs, sans suivre le thème de l'application.
 - 🖼️ **335 aperçus uniques** : chaque widget a sa miniature WebP et sa fiche fournisseur dans le sélecteur Android.
-- 👆 **Épinglage direct** : touchez « Épingler » sur un widget pour l'ajouter à votre écran d'accueil via la confirmation Android. Les widgets configurables (App, App personnalisée, Horloge mondiale, Calendrier, Musique, Notes, Photo, Google, Météo) ont aussi leur bouton « Configurer ».
+- 👆 **Épinglage direct** : touchez « Épingler » sur un widget pour l'ajouter à votre écran d'accueil via la confirmation Android. Les widgets configurables (App, App personnalisée, Horloge mondiale, Calendrier, Compteur d'événements, Musique, Notes, Photo, Podomètre, Google, Météo) ont aussi leur bouton « Configurer ».
 - 🔄 **Mises à jour automatiques conservées** : l'application installée reçoit chaque nouvelle version directement depuis l'application, avec la même signature ; à la réouverture, Kadrel confirme « Mise à jour installée ».
 
 ## 📸 Aperçu de l'application
@@ -83,6 +90,14 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
   </tr>
 </table>
 
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/config-podometre.jpg" width="215" alt="Configuration de l'objectif de pas"><br><sub><b>👟 Objectif de pas</b><br>Jauge d'exemple et réglage par pas de 500</sub></td>
+    <td align="center"><img src="docs/screenshots/config-compteur.jpg" width="215" alt="Configuration du nom du compteur d'événements"><br><sub><b>🏷️ Compteur nommé</b><br>« Lecture » sur les 10 widgets Compteur</sub></td>
+    <td align="center"><img src="docs/screenshots/widgets-suivi.jpg" width="215" alt="Compteur et podomètre sur l'accueil"><br><sub><b>🎯 Suivi sur l'accueil</b><br>Compteur « Lecture » et objectif 12 000 pas</sub></td>
+  </tr>
+</table>
+
 ---
 
 ## 🗂️ Les 29 catégories et leurs 335 widgets
@@ -93,7 +108,7 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 | 2 | 🌍 **Horloge mondiale** | 5 | Liste, duo, bandeau, pastille et carte ; 3 villes au choix parmi 60, heure et jour calculés par fuseau. |
 | 3 | ✨ **App personnalisée** | 15 | Raccourcis et applications à votre image : icône, tuile, bandeau, carte, dock. |
 | 4 | 🔋 **Batterie** | 15 | Niveau, anneaux, jauges, barres, états et détails de charge. |
-| 5 | 🔢 **Compteur d'événements** | 10 | Compteurs + / − avec remise à zéro, du mini au panneau. |
+| 5 | 🔢 **Compteur d'événements** | 10 | Compteurs + / − avec remise à zéro et nom personnalisable, du mini au panneau. |
 | 6 | 🧮 **Calculatrice** | 5 | Claviers et affichages pour calculer d'un coup d'œil. |
 | 7 | 📅 **Calendrier** | 10 | Jour, mois, agenda, prochain événement, semaine. |
 | 8 | 🕒 **Horloge** | 20 | Cadrans analogiques vivants : 20 styles et palettes. |
@@ -111,7 +126,7 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 | 20 | 🎵 **Musique** | 5 | Lecteur, commandes, pochette, bandeau. |
 | 21 | 📝 **Notes et listes** | 10 | Bloc-notes personnalisable, listes à cocher avec vos articles, pense-bêtes. |
 | 22 | 📱 **Infos appareil** | 5 | Modèle, batterie, stockage, mémoire, réseau. |
-| 23 | 🚶 **Podomètre** | 5 | Pas du jour, objectif, anneaux et barres. |
+| 23 | 🚶 **Podomètre** | 5 | Pas du jour, objectif réglable (1 000 à 50 000), anneaux et barres. |
 | 24 | 🖼️ **Photo** | 5 | Votre photo préférée : polaroïd, galerie, légende. |
 | 25 | ⚙️ **Réglages rapides** | 15 | Torche, Wi-Fi, Bluetooth, avion, mode sombre, volume… |
 | 26 | 🔊 **Réglages du son** | 10 | Sliders de volume et profils sonores. |
@@ -140,7 +155,7 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 ## 📲 Installation
 
 1. ⬇️ Ouvrez la page des [**Releases**](https://github.com/montecotsacha-hash/Widjet/releases/latest).
-2. 📦 Téléchargez le fichier **`Kadrel-v2.2.0.apk`**.
+2. 📦 Téléchargez le fichier **`Kadrel-v2.3.0.apk`**.
 3. 📱 Ouvrez le fichier sur votre téléphone Android et autorisez l'installation depuis cette source si Android le demande.
 4. 🚀 Lancez **Kadrel**, parcourez les 29 catégories et touchez **Épingler** sur le widget de votre choix.
 
@@ -235,7 +250,8 @@ Chaque version importante du projet a sa release GitHub avec l'APK joint.
 
 | Version | Date | Points forts |
 | :--- | :--- | :--- |
-| 🆕 **v2.2.0** | 23 décembre 2026 | **Notes et listes personnalisables** : titre et articles modifiables (6 max) partagés par les 5 widgets de liste, cases à cocher conservées, exemples par défaut FR/EN et double aperçu en direct dans la configuration. |
+| 🆕 **v2.3.0** | 23 décembre 2026 | **Objectif de pas et compteur nommé** : objectif réglable (1 000 à 50 000 pas) dans les 5 widgets Podomètre avec jauge et pourcentages adaptés, nom commun aux 10 widgets Compteur d'événements, aperçus en direct et écrans FR/EN. |
+| 📝 **v2.2.0** | 23 décembre 2026 | **Notes et listes personnalisables** : titre et articles modifiables (6 max) partagés par les 5 widgets de liste, cases à cocher conservées, exemples par défaut FR/EN et double aperçu en direct dans la configuration. |
 | 🌍 **v2.1.0** | 23 décembre 2026 | **Horloge mondiale personnalisable** : 3 villes parmi 60 avec recherche, échange automatique et heure/jour par fuseau dans les 5 widgets ; dates des 29 horloges localisées selon la langue de l'application ; nouvelle capture et configuration enrichie. |
 | 🎉 **v2.0.0** | 23 décembre 2026 | **Kadrel** : nouveau nom et nouveau logo, application Material You, français + sélecteur de langue, 29 catégories et 335 widgets (60 horloges en direct, 275 widgets Glance, 20 styles de widgets indépendants, 335 aperçus), épinglage direct et mise à jour intégrée. |
 | ✒️ **v1.5.0** | 23 décembre 2026 | Refonte éditoriale de Widjet : encre, papier, cobalt et citron, Instrument Serif / Barlow / IBM Plex Mono, aperçus réels (150 variantes, 150 miniatures), 163 widgets. |

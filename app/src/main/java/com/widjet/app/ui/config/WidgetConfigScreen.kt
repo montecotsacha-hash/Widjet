@@ -324,6 +324,14 @@ fun WidgetConfigScreen(
                     config = settings.note,
                     defaultListTitle = strings.cfgListDefaultTitle(sourceWidget?.layoutKey ?: "list_shop"),
                 )
+                WidgetType.PEDOMETER -> PedometerConfigSection(
+                    viewModel = viewModel,
+                    goalSteps = settings.pedometer.goalSteps,
+                )
+                WidgetType.COUNTER -> CounterConfigSection(
+                    viewModel = viewModel,
+                    label = settings.counter.label,
+                )
                 WidgetType.PHOTO -> PhotoConfigSection(
                     viewModel = viewModel,
                     config = settings.photo,

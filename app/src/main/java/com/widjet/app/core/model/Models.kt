@@ -107,6 +107,20 @@ enum class WidgetType(
         shortTitle = "Horloge mondiale",
         description = "Trois villes, trois fuseaux horaires, l'heure de chacun en direct.",
         providerClassName = "com.widjet.app.widgets.catalog.Kad101Receiver",
+    ),
+    PEDOMETER(
+        key = "pedometer",
+        title = "Podomètre",
+        shortTitle = "Podomètre",
+        description = "Votre objectif de pas et votre activité du jour.",
+        providerClassName = "com.widjet.app.widgets.catalog.Kad276Receiver",
+    ),
+    COUNTER(
+        key = "counter",
+        title = "Compteur d'événements",
+        shortTitle = "Compteur",
+        description = "Le compteur d'événements et son nom personnalisé.",
+        providerClassName = "com.widjet.app.widgets.catalog.Kad136Receiver",
     );
 
     companion object {
@@ -412,6 +426,14 @@ data class NoteConfig(
     val listItems: List<String> = emptyList(),
 )
 
+data class PedometerConfig(
+    val goalSteps: Int = 8000,
+)
+
+data class CounterConfig(
+    val label: String = "",
+)
+
 data class PhotoConfig(
     val uri: String = "",
     val caption: String = "",
@@ -460,4 +482,6 @@ data class UserSettings(
     val search: SearchConfig = SearchConfig(),
     val month: MonthConfig = MonthConfig(),
     val dice: DiceConfig = DiceConfig(),
+    val pedometer: PedometerConfig = PedometerConfig(),
+    val counter: CounterConfig = CounterConfig(),
 )

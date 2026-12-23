@@ -311,7 +311,7 @@ object CatalogDataB {
         val layout = widget.layoutKey
         return when {
             layout.startsWith("device_") -> device(context, widget, fr)
-            layout.startsWith("pedo_") -> pedometer(context, widget, prefs, fr)
+            layout.startsWith("pedo_") -> pedometer(context, widget, prefs, settings, fr)
             layout.startsWith("qs_") -> quickSetting(context, widget, prefs, fr)
             layout.startsWith("sound_") -> sound(context, widget, fr)
             layout.startsWith("g_") -> google(context, widget, fr)
@@ -376,12 +376,13 @@ object CatalogDataB {
         return c
     }
 
-    private suspend fun pedometer(context: Context, widget: KadWidget, prefs: WidgetPreferences, fr: Boolean): WidgetContent {
+    private suspend fun pedometer(context: Context, widget: KadWidget, prefs: WidgetPreferences, settings: UserSettings, fr: Boolean): WidgetContent {
         val c = WidgetContent()
         val rawSteps = CatalogLive.stepsToday(context, prefs)
         val available = rawSteps != null
         val steps = rawSteps ?: 0
-        val goal = 8000
+        val goal = settings.pedometer.goalSteps.coerceIn(1000, 50000)
+        val goalText = groupDigits(goal)
         val pct = (steps.toFloat() / goal).coerceIn(0f, 1f)
         val stepsText = groupDigits(steps)
         val km = String.format(loc(fr), "%.1f", steps * 0.00075).replace('.', ',')
@@ -391,12 +392,12 @@ object CatalogDataB {
         when (widget.layoutKey) {
             "pedo_gauge" -> {
                 c.eyebrow = if (fr) "PAS" else "STEPS"; c.value = stepsText
-                c.caption = if (fr) "sur $goal pas" else "of $goal steps"
+                c.caption = if (fr) "sur $goalText pas" else "of $goalText steps"
                 c.progress = pct
                 c.footer = if (!available) (if (fr) "Capteur de pas indisponible" else "Step sensor unavailable") else (if (fr) "$pctInt % de l'objectif atteint" else "$pctInt% of goal reached")
             }
             "pedo_mini" -> { c.value = stepsText; c.caption = if (fr) "pas" else "steps"; c.progress = pct }
-            "pedo_bar" -> { c.title = if (fr) "Activité" else "Activity"; c.caption = if (fr) "$stepsText pas sur $goal" else "$stepsText steps of $goal"; c.value = "$pctInt %"; c.progress = pct }
+            "pedo_bar" -> { c.title = if (fr) "Activité" else "Activity"; c.caption = if (fr) "$stepsText pas sur $goalText" else "$stepsText steps of $goalText"; c.value = "$pctInt %"; c.progress = pct }
             "pedo_stats" -> {
                 c.eyebrow = if (fr) "ACTIVITÉ" else "ACTIVITY"; c.title = if (fr) "Aujourd'hui" else "Today"
                 c.lines = listOf(
@@ -409,7 +410,7 @@ object CatalogDataB {
             }
             "pedo_card" -> {
                 c.eyebrow = if (fr) "PAS" else "STEPS"; c.title = stepsText; c.caption = if (fr) "pas aujourd'hui" else "steps today"
-                c.footer = if (fr) "Objectif : $goal pas · $pctInt %" else "Goal: $goal steps · $pctInt%"; c.progress = pct
+                c.footer = if (fr) "Objectif : $goalText pas · $pctInt %" else "Goal: $goalText steps · $pctInt%"; c.progress = pct
             }
         }
         return c

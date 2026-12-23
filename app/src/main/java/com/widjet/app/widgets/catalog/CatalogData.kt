@@ -26,7 +26,7 @@ object CatalogData {
         return when {
             layout.startsWith("app_") || layout.startsWith("custom_") || layout.startsWith("folder_") ->
                 apps(context, widget, settings, fr)
-            layout.startsWith("counter_") -> eventCounter(widget, prefs, fr)
+            layout.startsWith("counter_") -> eventCounter(widget, prefs, settings, fr)
             layout.startsWith("calc_") -> calculator(widget, fr)
             layout.startsWith("tap_") -> tapCounter(widget, prefs, fr)
             layout.startsWith("cal_") -> CatalogDataB.calendar(context, widget, settings, fr)
@@ -128,16 +128,17 @@ object CatalogData {
     }
 
     // ------------------------------------------------------------------ Compteurs
-    private suspend fun eventCounter(widget: KadWidget, prefs: WidgetPreferences, fr: Boolean): WidgetContent {
+    private suspend fun eventCounter(widget: KadWidget, prefs: WidgetPreferences, settings: UserSettings, fr: Boolean): WidgetContent {
         val c = WidgetContent()
         val value = prefs.counter(widget.key)
         c.value = value.toString()
         c.buttons = true
         c.action = "counter+"
-        c.title = if (fr) "Événements" else "Events"
+        val label = settings.counter.label.trim().ifBlank { if (fr) "Événements" else "Events" }
+        c.title = label
         c.caption = when (widget.layoutKey) {
             "counter_bar" -> if (fr) "Ce mois" else "This month"
-            "counter_mini" -> if (fr) "Événements" else "Events"
+            "counter_mini" -> label
             "counter_panel" -> if (fr) "Aujourd'hui" else "Today"
             else -> if (fr) "Aujourd'hui" else "Today"
         }

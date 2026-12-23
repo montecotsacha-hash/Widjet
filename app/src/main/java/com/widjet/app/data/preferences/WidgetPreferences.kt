@@ -14,11 +14,13 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.widjet.app.core.model.AppLanguage
 import com.widjet.app.core.model.CalendarConfig
 import com.widjet.app.core.model.City
+import com.widjet.app.core.model.CounterConfig
 import com.widjet.app.core.model.DiceConfig
 import com.widjet.app.core.model.HydrationConfig
 import com.widjet.app.core.model.MonthConfig
 import com.widjet.app.core.model.MusicConfig
 import com.widjet.app.core.model.NoteConfig
+import com.widjet.app.core.model.PedometerConfig
 import com.widjet.app.core.model.PhotoConfig
 import com.widjet.app.core.model.QuoteConfig
 import com.widjet.app.core.model.SearchConfig
@@ -103,6 +105,14 @@ class WidgetPreferences(private val context: Context) {
 
     suspend fun updateNote(block: (NoteConfig) -> NoteConfig) {
         dataStore.edit { prefs -> prefs.writeNote(block(prefs.toNote())) }
+    }
+
+    suspend fun updatePedometer(block: (PedometerConfig) -> PedometerConfig) {
+        dataStore.edit { prefs -> prefs.writePedometer(block(prefs.toPedometer())) }
+    }
+
+    suspend fun updateCounter(block: (CounterConfig) -> CounterConfig) {
+        dataStore.edit { prefs -> prefs.writeCounter(block(prefs.toCounter())) }
     }
 
     suspend fun updatePhoto(block: (PhotoConfig) -> PhotoConfig) {
@@ -268,6 +278,22 @@ class WidgetPreferences(private val context: Context) {
         this[KeyNoteListItems] = config.listItems.map { it.trim() }.filter { it.isNotEmpty() }.take(6).joinToString("\n")
     }
 
+    private fun Preferences.toPedometer(): PedometerConfig = PedometerConfig(
+        goalSteps = (this[KeyPedometerGoal] ?: 8000).coerceIn(1000, 50000),
+    )
+
+    private fun MutablePreferences.writePedometer(config: PedometerConfig) {
+        this[KeyPedometerGoal] = config.goalSteps.coerceIn(1000, 50000)
+    }
+
+    private fun Preferences.toCounter(): CounterConfig = CounterConfig(
+        label = this[KeyCounterLabel] ?: "",
+    )
+
+    private fun MutablePreferences.writeCounter(config: CounterConfig) {
+        this[KeyCounterLabel] = config.label.take(24)
+    }
+
     private fun Preferences.toPhoto(): PhotoConfig = PhotoConfig(
         uri = this[KeyPhotoUri] ?: "",
         caption = this[KeyPhotoCaption] ?: "",
@@ -319,6 +345,8 @@ class WidgetPreferences(private val context: Context) {
         search = toSearch(),
         month = toMonth(),
         dice = toDice(),
+        pedometer = toPedometer(),
+        counter = toCounter(),
     )
 
     // ---- État interactif des widgets Kadrel ----
@@ -411,6 +439,8 @@ class WidgetPreferences(private val context: Context) {
         val KeyNoteText = stringPreferencesKey("note_text")
         val KeyNoteListTitle = stringPreferencesKey("note_list_title")
         val KeyNoteListItems = stringPreferencesKey("note_list_items")
+        val KeyPedometerGoal = intPreferencesKey("pedometer_goal")
+        val KeyCounterLabel = stringPreferencesKey("counter_label")
         val KeyPhotoUri = stringPreferencesKey("photo_uri")
         val KeyPhotoCaption = stringPreferencesKey("photo_caption")
         val KeySearchTitle = stringPreferencesKey("search_title")
