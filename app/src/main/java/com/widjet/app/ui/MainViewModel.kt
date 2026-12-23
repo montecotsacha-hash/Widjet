@@ -17,6 +17,8 @@ import com.widjet.app.core.model.TemperatureUnit
 import com.widjet.app.core.model.ThemeMode
 import com.widjet.app.core.model.UserSettings
 import com.widjet.app.core.model.WidgetType
+import com.widjet.app.core.model.WorldClockCatalog
+import com.widjet.app.core.model.WorldClockConfig
 import com.widjet.app.data.calendar.CalendarEvent
 import com.widjet.app.data.calendar.CalendarRepository
 import com.widjet.app.data.media.MediaRepository
@@ -226,6 +228,28 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             prefs.updateWeatherUnit(unit)
             WidgetUpdater.updateWeather(app)
+        }
+    }
+
+    /** Change la ville d'un emplacement d'horloge mondiale ; si la ville est déjà prise, les deux emplacements s'échangent. */
+    fun setWorldClockCity(index: Int, cityId: String) {
+        viewModelScope.launch {
+            prefs.updateWorldClock { config ->
+                val ids = WorldClockCatalog.normalizeIds(config.cityIds).toMutableList()
+                if (index !in ids.indices) return@updateWorldClock WorldClockConfig(ids)
+                val existing = ids.indexOf(cityId)
+                when {
+                    existing == index -> Unit
+                    existing >= 0 -> {
+                        val other = ids[index]
+                        ids[index] = cityId
+                        ids[existing] = other
+                    }
+                    else -> ids[index] = cityId
+                }
+                WorldClockConfig(ids)
+            }
+            WidgetUpdater.updateCategory(app, "world_clock")
         }
     }
 

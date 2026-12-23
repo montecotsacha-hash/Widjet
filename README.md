@@ -16,13 +16,20 @@
 
 <p align="center">
   <a href="https://github.com/montecotsacha-hash/Widjet/releases/latest">
-    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v2.0.0-4338CA?style=for-the-badge" alt="Télécharger l'APK">
+    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v2.1.0-4338CA?style=for-the-badge" alt="Télécharger l'APK">
   </a>
 </p>
 
 ---
 
-## 🆕 Quoi de neuf dans la v2.0.0 ? La grande refonte **Kadrel** 🚀
+## 🆕 Quoi de neuf dans la v2.1.0 ? Horloge mondiale personnalisable 🌍
+
+- 🏙️ **Horloge mondiale sur mesure** : choisissez **3 villes parmi 60** (Europe, Amériques, Afrique, Moyen-Orient, Asie, Océanie) avec recherche instantanée, accents ignorés, pays et décalage UTC. Si vous choisissez une ville déjà prise, les deux emplacements s'échangent.
+- 🕰️ **Les 5 widgets Horloge mondiale suivent vos villes** : liste, duo, bandeau, pastille et carte affichent l'heure réelle de chaque fuseau, avec « Aujourd'hui », « Demain » ou « Hier » calculé par rapport à votre journée et la date locale de la ville sur la carte.
+- 📅 **Dates d'horloges enfin localisées** : les 29 modèles d'horloge et de réveil avec date suivent la **langue de l'application** (et non plus celle du téléphone) et se mettent à jour dès que vous changez de langue.
+- 🔎 **Configuration enrichie** : nouvel écran « Horloge mondiale » avec aperçu en direct, libellés français / anglais et bouton « Ajouter à l'écran d'accueil ».
+
+## 🚀 La grande refonte **Kadrel** (v2.0.0)
 
 Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité et une application entièrement repensée en Material You. ✨
 
@@ -33,8 +40,8 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 - 🧩 **335 vrais widgets** : **60 horloges** (analogiques, numériques, réveils, montres, horloges mondiales) en RemoteViews avec TextClock et cadrans dessinés, et **275 widgets Glance** avec une mise en page propre à chacun (icônes d'applis, jauges, compteurs, listes, grilles, calculatrices, jeux, notes, photos, réglages, météo…).
 - 🎨 **20 styles de widgets indépendants** : Indigo, Corail, Menthe, Ambre, Rose, Ciel, Lilas, Ardoise, Citron, Nuit, Nacre, Océan, Prune, Sauge, Brique, Verre, Graphite, Crème, Aube et Émeraude — chaque widget porte son propre style, sa police, ses formes et ses couleurs, sans suivre le thème de l'application.
 - 🖼️ **335 aperçus uniques** : chaque widget a sa miniature WebP et sa fiche fournisseur dans le sélecteur Android.
-- 👆 **Épinglage direct** : touchez « Épingler » sur un widget pour l'ajouter à votre écran d'accueil via la confirmation Android. Les widgets configurables (App, App personnalisée, Calendrier, Musique, Notes, Photo, Google, Météo) ont aussi leur bouton « Configurer ».
-- 🔄 **Mises à jour automatiques conservées** : l'application installée reçoit Kadrel v2.0.0 directement depuis l'application, avec la même signature ; à la réouverture, Kadrel confirme « Mise à jour installée ».
+- 👆 **Épinglage direct** : touchez « Épingler » sur un widget pour l'ajouter à votre écran d'accueil via la confirmation Android. Les widgets configurables (App, App personnalisée, Horloge mondiale, Calendrier, Musique, Notes, Photo, Google, Météo) ont aussi leur bouton « Configurer ».
+- 🔄 **Mises à jour automatiques conservées** : l'application installée reçoit chaque nouvelle version directement depuis l'application, avec la même signature ; à la réouverture, Kadrel confirme « Mise à jour installée ».
 
 ## 📸 Aperçu de l'application
 
@@ -55,6 +62,13 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
   </tr>
 </table>
 
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/horloge-mondiale.jpg" width="215" alt="Configuration de l'horloge mondiale"><br><sub><b>🌍 Horloge mondiale</b><br>3 villes parmi 60, aperçu en direct</sub></td>
+    <td align="center"><img src="docs/screenshots/widgets-horloge.jpg" width="215" alt="Horloge mondiale et horloge numérique sur l'accueil"><br><sub><b>🕰️ Horloge mondiale + date localisée</b><br>Paris, Sydney, Tokyo et « Mercredi 23 décembre »</sub></td>
+  </tr>
+</table>
+
 ---
 
 ## 🗂️ Les 29 catégories et leurs 335 widgets
@@ -62,7 +76,7 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 | # | Catégorie | Widgets | Ce qu'on y trouve |
 | :-: | :--- | :---: | :--- |
 | 1 | 📱 **App** | 100 | Icônes, tuiles, cartes, piles, grilles, docks, panneaux et dossiers pour vos applications. |
-| 2 | 🌍 **Horloge mondiale** | 5 | Villes du monde : liste, duo, bandeau, pastille, carte. |
+| 2 | 🌍 **Horloge mondiale** | 5 | Liste, duo, bandeau, pastille et carte ; 3 villes au choix parmi 60, heure et jour calculés par fuseau. |
 | 3 | ✨ **App personnalisée** | 15 | Raccourcis et applications à votre image : icône, tuile, bandeau, carte, dock. |
 | 4 | 🔋 **Batterie** | 15 | Niveau, anneaux, jauges, barres, états et détails de charge. |
 | 5 | 🔢 **Compteur d'événements** | 10 | Compteurs + / − avec remise à zéro, du mini au panneau. |
@@ -98,7 +112,7 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 - 🏠 **Accueil** : la marque Kadrel, un héros « Tous vos widgets, en 29 univers », une recherche instantanée qui filtre les catégories et les widgets, puis les 29 catégories dans l'ordre, chacune avec son icône, son compteur et sa description.
 - 🗂️ **Catégorie** : chaque widget est présenté avec son aperçu réel, son style, sa taille, puis un bouton **Épingler** (et **Configurer** pour les widgets qui le permettent). Un indice rappelle qu'un simple toucher suffit.
 - ⚙️ **Paramètres Material You** : sélecteur de langue **Français / English**, couleurs dynamiques (Android 12+), thème Système / Clair / Sombre, réinitialisation des compteurs, raccourcis vers les autorisations, mise à jour intégrée et carte À propos.
-- 🔄 **Mises à jour intégrées** : au lancement et au retour dans l'application, Kadrel vérifie la dernière release GitHub, télécharge l'APK avec progression et lance l'installation sans quitter l'application.
+- 🔄 **Mises à jour intégrées** : au lancement et au retour dans l'application, Kadrel vérifie la dernière release GitHub, télécharge l'APK avec progression et lance l'installation ; à la réouverture, Kadrel confirme « Mise à jour installée ».
 
 ## 🎨 L'identité Kadrel
 
@@ -112,7 +126,7 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 ## 📲 Installation
 
 1. ⬇️ Ouvrez la page des [**Releases**](https://github.com/montecotsacha-hash/Widjet/releases/latest).
-2. 📦 Téléchargez le fichier **`Kadrel-v2.0.0.apk`**.
+2. 📦 Téléchargez le fichier **`Kadrel-v2.1.0.apk`**.
 3. 📱 Ouvrez le fichier sur votre téléphone Android et autorisez l'installation depuis cette source si Android le demande.
 4. 🚀 Lancez **Kadrel**, parcourez les 29 catégories et touchez **Épingler** sur le widget de votre choix.
 
@@ -207,7 +221,8 @@ Chaque version importante du projet a sa release GitHub avec l'APK joint.
 
 | Version | Date | Points forts |
 | :--- | :--- | :--- |
-| 🆕 **v2.0.0** | 23 décembre 2026 | **Kadrel** : nouveau nom et nouveau logo, application Material You, français + sélecteur de langue, 29 catégories et 335 widgets (60 horloges en direct, 275 widgets Glance, 20 styles de widgets indépendants, 335 aperçus), épinglage direct et mise à jour intégrée. |
+| 🆕 **v2.1.0** | 23 décembre 2026 | **Horloge mondiale personnalisable** : 3 villes parmi 60 avec recherche, échange automatique et heure/jour par fuseau dans les 5 widgets ; dates des 29 horloges localisées selon la langue de l'application ; nouvelle capture et configuration enrichie. |
+| 🎉 **v2.0.0** | 23 décembre 2026 | **Kadrel** : nouveau nom et nouveau logo, application Material You, français + sélecteur de langue, 29 catégories et 335 widgets (60 horloges en direct, 275 widgets Glance, 20 styles de widgets indépendants, 335 aperçus), épinglage direct et mise à jour intégrée. |
 | ✒️ **v1.5.0** | 23 décembre 2026 | Refonte éditoriale de Widjet : encre, papier, cobalt et citron, Instrument Serif / Barlow / IBM Plex Mono, aperçus réels (150 variantes, 150 miniatures), 163 widgets. |
 | 🧩 **v1.4.0** | 23 décembre 2026 | 30 variantes par catégorie (6 mises en page × 5 palettes, de 1×1 à 5×2), 163 widgets au total. |
 | 🎨 **v1.3.1** | 23 décembre 2026 | Identité Widjet originale : encre indigo, papier crème, mandarine, menthe. |

@@ -74,6 +74,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -120,6 +121,8 @@ import com.widjet.app.core.model.ShortcutsConfig
 import com.widjet.app.core.model.TemperatureUnit
 import com.widjet.app.core.model.UserSettings
 import com.widjet.app.core.model.WidgetType
+import com.widjet.app.core.model.WorldClockCatalog
+import com.widjet.app.core.model.WorldClockCity
 import com.widjet.app.data.calendar.CalendarEvent
 import com.widjet.app.data.calendar.CalendarRepository
 import com.widjet.app.data.media.NowPlaying
@@ -143,10 +146,15 @@ import com.widjet.app.ui.components.ShortcutsWidgetPreview
 import com.widjet.app.ui.components.SystemWidgetPreview
 import com.widjet.app.ui.components.WeatherWidgetPreview
 import com.widjet.app.ui.i18n.LocalStrings
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import java.io.File
+import java.text.SimpleDateFormat
 import java.time.LocalDate
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -204,7 +212,7 @@ fun WidgetConfigScreen(
                             color = colors.primary,
                         )
                         Text(
-                            text = type.shortTitle,
+                            text = if (type == WidgetType.WORLD_CLOCK) strings.cfgWorldClock else type.shortTitle,
                             style = MaterialTheme.typography.titleLarge,
                             color = colors.onSurface,
                         )
@@ -271,6 +279,10 @@ fun WidgetConfigScreen(
                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
             )
             when (type) {
+                WidgetType.WORLD_CLOCK -> WorldClockConfigSection(
+                    viewModel = viewModel,
+                    settings = settings,
+                )
                 WidgetType.WEATHER -> WeatherConfigSection(
                     viewModel = viewModel,
                     settings = settings,
@@ -1354,6 +1366,202 @@ private fun DiceConfigSection(viewModel: MainViewModel, config: DiceConfig) {
         icon = Icons.Rounded.Info,
         text = strings.cfgDiceInfo,
     )
+}
+
+// ---------------------------------------------------------------------------------------------
+// Horloge mondiale
+// ---------------------------------------------------------------------------------------------
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun WorldClockConfigSection(viewModel: MainViewModel, settings: UserSettings) {
+    val strings = LocalStrings.current
+    val colors = MaterialTheme.colorScheme
+    val fr = strings.fr
+    val loc = if (fr) Locale.FRENCH else Locale.ENGLISH
+    val cities = settings.worldClock.resolved()
+    var pickerSlot by remember { mutableStateOf<Int?>(null) }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var now by remember { mutableStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            now = System.currentTimeMillis()
+            delay(15_000L)
+        }
+    }
+
+    PreviewFrame {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(6.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = strings.cfgWorldClock.uppercase(loc),
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.1.sp),
+                color = colors.primary,
+            )
+            cities.forEach { city ->
+                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(city.name(fr), style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
+                        Text(city.country(fr), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                    }
+                    Text(
+                        text = zoneTime(city.zone, "HH:mm", now, loc),
+                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                        color = colors.onSurface,
+                    )
+                }
+            }
+        }
+    }
+
+    SurfaceCard(title = strings.cfgWorldClockIntro, subtitle = strings.cfgWorldClockDesc) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            cities.forEachIndexed { index, city ->
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = colors.surfaceContainerHigh,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 6.dp, top = 8.dp, bottom = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                text = strings.cfgCitySlot(index + 1).uppercase(loc),
+                                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.sp),
+                                color = colors.primary,
+                            )
+                            Text(city.name(fr), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                            Text(
+                                text = "${city.country(fr)} · ${utcOffsetLabel(city.zone, now)}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant,
+                            )
+                        }
+                        TextButton(onClick = { pickerSlot = index }) { Text(strings.cfgChangeCity) }
+                    }
+                }
+            }
+        }
+    }
+
+    InfoNote(icon = Icons.Rounded.Info, text = strings.cfgWorldClockNote)
+
+    if (pickerSlot != null) {
+        ModalBottomSheet(
+            onDismissRequest = { pickerSlot = null },
+            sheetState = sheetState,
+            shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp),
+            containerColor = colors.surfaceContainerLow,
+        ) {
+            WorldClockPickerSheet(
+                fr = fr,
+                selectedIds = cities.map { it.id }.toSet(),
+                onDismiss = { pickerSlot = null },
+                onPick = { city ->
+                    pickerSlot?.let { index -> viewModel.setWorldClockCity(index, city.id) }
+                    pickerSlot = null
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun WorldClockPickerSheet(
+    fr: Boolean,
+    selectedIds: Set<String>,
+    onDismiss: () -> Unit,
+    onPick: (WorldClockCity) -> Unit,
+) {
+    val strings = LocalStrings.current
+    val colors = MaterialTheme.colorScheme
+    val loc = if (fr) Locale.FRENCH else Locale.ENGLISH
+    var query by rememberSaveable { mutableStateOf("") }
+    val results = remember(query, fr) { WorldClockCatalog.search(query, fr) }
+    val now = remember { System.currentTimeMillis() }
+    LazyColumn(
+        modifier = Modifier.fillMaxWidth().navigationBarsPadding(),
+        contentPadding = PaddingValues(bottom = 24.dp),
+    ) {
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 10.dp, top = 2.dp, bottom = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(strings.cfgPickCity, style = MaterialTheme.typography.titleLarge, color = colors.onSurface)
+                    Text(
+                        text = strings.cfgWorldClockCount(WorldClockCatalog.cities.size),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                }
+                IconButton(onClick = onDismiss) {
+                    Icon(Icons.Rounded.Close, contentDescription = strings.close, tint = colors.onSurface)
+                }
+            }
+        }
+        item {
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it.take(40) },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp),
+                placeholder = { Text(strings.cfgSearchCity) },
+                leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+                trailingIcon = {
+                    if (query.isNotEmpty()) {
+                        IconButton(onClick = { query = "" }) {
+                            Icon(Icons.Rounded.Close, contentDescription = strings.cfgClearSearch)
+                        }
+                    }
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(18.dp),
+            )
+        }
+        if (results.isEmpty()) {
+            item {
+                Text(
+                    text = strings.cfgNoCity,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 24.dp),
+                )
+            }
+        } else {
+            items(results, key = { it.id }) { city ->
+                val selected = city.id in selectedIds
+                PickerRow(
+                    label = city.name(fr),
+                    subtitle = "${city.country(fr)} · ${utcOffsetLabel(city.zone, now)}" + if (selected) "  ✓" else "",
+                    icon = {
+                        Text(
+                            text = city.name(fr).take(1).uppercase(loc),
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            color = colors.onPrimaryContainer,
+                        )
+                    },
+                    onClick = { onPick(city) },
+                )
+            }
+        }
+    }
+}
+
+private fun zoneTime(zoneId: String, pattern: String, now: Long, loc: Locale): String =
+    SimpleDateFormat(pattern, loc).apply { timeZone = TimeZone.getTimeZone(zoneId) }.format(Date(now))
+
+private fun utcOffsetLabel(zoneId: String, now: Long): String {
+    val minutes = TimeZone.getTimeZone(zoneId).getOffset(now) / 60_000
+    val sign = if (minutes < 0) "−" else "+"
+    val abs = kotlin.math.abs(minutes)
+    val h = abs / 60
+    val m = abs % 60
+    return if (m == 0) "UTC$sign$h" else "UTC$sign$h:${m.toString().padStart(2, '0')}"
 }
 
 // ---------------------------------------------------------------------------------------------

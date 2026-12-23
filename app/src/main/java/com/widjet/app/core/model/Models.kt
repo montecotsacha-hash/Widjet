@@ -100,6 +100,13 @@ enum class WidgetType(
         shortTitle = "Dé",
         description = "Un dé interactif : touchez-le pour lancer un nouveau chiffre de 1 à 6.",
         providerClassName = "com.widjet.app.widgets.extra.DiceWidgetReceiver",
+    ),
+    WORLD_CLOCK(
+        key = "world_clock",
+        title = "Horloge mondiale",
+        shortTitle = "Horloge mondiale",
+        description = "Trois villes, trois fuseaux horaires, l'heure de chacun en direct.",
+        providerClassName = "com.widjet.app.widgets.catalog.Kad101Receiver",
     );
 
     companion object {
@@ -203,6 +210,122 @@ object CityCatalog {
         City("abidjan", "Abidjan", "Côte d'Ivoire", 5.3600, -4.0083, "Lagunes"),
         City("casablanca", "Casablanca", "Maroc", 33.5731, -7.5898, "Casablanca-Settat"),
     )
+}
+
+data class WorldClockCity(
+    val id: String,
+    val nameFr: String,
+    val nameEn: String,
+    val countryFr: String,
+    val countryEn: String,
+    val zone: String,
+) {
+    fun name(fr: Boolean) = if (fr) nameFr else nameEn
+    fun country(fr: Boolean) = if (fr) countryFr else countryEn
+}
+
+/** Villes proposées pour les widgets Horloge mondiale (60 villes, 21 fuseaux). */
+object WorldClockCatalog {
+    val defaults: List<String> = listOf("paris", "new_york", "tokyo")
+
+    val cities: List<WorldClockCity> = listOf(
+        // Europe
+        WorldClockCity("paris", "Paris", "Paris", "France", "France", "Europe/Paris"),
+        WorldClockCity("londres", "Londres", "London", "Royaume-Uni", "United Kingdom", "Europe/London"),
+        WorldClockCity("lisbonne", "Lisbonne", "Lisbon", "Portugal", "Portugal", "Europe/Lisbon"),
+        WorldClockCity("madrid", "Madrid", "Madrid", "Espagne", "Spain", "Europe/Madrid"),
+        WorldClockCity("barcelone", "Barcelone", "Barcelona", "Espagne", "Spain", "Europe/Madrid"),
+        WorldClockCity("berlin", "Berlin", "Berlin", "Allemagne", "Germany", "Europe/Berlin"),
+        WorldClockCity("rome", "Rome", "Rome", "Italie", "Italy", "Europe/Rome"),
+        WorldClockCity("amsterdam", "Amsterdam", "Amsterdam", "Pays-Bas", "Netherlands", "Europe/Amsterdam"),
+        WorldClockCity("bruxelles", "Bruxelles", "Brussels", "Belgique", "Belgium", "Europe/Brussels"),
+        WorldClockCity("geneve", "Genève", "Geneva", "Suisse", "Switzerland", "Europe/Zurich"),
+        WorldClockCity("vienne", "Vienne", "Vienna", "Autriche", "Austria", "Europe/Vienna"),
+        WorldClockCity("stockholm", "Stockholm", "Stockholm", "Suède", "Sweden", "Europe/Stockholm"),
+        WorldClockCity("oslo", "Oslo", "Oslo", "Norvège", "Norway", "Europe/Oslo"),
+        WorldClockCity("copenhague", "Copenhague", "Copenhagen", "Danemark", "Denmark", "Europe/Copenhagen"),
+        WorldClockCity("helsinki", "Helsinki", "Helsinki", "Finlande", "Finland", "Europe/Helsinki"),
+        WorldClockCity("athenes", "Athènes", "Athens", "Grèce", "Greece", "Europe/Athens"),
+        WorldClockCity("dublin", "Dublin", "Dublin", "Irlande", "Ireland", "Europe/Dublin"),
+        WorldClockCity("varsovie", "Varsovie", "Warsaw", "Pologne", "Poland", "Europe/Warsaw"),
+        WorldClockCity("prague", "Prague", "Prague", "Tchéquie", "Czechia", "Europe/Prague"),
+        WorldClockCity("moscou", "Moscou", "Moscow", "Russie", "Russia", "Europe/Moscow"),
+        WorldClockCity("istanbul", "Istanbul", "Istanbul", "Turquie", "Türkiye", "Europe/Istanbul"),
+        WorldClockCity("reykjavik", "Reykjavik", "Reykjavik", "Islande", "Iceland", "Atlantic/Reykjavik"),
+        // Amériques
+        WorldClockCity("new_york", "New York", "New York", "États-Unis", "United States", "America/New_York"),
+        WorldClockCity("montreal", "Montréal", "Montreal", "Canada", "Canada", "America/Toronto"),
+        WorldClockCity("toronto", "Toronto", "Toronto", "Canada", "Canada", "America/Toronto"),
+        WorldClockCity("chicago", "Chicago", "Chicago", "États-Unis", "United States", "America/Chicago"),
+        WorldClockCity("los_angeles", "Los Angeles", "Los Angeles", "États-Unis", "United States", "America/Los_Angeles"),
+        WorldClockCity("san_francisco", "San Francisco", "San Francisco", "États-Unis", "United States", "America/Los_Angeles"),
+        WorldClockCity("miami", "Miami", "Miami", "États-Unis", "United States", "America/New_York"),
+        WorldClockCity("mexico", "Mexico", "Mexico City", "Mexique", "Mexico", "America/Mexico_City"),
+        WorldClockCity("sao_paulo", "São Paulo", "São Paulo", "Brésil", "Brazil", "America/Sao_Paulo"),
+        WorldClockCity("buenos_aires", "Buenos Aires", "Buenos Aires", "Argentine", "Argentina", "America/Argentina/Buenos_Aires"),
+        WorldClockCity("lima", "Lima", "Lima", "Pérou", "Peru", "America/Lima"),
+        WorldClockCity("bogota", "Bogota", "Bogotá", "Colombie", "Colombia", "America/Bogota"),
+        WorldClockCity("santiago", "Santiago", "Santiago", "Chili", "Chile", "America/Santiago"),
+        WorldClockCity("honolulu", "Honolulu", "Honolulu", "États-Unis", "United States", "Pacific/Honolulu"),
+        // Afrique et Moyen-Orient
+        WorldClockCity("dakar", "Dakar", "Dakar", "Sénégal", "Senegal", "Africa/Dakar"),
+        WorldClockCity("abidjan", "Abidjan", "Abidjan", "Côte d'Ivoire", "Ivory Coast", "Africa/Abidjan"),
+        WorldClockCity("casablanca", "Casablanca", "Casablanca", "Maroc", "Morocco", "Africa/Casablanca"),
+        WorldClockCity("le_caire", "Le Caire", "Cairo", "Égypte", "Egypt", "Africa/Cairo"),
+        WorldClockCity("lagos", "Lagos", "Lagos", "Nigéria", "Nigeria", "Africa/Lagos"),
+        WorldClockCity("nairobi", "Nairobi", "Nairobi", "Kenya", "Kenya", "Africa/Nairobi"),
+        WorldClockCity("johannesburg", "Johannesburg", "Johannesburg", "Afrique du Sud", "South Africa", "Africa/Johannesburg"),
+        WorldClockCity("dubai", "Dubaï", "Dubai", "Émirats arabes unis", "United Arab Emirates", "Asia/Dubai"),
+        WorldClockCity("riyad", "Riyad", "Riyadh", "Arabie saoudite", "Saudi Arabia", "Asia/Riyadh"),
+        WorldClockCity("tel_aviv", "Tel-Aviv", "Tel Aviv", "Israël", "Israel", "Asia/Jerusalem"),
+        WorldClockCity("beyrouth", "Beyrouth", "Beirut", "Liban", "Lebanon", "Asia/Beirut"),
+        // Asie et Océanie
+        WorldClockCity("tokyo", "Tokyo", "Tokyo", "Japon", "Japan", "Asia/Tokyo"),
+        WorldClockCity("seoul", "Séoul", "Seoul", "Corée du Sud", "South Korea", "Asia/Seoul"),
+        WorldClockCity("pekin", "Pékin", "Beijing", "Chine", "China", "Asia/Shanghai"),
+        WorldClockCity("shanghai", "Shanghai", "Shanghai", "Chine", "China", "Asia/Shanghai"),
+        WorldClockCity("hong_kong", "Hong Kong", "Hong Kong", "Hong Kong", "Hong Kong", "Asia/Hong_Kong"),
+        WorldClockCity("singapour", "Singapour", "Singapore", "Singapour", "Singapore", "Asia/Singapore"),
+        WorldClockCity("bangkok", "Bangkok", "Bangkok", "Thaïlande", "Thailand", "Asia/Bangkok"),
+        WorldClockCity("jakarta", "Jakarta", "Jakarta", "Indonésie", "Indonesia", "Asia/Jakarta"),
+        WorldClockCity("mumbai", "Mumbai", "Mumbai", "Inde", "India", "Asia/Kolkata"),
+        WorldClockCity("new_delhi", "New Delhi", "New Delhi", "Inde", "India", "Asia/Kolkata"),
+        WorldClockCity("sydney", "Sydney", "Sydney", "Australie", "Australia", "Australia/Sydney"),
+        WorldClockCity("melbourne", "Melbourne", "Melbourne", "Australie", "Australia", "Australia/Melbourne"),
+        WorldClockCity("auckland", "Auckland", "Auckland", "Nouvelle-Zélande", "New Zealand", "Pacific/Auckland"),
+    )
+
+    private val byId: Map<String, WorldClockCity> = cities.associateBy { it.id }
+
+    fun city(id: String): WorldClockCity? = byId[id]
+
+    fun search(query: String, fr: Boolean): List<WorldClockCity> {
+        val q = fold(query)
+        if (q.isBlank()) return cities
+        return cities.filter { fold(it.name(fr)).contains(q) || fold(it.country(fr)).contains(q) || fold(it.id).contains(q) }
+    }
+
+    /** Trois identifiants valides et distincts, complétés par les villes par défaut. */
+    fun normalizeIds(ids: List<String>): List<String> {
+        val out = mutableListOf<String>()
+        ids.forEach { id ->
+            val city = byId[id] ?: return@forEach
+            if (city.id !in out && out.size < 3) out += city.id
+        }
+        defaults.forEach { id -> if (out.size < 3 && id !in out) out += id }
+        return out.take(3)
+    }
+
+    private fun fold(text: String): String =
+        java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{M}+"), "")
+            .lowercase()
+            .replace('_', ' ')
+            .trim()
+}
+
+data class WorldClockConfig(val cityIds: List<String> = WorldClockCatalog.defaults) {
+    fun resolved(): List<WorldClockCity> = WorldClockCatalog.normalizeIds(cityIds).mapNotNull { WorldClockCatalog.city(it) }
 }
 
 data class ThemeSettings(
@@ -324,6 +447,7 @@ data class UserSettings(
     val language: AppLanguage = AppLanguage.FR,
     val theme: ThemeSettings = ThemeSettings(),
     val weather: WeatherConfig = WeatherConfig(),
+    val worldClock: WorldClockConfig = WorldClockConfig(),
     val calendar: CalendarConfig = CalendarConfig(),
     val music: MusicConfig = MusicConfig(),
     val shortcuts: ShortcutsConfig = ShortcutsConfig(),

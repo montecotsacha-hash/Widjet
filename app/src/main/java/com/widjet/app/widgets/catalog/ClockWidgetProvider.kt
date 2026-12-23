@@ -16,6 +16,8 @@ import com.widjet.app.R
 import com.widjet.app.core.model.AppLanguage
 import com.widjet.app.core.model.KadWidget
 import com.widjet.app.core.model.KadrelCatalog
+import com.widjet.app.core.model.UserSettings
+import com.widjet.app.core.model.WorldClockCity
 import com.widjet.app.data.preferences.WidgetPreferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -96,22 +98,18 @@ object ClockTicker {
 
 object ClockRenderer {
 
-    private val CITY_ZONES = listOf(
-        Triple("Paris", "Europe/Paris", "fr"),
-        Triple("New York", "America/New_York", "en"),
-        Triple("Tokyo", "Asia/Tokyo", "ja"),
-    )
-
     suspend fun refresh(context: Context, manager: AppWidgetManager, ids: IntArray, key: String) {
         val widget = KadrelCatalog.widget(key) ?: return
-        val language = runCatching { WidgetPreferences(context).currentSettings().language }.getOrDefault(AppLanguage.FR)
-        ids.forEach { id -> runCatching { manager.updateAppWidget(id, build(context, manager, id, widget, language)) } }
+        val settings = runCatching { WidgetPreferences(context).currentSettings() }.getOrDefault(UserSettings())
+        val language = settings.language
+        val worldCities = if (widget.categoryKey == "world_clock") settings.worldClock.resolved() else emptyList()
+        ids.forEach { id -> runCatching { manager.updateAppWidget(id, build(context, manager, id, widget, language, worldCities)) } }
     }
 
     private fun localized(context: Context, language: AppLanguage): Locale =
         if (language == AppLanguage.FR) Locale.FRENCH else Locale.ENGLISH
 
-    private fun build(context: Context, manager: AppWidgetManager, appWidgetId: Int, widget: KadWidget, language: AppLanguage): RemoteViews {
+    private fun build(context: Context, manager: AppWidgetManager, appWidgetId: Int, widget: KadWidget, language: AppLanguage, worldCities: List<WorldClockCity>): RemoteViews {
         val style = KadrelCatalog.styleByKey[widget.styleKey] ?: KadrelCatalog.styles.first()
         val tpl = widget.clockTemplate
         val options = manager.getAppWidgetOptions(appWidgetId)
@@ -144,7 +142,10 @@ object ClockRenderer {
 
         if (has("clock_time")) rv.setTextColor(R.id.clock_time, style.fg)
         if (has("clock_alarm")) rv.setTextColor(R.id.clock_alarm, style.fg)
-        if (has("clock_date")) rv.setTextColor(R.id.clock_date, style.muted)
+        if (has("clock_date")) {
+            rv.setTextColor(R.id.clock_date, style.muted)
+            rv.setTextViewText(R.id.clock_date, formatDate(Date(), TimeZone.getDefault(), loc, language))
+        }
         if (has("clock_label")) {
             rv.setTextColor(R.id.clock_label, style.accent)
             rv.setTextViewText(R.id.clock_label, labelFor(tpl, language))
@@ -163,30 +164,42 @@ object ClockRenderer {
 
         if (tpl.startsWith("widget_clock_world")) {
             val now = Date()
-            val localFmt = SimpleDateFormat("HH:mm", loc)
-            // Ville 1 : heure locale
-            if (has("clock_w1")) { rv.setTextViewText(R.id.clock_w1, localFmt.format(now)); rv.setTextColor(R.id.clock_w1, if (tpl.endsWith("_badge") || tpl.endsWith("_card")) style.accent else style.fg) }
-            if (has("clock_c1")) { rv.setTextViewText(R.id.clock_c1, cityName(0, language)) }
-            if (has("clock_s1")) { rv.setTextViewText(R.id.clock_s1, if (language == AppLanguage.FR) "Aujourd'hui" else "Today") }
-            for (i in 1..2) {
-                val n = i + 1
-                val zone = TimeZone.getTimeZone(CITY_ZONES[i].second)
+            val fr = language == AppLanguage.FR
+            val localDay = dayIndex(TimeZone.getDefault(), now)
+            val single = tpl.endsWith("_badge") || tpl.endsWith("_card")
+            val last = if (single) 1 else 3
+            val cities = worldCities.ifEmpty { com.widjet.app.core.model.WorldClockConfig().resolved() }
+            for (n in 1..last) {
+                val city = cities.getOrElse(n - 1) { cities.last() }
+                val zone = TimeZone.getTimeZone(city.zone)
                 val fmt = SimpleDateFormat("HH:mm", loc).apply { timeZone = zone }
-                if (has("clock_w$n")) { rv.setTextViewText(resId("clock_w$n"), fmt.format(now)); rv.setTextColor(resId("clock_w$n"), style.fg) }
-                if (has("clock_c$n")) { rv.setTextViewText(resId("clock_c$n"), cityName(i, language)) }
+                if (has("clock_w$n")) {
+                    rv.setTextViewText(resId("clock_w$n"), fmt.format(now))
+                    val accent = n == 1 && single
+                    rv.setTextColor(resId("clock_w$n"), if (accent) style.accent else style.fg)
+                }
+                if (has("clock_c$n")) rv.setTextViewText(resId("clock_c$n"), city.name(fr))
                 if (has("clock_s$n")) {
-                    val dayLocal = dayIndex(TimeZone.getDefault(), now)
                     val dayThere = dayIndex(zone, now)
                     val sub = when {
-                        dayThere > dayLocal -> if (language == AppLanguage.FR) "Demain" else "Tomorrow"
-                        dayThere < dayLocal -> if (language == AppLanguage.FR) "Hier" else "Yesterday"
-                        else -> if (language == AppLanguage.FR) "Aujourd'hui" else "Today"
+                        dayThere > localDay -> if (fr) "Demain" else "Tomorrow"
+                        dayThere < localDay -> if (fr) "Hier" else "Yesterday"
+                        else -> if (fr) "Aujourd'hui" else "Today"
                     }
                     rv.setTextViewText(resId("clock_s$n"), sub)
+                }
+                if (n == 1 && has("clock_date")) {
+                    rv.setTextViewText(R.id.clock_date, formatDate(now, zone, loc, language))
                 }
             }
         }
         return rv
+    }
+
+    private fun formatDate(now: Date, zone: TimeZone, loc: Locale, language: AppLanguage): String {
+        val pattern = if (language == AppLanguage.FR) "EEEE d MMMM" else "EEEE, MMMM d"
+        val raw = SimpleDateFormat(pattern, loc).apply { timeZone = zone }.format(now)
+        return raw.replaceFirstChar { if (it.isLowerCase()) it.titlecase(loc) else it.toString() }
     }
 
     private fun dayIndex(zone: TimeZone, now: Date): Int {
@@ -195,18 +208,12 @@ object ClockRenderer {
         return cal.get(Calendar.YEAR) * 400 + cal.get(Calendar.DAY_OF_YEAR)
     }
 
-    private fun cityName(index: Int, language: AppLanguage): String = when (index) {
-        0 -> "Paris"
-        1 -> "New York"
-        else -> "Tokyo"
-    }
-
     private fun labelFor(tpl: String, language: AppLanguage): String {
         val fr = language == AppLanguage.FR
         return when {
             tpl.startsWith("widget_clock_world_list") -> if (fr) "Horloge mondiale" else "World clock"
             tpl.startsWith("widget_clock_world_duo") -> if (fr) "HORLOGE MONDIALE" else "WORLD CLOCK"
-            tpl.startsWith("widget_clock_world_card") -> if (fr) "HEURE LOCALE" else "LOCAL TIME"
+            tpl.startsWith("widget_clock_world_card") -> if (fr) "HORLOGE MONDIALE" else "WORLD CLOCK"
             tpl.startsWith("widget_clock_alarm_wide") || tpl.startsWith("widget_clock_alarm_card") -> if (fr) "PROCHAINE ALARME" else "NEXT ALARM"
             tpl.startsWith("widget_clock_alarm") -> if (fr) "RÉVEIL" else "ALARM"
             tpl.startsWith("widget_clock_panel") -> if (fr) "HORLOGE" else "CLOCK"

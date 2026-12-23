@@ -173,11 +173,11 @@ object KadrelCatalog {
         key = "world_clock", nameFr = "Horloge mondiale", nameEn = "World Clock", iconKey = "Public",
         descFr = "L'heure de vos villes dans le monde.", descEn = "The time in cities around the world.", count = 5,
         widgets = listOf(
-        KadWidget(101, "kad_101_liste", "Liste", "List", "world_clock", "indigo", "world_list", "clock", 4, 2, "Kad101Receiver", R.drawable.preview_kad_101, "clock", "widget_clock_world_list", null),
-        KadWidget(102, "kad_102_duo", "Duo", "Duo", "world_clock", "ciel", "world_duo", "clock", 2, 2, "Kad102Receiver", R.drawable.preview_kad_102, "clock", "widget_clock_world_duo", null),
-        KadWidget(103, "kad_103_bandeau", "Bandeau", "Banner", "world_clock", "nuit", "world_row", "clock", 4, 1, "Kad103Receiver", R.drawable.preview_kad_103, "clock", "widget_clock_world_row", null),
-        KadWidget(104, "kad_104_pastille", "Pastille", "Dot", "world_clock", "ardoise", "world_badge", "clock", 1, 1, "Kad104Receiver", R.drawable.preview_kad_104, "clock", "widget_clock_world_badge", null),
-        KadWidget(105, "kad_105_carte", "Carte", "Card", "world_clock", "ocean", "world_card", "clock", 2, 2, "Kad105Receiver", R.drawable.preview_kad_105, "clock", "widget_clock_world_card", null),
+        KadWidget(101, "kad_101_liste", "Liste", "List", "world_clock", "indigo", "world_list", "clock", 4, 2, "Kad101Receiver", R.drawable.preview_kad_101, "clock", "widget_clock_world_list", WidgetType.WORLD_CLOCK),
+        KadWidget(102, "kad_102_duo", "Duo", "Duo", "world_clock", "ciel", "world_duo", "clock", 2, 2, "Kad102Receiver", R.drawable.preview_kad_102, "clock", "widget_clock_world_duo", WidgetType.WORLD_CLOCK),
+        KadWidget(103, "kad_103_bandeau", "Bandeau", "Banner", "world_clock", "nuit", "world_row", "clock", 4, 1, "Kad103Receiver", R.drawable.preview_kad_103, "clock", "widget_clock_world_row", WidgetType.WORLD_CLOCK),
+        KadWidget(104, "kad_104_pastille", "Pastille", "Dot", "world_clock", "ardoise", "world_badge", "clock", 1, 1, "Kad104Receiver", R.drawable.preview_kad_104, "clock", "widget_clock_world_badge", WidgetType.WORLD_CLOCK),
+        KadWidget(105, "kad_105_carte", "Carte", "Card", "world_clock", "ocean", "world_card", "clock", 2, 2, "Kad105Receiver", R.drawable.preview_kad_105, "clock", "widget_clock_world_card", WidgetType.WORLD_CLOCK),
         ),
     ),
     KadCategory(

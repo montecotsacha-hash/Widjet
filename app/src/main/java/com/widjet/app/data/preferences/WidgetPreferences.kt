@@ -32,6 +32,8 @@ import com.widjet.app.core.model.ThemeMode
 import com.widjet.app.core.model.ThemeSettings
 import com.widjet.app.core.model.UserSettings
 import com.widjet.app.core.model.WeatherConfig
+import com.widjet.app.core.model.WorldClockConfig
+import com.widjet.app.core.model.WorldClockCatalog
 import com.widjet.app.data.weather.WeatherSnapshot
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -73,6 +75,10 @@ class WidgetPreferences(private val context: Context) {
 
     suspend fun updateWeatherUnit(unit: TemperatureUnit) {
         dataStore.edit { it[KeyWeatherUnit] = unit.key }
+    }
+
+    suspend fun updateWorldClock(block: (WorldClockConfig) -> WorldClockConfig) {
+        dataStore.edit { prefs -> prefs.writeWorldClock(block(prefs.toWorldClock())) }
     }
 
     suspend fun updateCalendar(block: (CalendarConfig) -> CalendarConfig) {
@@ -159,6 +165,16 @@ class WidgetPreferences(private val context: Context) {
     private fun MutablePreferences.writeMusic(config: MusicConfig) {
         this[KeyMusicTitle] = config.title
         this[KeyMusicArt] = config.showAlbumArt
+    }
+
+    private fun Preferences.toWorldClock(): WorldClockConfig {
+        val raw = this[KeyWorldClock] ?: return WorldClockConfig()
+        val ids = raw.split(",").map { it.trim() }.filter { it.isNotBlank() }
+        return WorldClockConfig(WorldClockCatalog.normalizeIds(ids))
+    }
+
+    private fun MutablePreferences.writeWorldClock(config: WorldClockConfig) {
+        this[KeyWorldClock] = WorldClockCatalog.normalizeIds(config.cityIds).joinToString(",")
     }
 
     private fun Preferences.toCity(): City {
@@ -288,6 +304,7 @@ class WidgetPreferences(private val context: Context) {
         language = AppLanguage.fromKey(this[KeyLanguage]),
         theme = toTheme(),
         weather = WeatherConfig(city = toCity(), unit = TemperatureUnit.fromKey(this[KeyWeatherUnit])),
+        worldClock = toWorldClock(),
         calendar = toCalendar(),
         music = toMusic(),
         shortcuts = toShortcuts(),
@@ -370,6 +387,7 @@ class WidgetPreferences(private val context: Context) {
         val KeyCityLat = doublePreferencesKey("weather_city_lat")
         val KeyCityLon = doublePreferencesKey("weather_city_lon")
         val KeyWeatherUnit = stringPreferencesKey("weather_unit")
+        val KeyWorldClock = stringPreferencesKey("world_clock_ids")
 
         val KeyCalendarTitle = stringPreferencesKey("calendar_title")
         val KeyCalendarDays = intPreferencesKey("calendar_days")

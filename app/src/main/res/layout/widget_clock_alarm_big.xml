@@ -5,5 +5,5 @@
     <TextView android:id="@+id/clock_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RÉVEIL" android:textSize="11sp" android:textColor="#FFFFB3A8" android:fontFamily="monospace" android:gravity="center" android:letterSpacing="0.2" />
     <TextClock android:id="@+id/clock_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:textSize="52sp" android:textColor="#FFFFFFFF" android:textStyle="bold" android:layout_marginTop="2dp" />
     <TextView android:id="@+id/clock_alarm" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Prochaine alarme" android:textSize="14sp" android:textColor="#FFFFFFFF" android:gravity="center" android:layout_marginTop="2dp" />
-    <TextClock android:id="@+id/clock_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEEE d MMMM" android:format24Hour="EEEE d MMMM" android:textSize="11sp" android:textColor="#CCFFFFFF" android:layout_marginTop="2dp" />
+    <TextView android:id="@+id/clock_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="#CCFFFFFF" android:layout_marginTop="2dp" />
 </LinearLayout>

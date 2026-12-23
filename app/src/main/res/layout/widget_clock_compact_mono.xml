@@ -3,5 +3,5 @@
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:gravity="center" android:padding="8dp">
     <TextClock android:id="@+id/clock_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:textSize="30sp" android:textColor="#FFFFFFFF" android:fontFamily="mono" />
-    <TextClock android:id="@+id/clock_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEE d MMM" android:format24Hour="EEE d MMM" android:textSize="11sp" android:textColor="#CCFFFFFF" android:layout_marginTop="2dp" />
+    <TextView android:id="@+id/clock_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="#CCFFFFFF" android:layout_marginTop="2dp" />
 </LinearLayout>

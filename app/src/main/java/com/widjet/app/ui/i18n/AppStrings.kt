@@ -196,4 +196,13 @@ class AppStrings(val language: AppLanguage) {
     val cfgWeekMondayDesc = t("Désactivez pour commencer la semaine le dimanche.", "Turn off to start the week on Sunday.")
     val cfgMonthInfo = t("Le jour d'aujourd'hui est mis en avant avec la couleur principale. Le widget se met à jour chaque mois.", "Today is highlighted with the primary color. The widget updates every month.")
     val cfgDiceInfo = t("Touchez le dé dans l'aperçu ou sur votre écran d'accueil pour le relancer. Chaque lancer donne un chiffre de 1 à 6.", "Tap the die in the preview or on your home screen to roll it. Each roll gives a number from 1 to 6.")
+    val cfgWorldClock = t("Horloge mondiale", "World Clock")
+    val cfgWorldClockIntro = t("Vos villes", "Your cities")
+    val cfgWorldClockDesc = t("Choisissez trois villes : chaque widget affiche leur heure en direct.", "Pick three cities: every widget shows their live time.")
+    fun cfgCitySlot(n: Int) = t("Ville $n", "City $n")
+    val cfgChangeCity = t("Changer", "Change")
+    val cfgPickCity = t("Choisir une ville", "Pick a city")
+    val cfgNoCity = t("Aucune ville trouvée", "No city found")
+    fun cfgWorldClockCount(n: Int) = t("$n villes disponibles", "$n cities available")
+    val cfgWorldClockNote = t("Les cinq widgets Horloge mondiale utilisent ces villes. L'heure suit les fuseaux et les changements d'heure automatiquement.", "All five World Clock widgets use these cities. Time follows time zones and daylight saving automatically.")
 }
