@@ -110,8 +110,8 @@ class CalendarRepository(context: Context) {
                 today.atTime(hour, minute).atZone(zone).toInstant().toEpochMilli()
 
             return listOf(
-                CalendarEvent(1, "Revue de produit", at(9, 0), at(10, 0), false, "Salle Atlas"),
-                CalendarEvent(2, "Déjeuner d'équipe", at(12, 30), at(13, 30), false, "Cantine"),
+                CalendarEvent(1, "Revue produit", at(9, 0), at(10, 0), false, "Salle Atlas"),
+                CalendarEvent(2, "Déjeuner", at(12, 30), at(13, 30), false, "Cantine"),
                 CalendarEvent(3, "Course du soir", at(18, 30), at(19, 30), false, "Parc"),
             )
         }

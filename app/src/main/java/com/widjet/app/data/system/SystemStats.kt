@@ -12,6 +12,8 @@ data class BatteryInfo(
     val level: Int = 0,
     val isCharging: Boolean = false,
     val temperatureC: Float? = null,
+    val voltageV: Float? = null,
+    val healthCode: Int = BatteryManager.BATTERY_HEALTH_UNKNOWN,
 )
 
 data class StorageInfo(
@@ -58,7 +60,10 @@ object SystemStats {
         val percent = if (level >= 0 && scale > 0) (level * 100f / scale).toInt().coerceIn(0, 100) else 0
         val tenths = intent.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE)
         val temp = if (tenths != Int.MIN_VALUE) tenths / 10f else null
-        return BatteryInfo(level = percent, isCharging = charging, temperatureC = temp)
+        val millivolts = intent.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1)
+        val voltage = if (millivolts > 0) millivolts / 1000f else null
+        val health = intent.getIntExtra(BatteryManager.EXTRA_HEALTH, BatteryManager.BATTERY_HEALTH_UNKNOWN)
+        return BatteryInfo(level = percent, isCharging = charging, temperatureC = temp, voltageV = voltage, healthCode = health)
     }
 
     fun storage(): StorageInfo {

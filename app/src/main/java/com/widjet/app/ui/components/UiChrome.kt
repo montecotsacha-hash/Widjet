@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -34,7 +35,9 @@ import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,6 +47,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -116,7 +121,7 @@ fun WidjetNavBar(
         Row(
             modifier = Modifier
                 .padding(6.dp)
-                .animateContentSize(spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow)),
+                .animateContentSize(spring(dampingRatio = 0.68f, stiffness = Spring.StiffnessMediumLow)),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -134,24 +139,32 @@ fun WidjetNavBar(
 @Composable
 private fun FloatingNavItem(item: NavItem, selected: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val haptic = LocalHapticFeedback.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    // L'icône se comprime et penche légèrement sous le doigt, puis rebondit quand l'onglet s'active.
+    var taps by remember { mutableIntStateOf(0) }
+    // L'icône se comprime et penche sous le doigt, puis rebondit à chaque toucher et à chaque activation.
     val pressScale by animateFloatAsState(
-        targetValue = if (pressed) 0.82f else 1f,
-        animationSpec = spring(dampingRatio = 0.4f, stiffness = Spring.StiffnessMedium),
+        targetValue = if (pressed) 0.84f else 1f,
+        animationSpec = spring(dampingRatio = 0.42f, stiffness = Spring.StiffnessMedium),
         label = "navPress",
     )
     val tilt by animateFloatAsState(
-        targetValue = if (pressed) -12f else 0f,
-        animationSpec = spring(dampingRatio = 0.35f, stiffness = Spring.StiffnessMedium),
+        targetValue = if (pressed) -11f else 0f,
+        animationSpec = spring(dampingRatio = 0.34f, stiffness = Spring.StiffnessMedium),
         label = "navTilt",
     )
     val bounce = remember { Animatable(1f) }
     LaunchedEffect(selected) {
         if (selected) {
-            bounce.snapTo(0.72f)
-            bounce.animateTo(1f, spring(dampingRatio = 0.3f, stiffness = Spring.StiffnessMediumLow))
+            bounce.snapTo(0.74f)
+            bounce.animateTo(1f, spring(dampingRatio = 0.34f, stiffness = Spring.StiffnessLow))
+        }
+    }
+    LaunchedEffect(taps) {
+        if (taps > 0) {
+            bounce.snapTo(0.74f)
+            bounce.animateTo(1f, spring(dampingRatio = 0.3f, stiffness = Spring.StiffnessLow))
         }
     }
     val background by animateColorAsState(
@@ -164,19 +177,43 @@ private fun FloatingNavItem(item: NavItem, selected: Boolean, onClick: () -> Uni
         animationSpec = tween(220),
         label = "navFg",
     )
+    // La pastille de l'onglet actif grossit avec un léger dépassement quand elle apparaît.
+    val pillScale by animateFloatAsState(
+        targetValue = if (selected) 1f else 0.78f,
+        animationSpec = spring(dampingRatio = 0.56f, stiffness = Spring.StiffnessMediumLow),
+        label = "navPillScale",
+    )
+    val horizontal by androidx.compose.animation.core.animateDpAsState(
+        targetValue = if (selected) 20.dp else 16.dp,
+        animationSpec = spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow),
+        label = "navPadding",
+    )
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(background)
             .clickable(
                 interactionSource = interaction,
                 indication = ripple(color = colors.primary),
                 role = Role.Tab,
-                onClick = onClick,
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    taps++
+                    onClick()
+                },
             )
-            .padding(horizontal = if (selected) 20.dp else 16.dp, vertical = 12.dp),
+            .padding(horizontal = horizontal, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .graphicsLayer {
+                    scaleX = pillScale
+                    scaleY = pillScale
+                    alpha = if (selected) 1f else 0f
+                }
+                .background(background, RoundedCornerShape(50)),
+        )
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier.graphicsLayer {
@@ -195,8 +232,9 @@ private fun FloatingNavItem(item: NavItem, selected: Boolean, onClick: () -> Uni
             }
             AnimatedVisibility(
                 visible = selected,
-                enter = fadeIn(tween(200, delayMillis = 40)) + expandHorizontally(tween(260), expandFrom = Alignment.Start),
-                exit = fadeOut(tween(120)) + shrinkHorizontally(tween(160), shrinkTowards = Alignment.Start),
+                enter = fadeIn(tween(180, delayMillis = 50)) +
+                    expandHorizontally(spring(dampingRatio = 0.74f, stiffness = Spring.StiffnessMediumLow), expandFrom = Alignment.Start, clip = true),
+                exit = fadeOut(tween(100)) + shrinkHorizontally(tween(140, easing = FastOutLinearInEasing), shrinkTowards = Alignment.Start, clip = true),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Spacer(Modifier.width(8.dp))

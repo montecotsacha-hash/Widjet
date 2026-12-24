@@ -26,6 +26,7 @@ object CatalogData {
         return when {
             layout.startsWith("app_") || layout.startsWith("custom_") || layout.startsWith("folder_") ->
                 apps(context, widget, settings, fr)
+            layout.startsWith("batt_") -> battery(context, widget, fr)
             layout.startsWith("counter_") -> eventCounter(widget, prefs, settings, fr)
             layout.startsWith("calc_") -> calculator(widget, fr)
             layout.startsWith("tap_") -> tapCounter(widget, prefs, fr)
@@ -127,6 +128,84 @@ object CatalogData {
         return c
     }
 
+    // ------------------------------------------------------------------ Batterie
+    private fun battery(context: Context, widget: KadWidget, fr: Boolean): WidgetContent {
+        val c = WidgetContent()
+        val b = CatalogLive.battery(context)
+        val level = b.level.coerceIn(0, 100)
+        val pct = level / 100f
+        val state = when {
+            b.isCharging -> if (fr) "En charge" else "Charging"
+            level >= 100 -> if (fr) "Batterie pleine" else "Battery full"
+            else -> if (fr) "Sur batterie" else "On battery"
+        }
+        val stateShort = when {
+            b.isCharging -> if (fr) "En charge" else "Charging"
+            level >= 100 -> if (fr) "Pleine" else "Full"
+            else -> if (fr) "Décharge" else "On battery"
+        }
+        val locale = if (fr) java.util.Locale.FRENCH else java.util.Locale.US
+        val tempText = b.temperatureC?.let { String.format(locale, "%.1f °C", it) }
+        val tempShort = b.temperatureC?.let { String.format(locale, "%.0f °C", it) }
+        val voltageText = b.voltageV?.let { String.format(locale, "%.2f V", it) }
+        val health = when (b.healthCode) {
+            android.os.BatteryManager.BATTERY_HEALTH_GOOD -> if (fr) "Bonne" else "Good"
+            android.os.BatteryManager.BATTERY_HEALTH_OVERHEAT -> if (fr) "Surchauffe" else "Overheat"
+            android.os.BatteryManager.BATTERY_HEALTH_DEAD -> if (fr) "À remplacer" else "Replace"
+            android.os.BatteryManager.BATTERY_HEALTH_OVER_VOLTAGE -> if (fr) "Tension élevée" else "Over voltage"
+            android.os.BatteryManager.BATTERY_HEALTH_COLD -> if (fr) "Trop froide" else "Too cold"
+            android.os.BatteryManager.BATTERY_HEALTH_UNSPECIFIED_FAILURE -> if (fr) "Anomalie" else "Failure"
+            else -> "—"
+        }
+        c.glyph = "battery"
+        c.mainIntent = CatalogIntents.battery()
+        when (widget.layoutKey) {
+            "batt_percent" -> {
+                c.eyebrow = if (fr) "BATTERIE" else "BATTERY"
+                c.value = "$level %"
+                c.caption = stateShort
+                c.progress = pct
+            }
+            "batt_bar" -> {
+                c.title = if (fr) "Batterie" else "Battery"
+                c.caption = state
+                c.value = "$level %"
+                c.progress = pct
+            }
+            "batt_gauge" -> {
+                c.eyebrow = if (fr) "BATTERIE" else "BATTERY"
+                c.value = "$level %"
+                c.caption = if (tempShort != null) "$state · $tempShort" else state
+                c.progress = pct
+                c.footer = when {
+                    b.isCharging -> if (fr) "Se charge rapidement" else "Charging quickly"
+                    level <= 20 -> if (fr) "Batterie faible" else "Low battery"
+                    level >= 100 -> if (fr) "Batterie pleine" else "Fully charged"
+                    else -> if (fr) "Autonomie suffisante" else "Battery looks good"
+                }
+            }
+            "batt_detail" -> {
+                c.eyebrow = if (fr) "BATTERIE" else "BATTERY"
+                c.title = if (fr) "État de la batterie" else "Battery status"
+                c.lines = buildList {
+                    add(CLine(if (fr) "Niveau" else "Level", "$level %", true))
+                    add(CLine(if (fr) "Température" else "Temperature", tempText ?: "—"))
+                    if (voltageText != null) add(CLine(if (fr) "Tension" else "Voltage", voltageText))
+                    add(CLine(if (fr) "Santé" else "Health", health))
+                    add(CLine(if (fr) "État" else "Status", state))
+                }
+                c.footer = if (fr) "Touchez pour ouvrir les réglages" else "Tap to open settings"
+            }
+            "batt_compact" -> {
+                c.eyebrow = if (fr) "BATTERIE" else "BATTERY"
+                c.value = "$level %"
+                c.caption = if (tempShort != null) "$state · $tempShort" else state
+                c.progress = pct
+            }
+        }
+        return c
+    }
+
     // ------------------------------------------------------------------ Compteurs
     private suspend fun eventCounter(widget: KadWidget, prefs: WidgetPreferences, settings: UserSettings, fr: Boolean): WidgetContent {
         val c = WidgetContent()
@@ -142,7 +221,7 @@ object CatalogData {
             "counter_panel" -> if (fr) "Aujourd'hui" else "Today"
             else -> if (fr) "Aujourd'hui" else "Today"
         }
-        if (widget.layoutKey == "counter_split") c.horizontal = true
+        if (widget.layoutKey == "counter_split" || widget.layoutKey == "counter_bar") c.horizontal = true
         if (widget.layoutKey == "counter_panel") c.eyebrow = if (fr) "COMPTEUR D'ÉVÉNEMENTS" else "EVENT COUNTER"
         return c
     }
@@ -196,30 +275,35 @@ object CatalogData {
                 c.eyebrow = if (fr) "LANCEZ LES DÉS" else "ROLL THE DICE"
                 c.value = saved.ifBlank { if (fr) "4 + 3 = 7" else "4 + 3 = 7" }
                 c.caption = if (fr) "Touchez pour relancer" else "Tap to roll again"
+                c.sub = if (fr) "Relancer" else "Roll again"
             }
             "coin" -> {
                 c.title = if (fr) "Pile ou face" else "Coin flip"
                 c.eyebrow = if (fr) "PILE OU FACE" else "COIN FLIP"
                 c.value = saved.ifBlank { if (fr) "FACE" else "HEADS" }
                 c.caption = if (fr) "Touchez pour relancer" else "Tap to flip again"
+                c.sub = if (fr) "Relancer" else "Flip again"
             }
             "rps" -> {
                 c.title = if (fr) "Pierre-feuille-ciseaux" else "Rock paper scissors"
                 c.eyebrow = if (fr) "CHOISISSEZ VOTRE COUP" else "PICK YOUR MOVE"
                 c.value = saved.ifBlank { if (fr) "PIERRE" else "ROCK" }
                 c.caption = if (fr) "Touchez pour jouer" else "Tap to play"
+                c.sub = if (fr) "Jouer" else "Play"
             }
             "wheel" -> {
                 c.title = if (fr) "Roue de la chance" else "Lucky wheel"
                 c.eyebrow = if (fr) "ROUE DE LA CHANCE" else "LUCKY WHEEL"
                 c.value = saved.ifBlank { if (fr) "CADEAU" else "GIFT" }
                 c.caption = if (fr) "Touchez pour tourner" else "Tap to spin"
+                c.sub = if (fr) "Tourner" else "Spin"
             }
             "lottery" -> {
                 c.title = if (fr) "Loto" else "Lottery"
                 c.eyebrow = if (fr) "TIRAGE DU JOUR" else "DAILY DRAW"
                 c.value = saved.ifBlank { "4 · 12 · 23 · 38 · 45" }
                 c.caption = if (fr) "Touchez pour tirer" else "Tap to draw"
+                c.sub = if (fr) "Tirer" else "Draw"
                 c.horizontal = true
             }
         }
@@ -270,8 +354,9 @@ object CatalogData {
         val c = WidgetContent()
         val np = runCatching { MediaRepository.readNowPlaying(context) }.getOrNull()
         val playing = np?.isPlaying == true
-        c.title = np?.title ?: if (fr) "Aucune lecture" else "Nothing playing"
-        c.caption = np?.artist ?: if (fr) "Lancez votre lecteur" else "Start your player"
+        val mini = widget.layoutKey == "music_mini"
+        c.title = np?.title ?: if (mini) (if (fr) "Aucune" else "No") else (if (fr) "Aucune lecture" else "Nothing playing")
+        c.caption = np?.artist ?: if (mini) (if (fr) "musique" else "music") else (if (fr) "Lancez votre lecteur" else "Start your player")
         c.photo = np?.artwork
         c.active = playing
         c.variant = if (playing) "playing" else "paused"
@@ -296,7 +381,18 @@ object CatalogData {
         val customTitle = note.listTitle.trim()
         val customItems = note.listItems.map { it.trim() }.filter { it.isNotEmpty() }.take(6)
         when (layout) {
-            "note_sticky", "note_plain", "note_mini", "note_dark", "note_free" -> {
+            "note_sticky" -> {
+                // Pense-bête : la liste personnalisée si elle existe, sinon une petite liste de courses d'exemple.
+                val memoTitle = customTitle.ifBlank { if (fr) "Courses" else "Shopping list" }
+                val memoItems = customItems.ifEmpty {
+                    if (fr) listOf("Lait", "Œufs", "Pain", "Café", "Pommes") else listOf("Milk", "Eggs", "Bread", "Coffee", "Apples")
+                }
+                c.eyebrow = if (fr) "PENSE-BÊTE" else "MEMO"
+                c.title = memoTitle
+                c.items = memoItems.take(6).map { CLine(it.take(28)) }
+                c.footer = if (fr) "Touchez pour modifier" else "Tap to edit"
+            }
+            "note_plain", "note_mini", "note_dark", "note_free" -> {
                 c.eyebrow = when (layout) {
                     "note_dark" -> if (fr) "NOTE RAPIDE" else "QUICK NOTE"
                     "note_free" -> if (fr) "NOTE LIBRE" else "FREE NOTE"
@@ -328,7 +424,7 @@ object CatalogData {
                         (if (fr) "Réserver le resto" else "Book the restaurant") to false,
                     )
                     "list_plain" -> (if (fr) "À faire aujourd'hui" else "Today's to-do") to listOf(
-                        (if (fr) "Appeler le plombier" else "Call the plumber") to true,
+                        (if (fr) "Appeler maman" else "Call mom") to true,
                         (if (fr) "Acheter du pain" else "Buy bread") to false,
                         (if (fr) "Sport à 18 h" else "Gym at 6 pm") to false,
                     )
@@ -355,7 +451,7 @@ object CatalogData {
                     CLine(label.take(32), idx.toString(), checked)
                 }
                 val done = lines.count { it.active }
-                c.items = if (layout == "list_plain") lines.take(4) else lines
+                c.items = if (layout == "list_plain") lines.take(3) else lines
                 c.footer = if (fr) "$done sur ${lines.size} terminée${if (done != 1) "s" else ""}" else "$done of ${lines.size} done"
                 if (layout == "list_plain") c.horizontal = true
                 if (layout == "list_strip") c.eyebrow = if (fr) "LISTE DE TÂCHES" else "TO-DO LIST"

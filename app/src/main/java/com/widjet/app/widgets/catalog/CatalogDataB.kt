@@ -70,7 +70,7 @@ object CatalogDataB {
         when (widget.layoutKey) {
             "cal_day" -> {
                 c.value = cal.get(Calendar.DAY_OF_MONTH).toString()
-                c.caption = SimpleDateFormat(if (fr) "EEE d MMM" else "EEE d MMM", loc(fr)).format(cal.time).uppercase(loc(fr)).replace(".", "")
+                c.caption = SimpleDateFormat("EEE d", loc(fr)).format(cal.time).uppercase(loc(fr)).replace(".", "")
                 c.mainIntent = next?.let { CatalogIntents.calendarEventAt(it.begin) } ?: CatalogIntents.calendarApp()
             }
             "cal_daywide" -> {
@@ -94,7 +94,7 @@ object CatalogDataB {
                 c.eyebrow = dayFmt.format(cal.time).uppercase(loc(fr))
                 c.title = if (fr) "Aujourd'hui" else "Today"
                 c.glyph = "calendar"
-                c.lines = todayEvents.take(4).map { CLine(eventTime(it), it.title) }
+                c.lines = todayEvents.take(4).map { CLine(it.title, eventTime(it)) }
                 c.footer = if (todayEvents.isEmpty()) (if (fr) "Aucun événement aujourd'hui" else "No event today")
                 else (if (fr) "${todayEvents.size} événement${if (todayEvents.size > 1) "s" else ""}" else "${todayEvents.size} event${if (todayEvents.size > 1) "s" else ""}")
             }
@@ -144,12 +144,26 @@ object CatalogDataB {
                 c.items = weeks
                 c.lines = emptyList()
             }
-            "cal_agenda", "qv_agenda" -> {
+            "cal_agenda" -> {
                 c.eyebrow = if (fr) "AUJOURD'HUI" else "TODAY"
                 c.title = cal.get(Calendar.DAY_OF_MONTH).toString()
-                c.caption = SimpleDateFormat(if (fr) "EEE d MMM" else "EEE d MMM", loc(fr)).format(cal.time).uppercase(loc(fr)).replace(".", "")
-                c.lines = todayEvents.take(2).map { CLine(eventTime(it), it.title) }
+                c.caption = SimpleDateFormat("EEE d MMM", loc(fr)).format(cal.time).uppercase(loc(fr)).replace(".", "")
+                c.lines = todayEvents.take(3).map { CLine("${eventTime(it)} ${it.title}") }
                 c.footer = ""
+                c.mainIntent = CatalogIntents.calendarApp()
+            }
+            "qv_agenda" -> {
+                c.eyebrow = "AGENDA"
+                val upcoming = todayEvents.filter { it.begin >= now }.ifEmpty { todayEvents }
+                val firstEv = upcoming.firstOrNull() ?: next
+                if (firstEv != null) {
+                    c.title = eventTime(firstEv)
+                    c.caption = firstEv.title
+                    c.lines = todayEvents.filter { it.begin != firstEv.begin }.take(2).map { CLine("${eventTime(it)} ${it.title}") }
+                } else {
+                    c.title = if (fr) "Libre" else "Free"
+                    c.caption = if (fr) "Aucun événement aujourd'hui" else "No event today"
+                }
                 c.mainIntent = CatalogIntents.calendarApp()
             }
             "cal_list" -> {
@@ -203,19 +217,22 @@ object CatalogDataB {
         c.mainIntent = CatalogIntents.dial(info.number)
         c.glyph = "contact"
         val first = info.name.substringBefore(" ")
+        val initials = CatalogLive.contactInitials(info.name)
+        val avatar = if (info.photo == null) "initials:$initials" else "contact"
         when (widget.layoutKey) {
-            "contact_badge" -> { c.label = first; c.sub = ""; c.iconBitmap = info.photo }
+            "contact_badge" -> { c.label = first; c.sub = ""; c.iconBitmap = info.photo; if (info.photo == null) c.glyph = avatar }
             "contact_card" -> {
                 c.eyebrow = "CONTACT"; c.title = info.name
                 c.caption = if (info.number.isNotBlank()) info.number else (if (fr) "Appeler ou envoyer un message" else "Call or send a message")
                 c.footer = if (fr) "Touchez pour appeler" else "Tap to call"
                 c.iconBitmap = info.photo; c.bigIcon = true
+                if (info.photo == null) c.glyph = avatar
             }
-            "contact_row" -> { c.title = info.name; c.caption = info.number; c.value = if (fr) "Appeler" else "Call" }
-            "contact_tile" -> { c.title = info.name; c.caption = if (fr) "Message" else "Message" }
+            "contact_row" -> { c.title = info.name; c.caption = info.number; c.value = if (fr) "Appeler" else "Call"; c.glyph = avatar }
+            "contact_tile" -> { c.title = info.name; c.caption = if (fr) "Message" else "Message"; c.glyph = avatar }
             "contact_strip" -> {
                 c.eyebrow = if (fr) "FAVORIS" else "FAVORITES"
-                val ini = CatalogLive.contactInitials(info.name)
+                val ini = initials
                 c.cols = listOf(
                     CCol(ini, first),
                     CCol("☎", if (fr) "Appeler" else "Call"),
@@ -291,7 +308,8 @@ object CatalogDataB {
             "qv_panel" -> {
                 c.eyebrow = if (fr) "EN UN COUP D'ŒIL" else "AT A GLANCE"
                 c.value = "${w.temp}°"
-                c.caption = "${w.cond} · ${w.city} · $nextTime $nextTitle · " + (if (fr) "Batterie $battery %" else "Battery $battery %")
+                c.caption = "${w.cond} · ${w.city}"
+                c.footer = "$nextTime $nextTitle · " + (if (fr) "Batterie $battery %" else "Battery $battery %")
                 c.glyph = w.glyph
             }
         }
@@ -325,26 +343,32 @@ object CatalogDataB {
         when (widget.layoutKey) {
             "device_storage" -> {
                 c.eyebrow = if (fr) "STOCKAGE" else "STORAGE"
-                c.value = "${f(usedGb)} / ${f(st.totalGb)} Go"
+                c.value = "${f(usedGb)}/${f(st.totalGb)} Go"
                 c.caption = if (fr) "$stPct % utilisés" else "$stPct% used"
                 c.progress = st.usedFraction; c.glyph = "storage"
                 c.lines = listOf(CLine(if (fr) "Utilisé" else "Used", "${f(usedGb)} Go"), CLine(if (fr) "Libre" else "Free", "${f(st.freeGb)} Go"))
             }
             "device_ram" -> {
                 c.eyebrow = if (fr) "MÉMOIRE VIVE" else "MEMORY"
-                c.value = "${f(memUsedGo)} / ${f(snap.memory.totalGb)} Go"
+                c.value = "${f(memUsedGo)}/${f(snap.memory.totalGb)} Go"
                 c.caption = if (fr) "$memUsed % utilisés" else "$memUsed% used"
                 c.progress = snap.memory.usedFraction; c.glyph = "storage"
                 c.footer = if (fr) "Mémoire disponible : ${f(snap.memory.freeGb)} Go" else "Available memory: ${f(snap.memory.freeGb)} Go"
             }
             "device_model" -> {
                 c.eyebrow = if (fr) "APPAREIL" else "DEVICE"
-                c.title = Build.MODEL.replaceFirstChar { it.uppercase() }
-                c.caption = "Android ${Build.VERSION.RELEASE} · Kadrel 2.0"
+                c.glyph = "screen"
+                c.title = deviceModelName(fr)
+                val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: ""
+                c.caption = if (version.isNotBlank()) "Android ${Build.VERSION.RELEASE} · Kadrel $version" else "Android ${Build.VERSION.RELEASE}"
                 val dm = context.resources.displayMetrics
+                val diag = if (dm.xdpi > 0f && dm.ydpi > 0f) {
+                    val inches = kotlin.math.hypot((dm.widthPixels / dm.xdpi).toDouble(), (dm.heightPixels / dm.ydpi).toDouble())
+                    String.format(if (fr) java.util.Locale.FRENCH else java.util.Locale.US, "%.1f po", inches)
+                } else "—"
                 c.lines = listOf(
-                    CLine(if (fr) "Marque" else "Brand", Build.MANUFACTURER.replaceFirstChar { it.uppercase() }),
-                    CLine(if (fr) "Résolution" else "Resolution", "${dm.widthPixels} × ${dm.heightPixels}"),
+                    CLine(if (fr) "Écran" else "Screen", diag, true),
+                    CLine(if (fr) "Affichage" else "Display", "${dm.widthPixels}×${dm.heightPixels}"),
                 )
                 c.footer = ""
             }
@@ -354,15 +378,17 @@ object CatalogDataB {
                 c.value = "$stPct %"; c.progress = st.usedFraction
             }
             "device_info" -> {
+                val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: ""
                 c.eyebrow = if (fr) "APPAREIL" else "DEVICE"
-                c.title = if (fr) "Mon téléphone" else "My phone"
+                c.title = deviceModelName(fr)
+                c.glyph = "screen"
                 c.lines = listOf(
-                    CLine(if (fr) "Modèle" else "Model", Build.MODEL, true),
-                    CLine("Android", Build.VERSION.RELEASE),
-                    CLine(if (fr) "Processeur" else "Chipset", Build.HARDWARE),
+                    CLine("Android", "${Build.VERSION.RELEASE} · ${Build.MANUFACTURER.replaceFirstChar { it.uppercase() }}"),
+                    CLine(if (fr) "Processeur" else "Chipset", Build.HARDWARE.take(16)),
                     CLine(if (fr) "Mémoire" else "Memory", "${f(snap.memory.totalGb)} Go"),
+                    CLine(if (fr) "Stockage" else "Storage", "${f(st.totalGb)} Go"),
                 )
-                c.footer = "${Build.MANUFACTURER.replaceFirstChar { it.uppercase() }} · ${Build.DEVICE}"
+                c.footer = if (version.isNotBlank()) "Kadrel $version" else "Kadrel"
             }
         }
         return c
@@ -580,6 +606,13 @@ object CatalogDataB {
         )
     }
 
+    private fun deviceModelName(fr: Boolean): String {
+        val model = Build.MODEL ?: ""
+        return if (model.startsWith("sdk_gphone", true) || model.startsWith("Android SDK", true) || model.startsWith("Emulator", true)) {
+            if (fr) "Émulateur Android" else "Android emulator"
+        } else model.replaceFirstChar { it.uppercase() }
+    }
+
     private suspend fun weather(context: Context, widget: KadWidget, prefs: WidgetPreferences, settings: UserSettings, fr: Boolean): WidgetContent {
         val c = WidgetContent()
         val w = weatherInfo(prefs, settings, fr)
@@ -627,7 +660,8 @@ object CatalogDataB {
             }
             "weather_sunset" -> {
                 c.eyebrow = w.city.uppercase(loc(fr)); c.value = "${w.high}°"
-                c.caption = if (fr) "Maximum aujourd'hui · Minimum ${w.low}°" else "Today's high · Low ${w.low}°"
+                c.caption = if (fr) "Maximum aujourd'hui" else "Today's high"
+                c.footer = if (fr) "Minimum ${w.low}° · ${w.city}" else "Low ${w.low}° · ${w.city}"
                 c.glyph = "sun"
             }
             "weather_rain" -> {

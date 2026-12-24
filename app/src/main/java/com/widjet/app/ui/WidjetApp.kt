@@ -4,10 +4,16 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
@@ -62,44 +68,62 @@ fun WidjetApp(viewModel: MainViewModel) {
     // Surface racine : fournit le fond et la couleur de texte onBackground, y compris en thème sombre.
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Box(modifier = Modifier.fillMaxSize()) {
-        AnimatedContent(
-            targetState = screen,
-            modifier = Modifier.fillMaxSize(),
-            transitionSpec = {
-                val forward = targetState.order() >= initialState.order()
-                val enter = slideInHorizontally(
-                    animationSpec = tween(360, easing = FastOutSlowInEasing),
-                ) { full -> if (forward) full / 5 else -full / 5 } + fadeIn(tween(240, delayMillis = 40))
-                val exit = slideOutHorizontally(
-                    animationSpec = tween(300, easing = FastOutSlowInEasing),
-                ) { full -> if (forward) -full / 8 else full / 8 } + fadeOut(tween(180))
-                (enter togetherWith exit).using(SizeTransform(clip = false))
-            },
-            label = "screen",
-        ) { current ->
-            when (current) {
-                Screen.Home -> HomeScreen(viewModel = viewModel, settings = settings)
-                Screen.Settings -> SettingsScreen(viewModel = viewModel, settings = settings)
-                is Screen.Category -> CategoryScreen(viewModel = viewModel, categoryKey = current.key)
-                is Screen.Config -> WidgetConfigScreen(viewModel = viewModel, settings = settings, type = current.type, widgetKey = current.widgetKey)
+            AnimatedContent(
+                targetState = screen,
+                modifier = Modifier.fillMaxSize(),
+                transitionSpec = {
+                    val forward = targetState.order() >= initialState.order()
+                    // Entrée : glissement court (+20 % de largeur), léger zoom et fondu.
+                    val enter = slideInHorizontally(
+                        animationSpec = tween(380, easing = FastOutSlowInEasing),
+                    ) { full -> if (forward) full / 5 else -full / 5 } +
+                        scaleIn(
+                            animationSpec = tween(380, easing = LinearOutSlowInEasing),
+                            initialScale = 0.94f,
+                        ) +
+                        fadeIn(tween(260, delayMillis = 30))
+                    // Sortie : parallaxe opposée, zoom arrière discret et fondu plus court.
+                    val exit = slideOutHorizontally(
+                        animationSpec = tween(320, easing = FastOutSlowInEasing),
+                    ) { full -> if (forward) -full / 9 else full / 9 } +
+                        scaleOut(
+                            animationSpec = tween(320, easing = FastOutLinearInEasing),
+                            targetScale = 0.97f,
+                        ) +
+                        fadeOut(tween(190))
+                    (enter togetherWith exit).using(SizeTransform(clip = false))
+                },
+                label = "screen",
+            ) { current ->
+                when (current) {
+                    Screen.Home -> HomeScreen(viewModel = viewModel, settings = settings)
+                    Screen.Settings -> SettingsScreen(viewModel = viewModel, settings = settings)
+                    is Screen.Category -> CategoryScreen(viewModel = viewModel, categoryKey = current.key)
+                    is Screen.Config -> WidgetConfigScreen(viewModel = viewModel, settings = settings, type = current.type, widgetKey = current.widgetKey)
+                }
             }
-        }
 
-        AnimatedVisibility(
-            visible = showTabs,
-            enter = slideInVertically(tween(340, easing = FastOutSlowInEasing)) { it } + fadeIn(tween(220)),
-            exit = slideOutVertically(tween(240, easing = FastOutSlowInEasing)) { it } + fadeOut(tween(160)),
-            modifier = Modifier.align(Alignment.BottomCenter),
-        ) {
-            WidjetNavBar(
-                items = tabs,
-                selectedIndex = activeTab,
-                onSelect = { index -> viewModel.selectTab(if (index == 0) Screen.Home else Screen.Settings) },
-                modifier = Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
-            )
-        }
+            AnimatedVisibility(
+                visible = showTabs,
+                enter = slideInVertically(
+                    animationSpec = spring(dampingRatio = 0.74f, stiffness = Spring.StiffnessMediumLow),
+                    initialOffsetY = { it + 64 },
+                ) + fadeIn(tween(220)),
+                exit = slideOutVertically(
+                    animationSpec = tween(230, easing = FastOutLinearInEasing),
+                    targetOffsetY = { it + 64 },
+                ) + fadeOut(tween(150)),
+                modifier = Modifier.align(Alignment.BottomCenter),
+            ) {
+                WidjetNavBar(
+                    items = tabs,
+                    selectedIndex = activeTab,
+                    onSelect = { index -> viewModel.selectTab(if (index == 0) Screen.Home else Screen.Settings) },
+                    modifier = Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
+                )
+            }
 
-        UpdateDialogHost(viewModel = viewModel)
+            UpdateDialogHost(viewModel = viewModel)
         }
     }
 }

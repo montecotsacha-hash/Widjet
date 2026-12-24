@@ -16,13 +16,24 @@
 
 <p align="center">
   <a href="https://github.com/montecotsacha-hash/Widjet/releases/latest">
-    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v2.4.0-4338CA?style=for-the-badge" alt="Télécharger l'APK">
+    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_l'APK-v2.5.0-4338CA?style=for-the-badge" alt="Télécharger l'APK">
   </a>
 </p>
 
 ---
 
-## 🆕 Quoi de neuf dans la v2.4.0 ? Galerie de widgets, accueil visuel et barre flottante 🧭
+## 🆕 Quoi de neuf dans la v2.5.0 ? Des widgets qui ressemblent enfin à leur nom 🎨
+
+- 🖍️ **Fini les emojis et les icônes génériques** : plus de 55 **icônes vectorielles dessinées** (batterie, soleil, lune, nuage, goutte, calendrier, note, calculatrice, wifi, Bluetooth, torche, avion, cloche, écouteurs, micro, pas, dés, pièce, ciseaux, roue, cœur, étoile, commandes de lecture…) remplacent les symboles qui ne correspondaient pas au widget.
+- 🔋 **Batterie complète** : les 15 widgets (Pourcentage, Barre, Jauge, Détails, Compact) affichent le niveau, l'état, la température, la tension, la santé et une barre de progression **à la vraie proportion** — fini le widget réduit à une étoile et son titre.
+- 🧭 **Boussole et photo illustrées** : la rose des vents est dessinée et son aiguille tourne selon le cap ; les cadres photo affichent un paysage de secours aux couleurs du widget tant qu'aucune photo n'est choisie.
+- 📅 **Agenda et Coup d'œil retravaillés** : agenda à l'heure de l'événement à venir, jour, mois, semaine, liste et prochain événement ; les cinq widgets Coup d'œil (Aujourd'hui, Météo, Agenda, Bandeau, Panneau) et les cinq Temps d'écran sont enfin lisibles au format réel.
+- 📝 **Notes, listes, jeux et calculatrice** : pense-bêtes avec vos listes, note libre, cases à cocher, dés et loto avec un vrai bouton libellé (Relancer, Tirer…), clavier de calculatrice lisible (« 128 × 4 = 512 »).
+- 🧩 **Nouveaux contenus** : contact avec **initiales** quand il n'y a pas de photo, stockage et mémoire en Go, infos appareil (modèle, Android, diagonale, définition), batterie des écouteurs (gauche, droite, boîtier), tension et santé de la batterie, et **crayon de configuration sur les 10 widgets Météo**.
+- ✨ **Animations peaufinées** : dans la barre flottante, la pastille grossit en ressort, l'icône rebondit à chaque toucher avec un retour haptique et le libellé glisse en fondu ; la barre entre et sort en ressort. Les transitions d'écran glissent, zooment et fondent en douceur (380 ms / 320 ms).
+- 🛠️ **Tailles et textes ajustés** : chaque format (1×1, 2×1, 2×2, 3×1, 4×1, 4×2, 4×3, 5×1) a ses tailles de texte et ses marges, testés widget par widget sur un écran d'accueil réel.
+
+## 🎯 La version précédente — v2.4.0 : Galerie de widgets, accueil visuel et barre flottante 🧭
 
 - 🖼️ **Catégories en galerie** : chaque catégorie s'ouvre sur une **carte vedette** puis une **grille à deux colonnes** ; chaque carte montre l'aperçu réel du widget, son nom, sa taille et un bouton crayon pour configurer. Les grands formats (3 colonnes et plus) gardent toute la largeur.
 - 🔀 **Onglets « Tous » et « Carrés »** : un soulignement animé filtre les widgets carrés, et le bouton ⓘ rappelle qu'un simple toucher épingle le widget.
@@ -65,6 +76,15 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 - 🔄 **Mises à jour automatiques conservées** : l'application installée reçoit chaque nouvelle version directement depuis l'application, avec la même signature ; à la réouverture, Kadrel confirme « Mise à jour installée ».
 
 ## 📸 Aperçu de l'application
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/widgets-batterie.jpg" width="215" alt="Widgets réels : batterie, dés, Wi-Fi, boussole et agenda"><br><sub><b>🔋 Batterie, Dés, Wi-Fi</b><br>Barre et jauge réelles, icônes dessinées</sub></td>
+    <td align="center"><img src="docs/screenshots/widgets-musique.jpg" width="215" alt="Widgets réels : musique, contact, calculatrice et recherche"><br><sub><b>🎵 Musique, Contact, Calcul</b><br>Commandes dessinées et initiales CM</sub></td>
+    <td align="center"><img src="docs/screenshots/widgets-appareil.jpg" width="215" alt="Widgets réels : stockage, appareil, météo et Gemini"><br><sub><b>📱 Stockage et Météo</b><br>Go utilisés, détails météo, Gemini</sub></td>
+    <td align="center"><img src="docs/screenshots/widgets-photo.jpg" width="215" alt="Widgets réels : photo, compteur, agenda et note"><br><sub><b>🖼️ Photo, Compteur, Note</b><br>Polaroïd illustré et pense-bête</sub></td>
+  </tr>
+</table>
 
 <table align="center">
   <tr>
@@ -170,7 +190,7 @@ Widjet devient **Kadrel** et passe à 335 widgets, avec une nouvelle identité e
 ## 📲 Installation
 
 1. ⬇️ Ouvrez la page des [**Releases**](https://github.com/montecotsacha-hash/Widjet/releases/latest).
-2. 📦 Téléchargez le fichier **`Kadrel-v2.4.0.apk`**.
+2. 📦 Téléchargez le fichier **`Kadrel-v2.5.0.apk`**.
 3. 📱 Ouvrez le fichier sur votre téléphone Android et autorisez l'installation depuis cette source si Android le demande.
 4. 🚀 Lancez **Kadrel**, parcourez les 29 catégories et touchez **Épingler** sur le widget de votre choix.
 
@@ -265,7 +285,8 @@ Chaque version importante du projet a sa release GitHub avec l'APK joint.
 
 | Version | Date | Points forts |
 | :--- | :--- | :--- |
-| 🆕 **v2.4.0** | 23 décembre 2026 | **Nouvelle interface** : catégories en galerie (carte vedette + grille à deux colonnes, onglets Tous / Carrés), accueil en grandes cartes illustrées, barre de navigation flottante en pilule avec icônes animées et transitions glissées entre écrans, titres lisibles en thème sombre. |
+| 🆕 **v2.5.0** | 24 décembre 2026 | **Widgets réels retravaillés** : 55 icônes vectorielles dessinées à la place des emojis, batterie complète (niveau, température, tension, santé, barre proportionnelle), boussole et photo illustrées, agenda et Coup d'œil lisibles, contenus enrichis (initiales de contact, stockage, infos appareil, config météo), animations de la barre flottante et transitions d'écran peaufinées, textes ajustés à chaque format. |
+| 🎯 **v2.4.0** | 23 décembre 2026 | **Nouvelle interface** : catégories en galerie (carte vedette + grille à deux colonnes, onglets Tous / Carrés), accueil en grandes cartes illustrées, barre de navigation flottante en pilule avec icônes animées et transitions glissées entre écrans, titres lisibles en thème sombre. |
 | 🎯 **v2.3.0** | 23 décembre 2026 | **Objectif de pas et compteur nommé** : objectif réglable (1 000 à 50 000 pas) dans les 5 widgets Podomètre avec jauge et pourcentages adaptés, nom commun aux 10 widgets Compteur d'événements, aperçus en direct et écrans FR/EN. |
 | 📝 **v2.2.0** | 23 décembre 2026 | **Notes et listes personnalisables** : titre et articles modifiables (6 max) partagés par les 5 widgets de liste, cases à cocher conservées, exemples par défaut FR/EN et double aperçu en direct dans la configuration. |
 | 🌍 **v2.1.0** | 23 décembre 2026 | **Horloge mondiale personnalisable** : 3 villes parmi 60 avec recherche, échange automatique et heure/jour par fuseau dans les 5 widgets ; dates des 29 horloges localisées selon la langue de l'application ; nouvelle capture et configuration enrichie. |
